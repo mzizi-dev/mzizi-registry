@@ -42,24 +42,18 @@ interface MziziMissionCardProps {
 function MziziMissionCard({ state: asked, onRetry, ...card }: MziziMissionCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This mission"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.status}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-mission-card" role="article" className={card.className} />}
     >
       <Mission {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-mission-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

@@ -97,12 +97,18 @@ function PullToRefresh({
           section="The latest"
           look="plain"
           level={3}
-          message="What was here before is still below."
+          message={
+            React.Children.toArray(children).length > 0
+              ? "What was here before is still below."
+              : undefined
+          }
           state={state}
           onRetry={onRetry ?? onRefresh}
         />
       )}
-      <PageErrorBoundary section="This list">{children}</PageErrorBoundary>
+      <PageErrorBoundary section="This list" onRetry={onRetry ?? onRefresh}>
+        {children}
+      </PageErrorBoundary>
     </div>
   )
 }

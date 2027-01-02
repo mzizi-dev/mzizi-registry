@@ -84,30 +84,27 @@ interface MziziNotificationItemProps {
 function MziziNotificationItem({ state: asked, onRetry, ...card }: MziziNotificationItemProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This notification"}
       level={3}
       size="inline"
       state={state}
       onRetry={onRetry}
-      resetKey={card.type}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="mzizi-notification-item"
+          role="article"
+          className={cn("flex flex-wrap items-center gap-x-3 px-4 py-3", card.className)}
+        >
+          <span className="min-w-0 flex-auto text-sm text-foreground">{`${card.title ?? ""}`}</span>
+        </div>
+      }
     >
       <Notification {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div
-      data-slot="mzizi-notification-item"
-      role="article"
-      className={cn("flex flex-wrap items-center gap-x-3 px-4 py-3", card.className)}
-    >
-      <span className="min-w-0 flex-auto text-sm text-foreground">{card.title}</span>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

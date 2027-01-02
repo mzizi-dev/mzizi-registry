@@ -28,6 +28,7 @@ interface VerificationPageProps {
 }
 
 export function VerificationPage({
+  currentStep,
   tiers,
   currentTier,
   children,
@@ -81,7 +82,7 @@ export function VerificationPage({
         <>
           {tiers && (
             <section aria-label="Verification tiers" className="flex flex-col gap-2">
-              <SectionErrorBoundary section="The levels">
+              <SectionErrorBoundary section="The levels" onRetry={onRetry} resetKey={tiers}>
                 {() =>
                   tiers.map((t) => (
                     <div
@@ -130,7 +131,9 @@ export function VerificationPage({
             </section>
           )}
           <section aria-label="Current step">
-            <PageErrorBoundary section="This step">{children}</PageErrorBoundary>
+            <PageErrorBoundary section="This step" onRetry={onRetry} resetKey={currentStep}>
+              {children}
+            </PageErrorBoundary>
           </section>
         </>
       )}

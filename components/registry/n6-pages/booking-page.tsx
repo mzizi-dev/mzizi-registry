@@ -73,12 +73,12 @@ export function BookingPage({
             state={state}
             onRetry={onRetry}
             message={
-              state === "failed" && (step === "confirm" || step === "booked")
+              step === "confirm" || step === "booked"
                 ? "It isn't known yet whether the booking went through. Look at your bookings before you book again."
                 : undefined
             }
           >
-            <PageErrorBoundary section="This step" onRetry={onRetry}>
+            <PageErrorBoundary section="This step" onRetry={onRetry} resetKey={step}>
               {children}
             </PageErrorBoundary>
           </SectionErrorBoundary>

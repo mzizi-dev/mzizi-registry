@@ -47,6 +47,8 @@ function VirtualList<T>({
   React.useEffect(() => {
     const container = containerRef.current
     if (!container) return
+    // A new box starts at the top, wherever the one before it was.
+    setScrollTop(container.scrollTop)
 
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
@@ -84,14 +86,19 @@ function VirtualList<T>({
             transform: `translateY(${i * itemHeight}px)`,
           }}
         >
-          <SectionErrorBoundary section="This one" size="inline" resetKey={items[i]}>
+          <SectionErrorBoundary
+            section="This one"
+            size="inline"
+            resetKey={items[i]}
+            onRetry={onRetry}
+          >
             {() => renderItem(items[i]!, i)}
           </SectionErrorBoundary>
         </div>
       )
     }
     return result
-  }, [items, startIndex, endIndex, itemHeight, renderItem])
+  }, [items, startIndex, endIndex, itemHeight, renderItem, onRetry])
 
   if (loading)
     return (

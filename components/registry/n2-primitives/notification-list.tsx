@@ -95,6 +95,7 @@ function NotificationList({
                   section="This notification"
                   size="inline"
                   resetKey={notification}
+                  onRetry={onRetry}
                 >
                   <NotificationRow notification={notification} onRead={onRead} />
                 </SectionErrorBoundary>

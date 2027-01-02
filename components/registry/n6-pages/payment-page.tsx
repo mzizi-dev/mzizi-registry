@@ -111,12 +111,12 @@ export function PaymentPage({
         state={state}
         onRetry={onRetry}
         message={
-          state === "failed" && (step === "processing" || step === "complete")
+          step === "confirm" || step === "processing" || step === "complete"
             ? "It isn't known yet whether the money was sent. Look at your transactions before you pay again."
             : undefined
         }
       >
-        <PageErrorBoundary section="This step" onRetry={onRetry}>
+        <PageErrorBoundary section="This step" onRetry={onRetry} resetKey={step}>
           {children}
         </PageErrorBoundary>
       </SectionErrorBoundary>

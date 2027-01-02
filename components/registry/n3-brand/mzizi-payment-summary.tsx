@@ -55,24 +55,20 @@ interface MziziPaymentSummaryProps {
 export function MziziPaymentSummary({ state: asked, onRetry, ...card }: MziziPaymentSummaryProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section="The total"
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.items}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-payment-summary" role="region" aria-label="Payment summary" className={card.className} />
+      }
     >
       <Summary {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-payment-summary" role="region" aria-label="Payment summary" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

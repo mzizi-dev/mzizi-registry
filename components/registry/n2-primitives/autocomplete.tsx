@@ -32,6 +32,7 @@ function Autocomplete({
 }: AutocompleteProps) {
   const [open, setOpen] = React.useState(false)
   const [activeIndex, setActiveIndex] = React.useState(-1)
+  const rootRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const listRef = React.useRef<HTMLUListElement>(null)
 
@@ -45,6 +46,9 @@ function Autocomplete({
     setActiveIndex(-1)
   }, [value, onSearch])
 
+  // Said only for something typed.
+  const failed = !loading && !!state && value !== ""
+
   const handleSelect = React.useCallback(
     (suggestion: string) => {
       onChange(suggestion)
@@ -56,7 +60,8 @@ function Autocomplete({
 
   const handleKeyDown = React.useCallback(
     (e: React.KeyboardEvent) => {
-      if (!open || suggestions.length === 0) return
+      if (e.key === "Escape") setOpen(false)
+      if (!open || failed || suggestions.length === 0) return
 
       if (e.key === "ArrowDown") {
         e.preventDefault()
@@ -67,19 +72,21 @@ function Autocomplete({
       } else if (e.key === "Enter" && activeIndex >= 0) {
         e.preventDefault()
         handleSelect(suggestions[activeIndex])
-      } else if (e.key === "Escape") {
-        setOpen(false)
       }
     },
-    [open, suggestions, activeIndex, handleSelect]
+    [open, failed, suggestions, activeIndex, handleSelect]
   )
 
-  // Said only for something typed, and as long as it is there, so that the button can be reached.
-  const failed = !loading && !!state && value !== ""
+  // A press on a suggestion, or on Try again, comes after the field has lost the focus.
+  const closeOnceLeft = () =>
+    setTimeout(() => {
+      if (!rootRef.current?.contains(document.activeElement)) setOpen(false)
+    }, 200)
   const showDropdown = !failed && open && (suggestions.length > 0 || loading)
 
   return (
     <div
+      ref={rootRef}
       data-slot="autocomplete"
       data-portal="https://mzizi.dev/components/autocomplete"
       className={cn("relative", className)}
@@ -103,16 +110,24 @@ function Autocomplete({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
-          onFocus={() => value && suggestions.length > 0 && setOpen(true)}
-          onBlur={() => setTimeout(() => setOpen(false), 200)}
+          onFocus={() => value && (suggestions.length > 0 || state) && setOpen(true)}
+          onBlur={closeOnceLeft}
           {...props}
         />
         {loading && (
           <Loader2 className="absolute top-1/2 right-3 size-4 -translate-y-1/2 animate-spin text-muted-foreground" />
         )}
       </div>
-      {failed && (
-        <div className="absolute z-50 mt-1 w-full rounded-[var(--radius-xl,17px)] bg-popover text-sm shadow-lg ring-1 ring-foreground/10">
+      {failed && open && (
+        <div
+          onBlur={closeOnceLeft}
+          onKeyDown={(e) => {
+            if (e.key !== "Escape") return
+            inputRef.current?.focus()
+            setOpen(false)
+          }}
+          className="absolute z-50 mt-1 w-full rounded-[var(--radius-xl,17px)] bg-popover text-sm shadow-lg ring-1 ring-foreground/10"
+        >
           <SectionErrorBoundary
             section="Suggestions"
             look="plain"

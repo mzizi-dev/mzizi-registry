@@ -5,6 +5,7 @@ import { Shield } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface Role {
   id: string
@@ -17,6 +18,9 @@ function RoleSelector({
   roles,
   value,
   onChange,
+  loading = false,
+  state,
+  onRetry,
   emptyTitle = "No roles yet",
   emptyMessage,
   className,
@@ -25,14 +29,31 @@ function RoleSelector({
   roles: Role[]
   value?: string
   onChange: (roleId: string) => void
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** What it says when there is nothing in it. */
   emptyTitle?: string
   emptyMessage?: string
 } & Omit<React.ComponentProps<"div">, "onChange">) {
-  if (roles.length === 0)
+  const failed = loading ? undefined : state
+  if (failed || (!loading && roles.length === 0))
     return (
       <div data-slot="role-selector" className={className} {...props}>
-        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        {failed ? (
+          <SectionErrorBoundary
+            section="The roles"
+            look="plain"
+            level={3}
+            state={failed}
+            onRetry={onRetry}
+          />
+        ) : (
+          <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        )}
       </div>
     )
   return (

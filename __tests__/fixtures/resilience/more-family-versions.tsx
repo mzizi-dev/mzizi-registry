@@ -140,7 +140,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     breaks: "This day",
   },
   "role-selector": {
-    name: "Roles",
+    name: "The roles",
+    failed: (p) => <RoleSelector roles={[]} onChange={noop} {...p} />,
     empty: {
       title: "No roles yet",
       draw: () => <RoleSelector roles={[]} onChange={noop} />,
@@ -334,7 +335,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     keeps: "People",
   },
   "tree-view": {
-    name: "Folders",
+    name: "This list",
+    failed: (p) => <TreeView data={[]} {...p} />,
     empty: { title: "Nothing here yet", draw: () => <TreeView data={[]} /> },
   },
 
@@ -386,7 +388,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
 
   // Site
   "mzizi-changelog-renderer": {
-    name: "Releases",
+    name: "The releases",
+    failed: (p) => <ChangelogRenderer entries={[]} {...p} />,
     empty: {
       title: "No releases yet",
       draw: () => <ChangelogRenderer entries={[]} />,
@@ -518,7 +521,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     keeps: "Bees and Co",
   },
   "session-list": {
-    name: "Devices",
+    name: "The devices",
+    failed: (p) => <SessionList sessions={[]} onRevoke={noop} {...p} />,
     empty: {
       title: "No devices signed in",
       draw: () => <SessionList sessions={[]} onRevoke={noop} />,
@@ -584,7 +588,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     ),
   },
   "category-browser": {
-    name: "Categories",
+    name: "The categories",
+    failed: (p) => <CategoryBrowser categories={[]} {...p} />,
     empty: {
       title: "No categories yet",
       draw: () => <CategoryBrowser categories={[]} />,
@@ -631,7 +636,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     ),
   },
   "mzizi-escalation-card": {
-    name: "Choices",
+    name: "The choices",
+    failed: (p) => <MziziEscalationCard title="Approve?" options={[]} onChoose={noop} {...p} />,
     empty: {
       title: "No choices right now",
       draw: () => <MziziEscalationCard title="Approve?" options={[]} onChoose={noop} />,
@@ -648,7 +654,17 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     broken: () => <MziziOfferCard title="Honey" price={1} currency="not a currency" />,
   },
   "mzizi-payment-mandate-card": {
-    name: "Ways to pay",
+    name: "The ways to pay",
+    failed: (p) => (
+      <MziziPaymentMandateCard
+        summary="Honey"
+        amount={4}
+        currency="USD"
+        handlers={[]}
+        onAuthorize={later}
+        {...p}
+      />
+    ),
     empty: {
       title: "No way to pay yet",
       draw: () => (
@@ -708,7 +724,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     broken: () => <SubscriptionCard name="Pro" price="" period="" features={[{} as never]} />,
   },
   "token-balance-card": {
-    name: "Wallet",
+    name: "Your wallet",
+    failed: (p) => <TokenBalanceCard tokens={[]} totalFiatValue={120} {...p} />,
     empty: {
       title: "Nothing in this wallet yet",
       draw: () => <TokenBalanceCard tokens={[]} />,
@@ -728,7 +745,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
 
   // Events
   "booking-calendar": {
-    name: "Days",
+    name: "The days",
+    failed: (p) => <BookingCalendar days={[]} {...p} />,
     empty: {
       title: "No days to book yet",
       draw: () => <BookingCalendar days={[]} />,
@@ -771,7 +789,8 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
     broken: () => <MziziTicketCard eventTitle="The bee fair" eventDate="" status={odd} />,
   },
   "time-slot-picker": {
-    name: "Times",
+    name: "The times",
+    failed: (p) => <TimeSlotPicker slots={[]} onSelect={noop} {...p} />,
     empty: {
       title: "No times left",
       draw: () => <TimeSlotPicker slots={[]} onSelect={noop} />,
@@ -780,14 +799,16 @@ export const MORE_FAMILY_PARTS: Record<string, Versions> = {
 
   // Places
   "fare-calculator": {
-    name: "Fare",
+    name: "The fare",
+    failed: (p) => <FareCalculator segments={[]} {...p} />,
     empty: {
       title: "No fare yet",
       draw: () => <FareCalculator segments={[]} />,
     },
   },
   "itinerary-timeline": {
-    name: "Journey",
+    name: "The journey",
+    failed: (p) => <ItineraryTimeline legs={[]} {...p} />,
     empty: {
       title: "No journey yet",
       draw: () => <ItineraryTimeline legs={[]} />,

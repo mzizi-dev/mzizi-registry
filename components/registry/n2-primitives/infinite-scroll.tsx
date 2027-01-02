@@ -33,6 +33,8 @@ function InfiniteScroll({
   const sentinelRef = React.useRef<HTMLDivElement>(null)
   const loadMoreRef = React.useRef(onLoadMore)
   loadMoreRef.current = onLoadMore
+  // Try again has asked for the next items, so the watcher that starts after it doesn't ask as well.
+  const askedRef = React.useRef(false)
 
   React.useEffect(() => {
     const sentinel = sentinelRef.current
@@ -40,6 +42,9 @@ function InfiniteScroll({
 
     const observer = new IntersectionObserver(
       (entries) => {
+        const asked = askedRef.current
+        askedRef.current = false
+        if (asked) return
         if (entries[0]?.isIntersecting) {
           loadMoreRef.current()
         }
@@ -65,7 +70,11 @@ function InfiniteScroll({
           look="plain"
           level={3}
           state={state}
-          onRetry={onRetry ?? (() => void onLoadMore())}
+          onRetry={() => {
+            askedRef.current = true
+            if (onRetry) onRetry()
+            else void onLoadMore()
+          }}
         />
       )}
       {hasMore && !state && (

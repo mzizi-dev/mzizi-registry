@@ -2961,9 +2961,10 @@ fn an_empty_service_list_does_not_report_all_systems_operational() {
     assert_eq!(overall(&[]).headline(), "Status Unavailable");
     assert!(!overall(&[]).needs_attention(), "unknown is not an alarm");
 
+    // The React build says the same since the error versions (#472).
     assert!(
-        health_ts().contains("services.every((s) => s.status === \"operational\")"),
-        "the .tsx still rolls up with .every, which is vacuously true"
+        health_ts().contains("Status Unavailable"),
+        "the .tsx still says that all is well when it has nothing to ask"
     );
 }
 

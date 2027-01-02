@@ -291,7 +291,12 @@ function MziziCalendar({
         selected &&
         renderAgenda && (
           <div data-slot="mzizi-calendar-agenda">
-            <SectionErrorBoundary section="This day" level={3} resetKey={selectedKey}>
+            <SectionErrorBoundary
+              section="This day"
+              level={3}
+              resetKey={[selectedKey, selectedEvents]}
+              onRetry={onRetry}
+            >
               {() => renderAgenda(selected, selectedEvents)}
             </SectionErrorBoundary>
           </div>

@@ -5,6 +5,7 @@ import { Download } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { placeOf } from "@/lib/section-error"
 
 const statusStyles = {
   paid: "bg-status-success-container text-status-success-on-container",
@@ -31,26 +32,23 @@ type InvoiceRowProps = {
 function InvoiceRow({ state: asked, onRetry, ...card }: InvoiceRowProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.id ? `Invoice ${card.id}` : "This invoice"}
       level={3}
       size="inline"
       state={state}
       onRetry={onRetry}
-      resetKey={card.amount}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="invoice-row" {...placeOf({ ...card, id: undefined })} className={cn("flex flex-wrap items-center gap-4 border-b border-border py-3 text-sm last:border-b-0", card.className)}>
+          <span className="min-w-0 flex-auto font-medium text-foreground">{`${card.id ?? ""}`}</span>
+        </div>
+      }
     >
       <Invoice {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="invoice-row" className={cn("flex flex-wrap items-center gap-4 border-b border-border py-3 text-sm last:border-b-0", card.className)}>
-      <span className="min-w-0 flex-auto font-medium text-foreground">{card.id}</span>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

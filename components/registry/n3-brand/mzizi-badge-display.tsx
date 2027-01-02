@@ -47,24 +47,18 @@ interface MziziBadgeDisplayProps {
 function MziziBadgeDisplay({ state: asked, onRetry, ...card }: MziziBadgeDisplayProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section="Badges"
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.badges}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-badge-display" className={card.className} />}
     >
       <Badges {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-badge-display" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

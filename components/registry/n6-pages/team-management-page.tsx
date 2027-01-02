@@ -152,7 +152,9 @@ export function TeamManagementPage({
           </SectionErrorBoundary>
         </section>
       )}
-      <PageErrorBoundary section="This part">{children}</PageErrorBoundary>
+      <PageErrorBoundary section="This part" onRetry={onRetry} resetKey={activeTab}>
+        {children}
+      </PageErrorBoundary>
     </main>
   )
 }

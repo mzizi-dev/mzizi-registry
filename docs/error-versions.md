@@ -49,7 +49,7 @@ function Items({ items, emptyTitle, emptyMessage }) {
 
 1. **Use these prop names**: `label`, `state`, `onRetry`, `emptyTitle`, `emptyMessage`. An app then learns them once.
 2. **Draw the content in a component of its own, inside the boundary.** What the part works out in its own body runs outside the boundary, and nothing there can catch it. `chart.tsx` shows the same for a part that takes `children`.
-3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame.
+3. **Keep the part's frame.** The boundary goes inside it, with `look="plain"`, so the failed version has the size and the edge that the part had. Leave `look` out only where the part draws no frame. A card or a row that is held whole gives its frame as `frame={<div … />}`, with its class, its role and its name.
 4. **Use `size="inline"`** where there is no room for words: a bar, a row, a chip.
 5. **Something that opens** (a dialog, a sheet, a popover) holds its `children` and keeps its close button outside the boundary. A reader must always be able to close it.
 6. **Something with panels** (tabs, an accordion, a carousel) holds each panel by itself. If one panel is drawn at a time, pass its id as `resetKey`.
@@ -59,7 +59,7 @@ function Items({ items, emptyTitle, emptyMessage }) {
 9. **Claim nothing that isn't known.** A failed gauge has no 0, a failed task has no box to tick, and a failed check has no "inactive".
 10. **A gate stays shut.** A check that failed lets nobody through, so put the failed version before the line that draws `children`. `__tests__/components/gates-stay-shut.test.tsx` holds every gate to it.
 11. **Say only what failed.** A page that draws its own title or figures above `children` gives `PageErrorBoundary` a `section` and its `onRetry`, or a broken child reads "This page couldn't load".
-12. **Good data brings the part back.** Pass the data as `resetKey`, and `onRetry` to every boundary that can catch a bad row, or Try again only draws the same row again. `__tests__/components/part-comes-back.test.tsx` holds the pages to both.
+12. **Good data brings the part back.** Pass all of the data as `resetKey` (`resetKey={card}`: a new object with the same data in it changes nothing), or the open tab or step, and `onRetry` to every boundary that can catch a bad row, or Try again only draws the same row again. `__tests__/components/part-comes-back.test.tsx` holds the pages to both.
 
 13. **Nothing to choose, nothing to press.** A menu, a set of steps or a bar of tabs with nothing in it draws nothing, and so does the button that opens it. A page that stands on it still draws.
 14. **Hooks come before every version.** A `return` for loading or for failed never stands above a hook.

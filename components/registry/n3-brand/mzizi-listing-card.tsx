@@ -79,24 +79,20 @@ interface MziziListingCardProps extends VariantProps<typeof listingCardVariants>
 function MziziListingCard({ state: asked, onRetry, ...card }: MziziListingCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This listing"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.title}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-listing-card" role="article" className={card.className} />
+      }
     >
       <Listing {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-listing-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

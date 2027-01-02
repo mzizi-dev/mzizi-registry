@@ -43,24 +43,18 @@ export function MziziSuitabilityCard({
 }: MziziSuitabilityCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.level}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-suitability-card" role="article" className={card.className} />}
     >
       <Suitability {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-suitability-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

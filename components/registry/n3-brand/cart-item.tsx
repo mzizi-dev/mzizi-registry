@@ -5,6 +5,7 @@ import { Minus, Plus, Trash2 } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+import { placeOf } from "@/lib/section-error"
 
 type CartItemProps = {
   /** Render the skeleton instead of the content. */
@@ -25,32 +26,30 @@ type CartItemProps = {
 function CartItem({ state: asked, onRetry, ...card }: CartItemProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This item"}
       level={3}
       size="inline"
       state={state}
       onRetry={onRetry}
-      resetKey={card.price}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div
+          data-slot="cart-item"
+          {...placeOf(card)}
+          className={cn(
+            "flex flex-wrap items-center gap-4 border-b border-border py-4 last:border-b-0",
+            card.className
+          )}
+        >
+          <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{`${card.title ?? ""}`}</span>
+        </div>
+      }
     >
       <Item {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div
-      data-slot="cart-item"
-      className={cn(
-        "flex flex-wrap items-center gap-4 border-b border-border py-4 last:border-b-0",
-        card.className
-      )}
-    >
-      <span className="min-w-0 flex-auto text-sm font-medium text-foreground">{card.title}</span>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

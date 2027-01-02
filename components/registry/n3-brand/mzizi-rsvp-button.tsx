@@ -77,24 +77,20 @@ interface MziziRSVPButtonProps {
 function MziziRSVPButton({ state: asked, onRetry, ...card }: MziziRSVPButtonProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section="Tickets"
       size="inline"
       state={state}
       onRetry={onRetry}
-      resetKey={card.status}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-rsvp-button" className={cn("flex text-sm text-muted-foreground", card.className)} />
+      }
     >
       <Rsvp {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-rsvp-button" className={cn("flex text-sm text-muted-foreground", card.className)}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

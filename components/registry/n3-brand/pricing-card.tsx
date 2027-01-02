@@ -44,24 +44,18 @@ interface PricingCardProps {
 function PricingCard({ state: asked, onRetry, ...card }: PricingCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.name || "This plan"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.features}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="pricing-card" role="article" className={card.className} />}
     >
       <Plan {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="pricing-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

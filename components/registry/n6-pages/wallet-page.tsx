@@ -123,7 +123,9 @@ export function WalletPage({
           ))}
         </section>
       )}
-      <PageErrorBoundary section="This part">{children}</PageErrorBoundary>
+      <PageErrorBoundary section="This part" onRetry={onRetry}>
+        {children}
+      </PageErrorBoundary>
     </main>
   )
 }

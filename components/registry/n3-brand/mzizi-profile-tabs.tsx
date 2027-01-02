@@ -116,7 +116,12 @@ export function MziziProfileTabs({
     onTabChange(tabs[to].id)
   }
 
-  const shown = children ?? (emptyMessage && <p data-slot="profile-tab-empty">{emptyMessage}</p>)
+  const shown =
+    React.Children.toArray(children).length === 0 && emptyMessage ? (
+      <p data-slot="profile-tab-empty">{emptyMessage}</p>
+    ) : (
+      children
+    )
 
   return (
     <div data-slot="mzizi-profile-tabs" className={className} {...props}>

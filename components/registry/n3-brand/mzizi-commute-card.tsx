@@ -37,24 +37,20 @@ const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Sh
 export function MziziCommuteCard({ state: asked, onRetry, ...card }: MziziCommuteCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.label || "This trip"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.mode}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-commute-card" role="article" className={card.className} />
+      }
     >
       <Commute {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-commute-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

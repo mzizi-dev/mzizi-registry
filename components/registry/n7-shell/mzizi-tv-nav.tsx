@@ -121,10 +121,13 @@ export function MziziTvNav({
 
   const focusCurrent = React.useCallback(() => {
     const at = bar.current?.querySelector<HTMLElement>('[aria-current="page"]')
-    // With no bar, the sidebar is the way around.
     const first = (part: HTMLElement | null) =>
       part?.querySelector<HTMLElement>('[data-slot="tv-nav-item"]')
-    ;(at ?? first(bar.current) ?? first(sidebar.current))?.focus()
+    const inBar = at ?? first(bar.current)
+    if (inBar) return inBar.focus()
+    // With no bar the screen is where the remote stays, and the sidebar only where the screen has nothing.
+    if (screen.current?.contains(document.activeElement)) return
+    ;((screen.current && landingIn(screen.current)) ?? first(sidebar.current))?.focus()
   }, [])
 
   /** One arrow press. The sidebar, the screen and the bar each keep to themselves, and meet only here. */

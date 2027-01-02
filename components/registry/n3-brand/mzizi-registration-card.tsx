@@ -185,7 +185,7 @@ function MziziRegistrationCard({
           state={state}
           onRetry={onRetry}
         />
-      ) : tiers.length === 0 ? (
+      ) : !loading && tiers.length === 0 ? (
         <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       ) : (
         <>

@@ -166,7 +166,7 @@ export function OrgProfilePage({
           )}
           <div className="p-4">
             <SectionErrorBoundary section="This part" state={state} onRetry={onRetry}>
-              <PageErrorBoundary section="This part" onRetry={onRetry}>
+              <PageErrorBoundary section="This part" onRetry={onRetry} resetKey={activeTab}>
                 {children}
               </PageErrorBoundary>
             </SectionErrorBoundary>

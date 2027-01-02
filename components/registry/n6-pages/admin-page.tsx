@@ -108,7 +108,7 @@ export function AdminPage({
         )}
         <div className="flex-1 p-6">
           <SectionErrorBoundary section="This part" state={state} onRetry={onRetry}>
-            <PageErrorBoundary section="This part" onRetry={onRetry}>
+            <PageErrorBoundary section="This part" onRetry={onRetry} resetKey={activeNav}>
               {children}
             </PageErrorBoundary>
           </SectionErrorBoundary>

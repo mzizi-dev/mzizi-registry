@@ -149,24 +149,20 @@ interface MziziProfileBlockProps {
 export function MziziProfileBlock({ state: asked, onRetry, ...card }: MziziProfileBlockProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.name || "This profile"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.name}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-profile-block" role="region" aria-label="Profile" className={card.className} />
+      }
     >
       <Profile {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-profile-block" role="region" aria-label="Profile" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

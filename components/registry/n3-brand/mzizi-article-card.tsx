@@ -48,23 +48,18 @@ interface MziziArticleCardProps {
 function MziziArticleCard({ state: asked, onRetry, ...card }: MziziArticleCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This article"}
       level={4}
       state={state}
       onRetry={onRetry}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={<div data-slot="mzizi-article-card" className={card.className} />}
     >
       <ArticleCard {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places the card in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-article-card" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

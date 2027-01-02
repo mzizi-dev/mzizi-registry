@@ -96,11 +96,10 @@ export function MziziCommandPalette({
 
   if (!open) return null
 
-  const grouped = items.reduce<Record<string, CommandItem[]>>((acc, item) => {
-    const cat = item.category || "Results"
-    ;(acc[cat] ||= []).push(item)
-    return acc
-  }, {})
+  const pick = (item: CommandItem) => {
+    item.onSelect()
+    onOpenChange(false)
+  }
 
   return (
     <>
@@ -139,78 +138,28 @@ export function MziziCommandPalette({
         {/* Results */}
         <div className="max-h-[60vh] overflow-y-auto p-2" role="listbox">
           {query.length === 0 && recentItems.length > 0 && (
-            <div>
-              <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">Recent</p>
-              {recentItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    item.onSelect()
-                    onOpenChange(false)
-                  }}
-                  role="option"
-                  className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
-                >
-                  {item.icon}
-                  <span>{item.label}</span>
-                </button>
-              ))}
-            </div>
+            <SectionErrorBoundary
+              section="Recent"
+              look="plain"
+              level={3}
+              resetKey={recentItems}
+              onRetry={onRetry}
+            >
+              <Recent items={recentItems} onPick={pick} />
+            </SectionErrorBoundary>
           )}
-          {state && !loading && (
+          {!(state && loading) && (
             <SectionErrorBoundary
               section="Search"
               look="plain"
               level={3}
               state={state}
+              resetKey={items}
               onRetry={onRetry}
-            />
+            >
+              <Results items={items} onPick={pick} />
+            </SectionErrorBoundary>
           )}
-          {!state &&
-            Object.entries(grouped).map(([cat, catItems]) => (
-              <div key={cat}>
-                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{cat}</p>
-                {catItems.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      item.onSelect()
-                      onOpenChange(false)
-                    }}
-                    role="option"
-                    className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      {item.icon}
-                      <div className="min-w-0">
-                        <p className="truncate">{item.label}</p>
-                        {item.description && (
-                          <p className="truncate text-xs text-muted-foreground">
-                            {item.description}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                    {item.node ? (
-                      <span
-                        className={cn(
-                          "shrink-0 rounded-full border border-current px-1.5 py-0.5 font-mono text-sm font-semibold",
-                          NODE_MINERAL[item.node] ?? "text-muted-foreground"
-                        )}
-                      >
-                        N{item.node}
-                      </span>
-                    ) : (
-                      item.shortcut && (
-                        <kbd className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
-                          {item.shortcut}
-                        </kbd>
-                      )
-                    )}
-                  </button>
-                ))}
-              </div>
-            ))}
           {query.length > 0 && items.length === 0 && !loading && !state && (
             <p className="py-8 text-center text-sm text-muted-foreground">No results found</p>
           )}
@@ -241,6 +190,84 @@ export function MziziCommandPalette({
           </span>
         </div>
       </div>
+    </>
+  )
+}
+
+interface ListProps {
+  items: CommandItem[]
+  onPick: (item: CommandItem) => void
+}
+
+/** What was used lately. Drawn inside a boundary, so that a broken one leaves the search. */
+function Recent({ items, onPick }: ListProps) {
+  return (
+    <div>
+      <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">Recent</p>
+      {items.map((item) => (
+        <button
+          key={item.id}
+          onClick={() => onPick(item)}
+          role="option"
+          className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
+        >
+          {item.icon}
+          <span>{item.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** What was found, by its kind. Drawn inside a boundary too. */
+function Results({ items, onPick }: ListProps) {
+  const grouped = items.reduce<Record<string, CommandItem[]>>((acc, item) => {
+    const cat = item.category || "Results"
+    ;(acc[cat] ||= []).push(item)
+    return acc
+  }, {})
+
+  return (
+    <>
+      {Object.entries(grouped).map(([cat, catItems]) => (
+        <div key={cat}>
+          <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{cat}</p>
+          {catItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => onPick(item)}
+              role="option"
+              className="flex min-h-control-sm pointer-coarse:min-h-touch-min w-full items-center justify-between gap-3 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-foreground/6 focus-visible:bg-foreground/6 focus-visible:outline-none"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                {item.icon}
+                <div className="min-w-0">
+                  <p className="truncate">{item.label}</p>
+                  {item.description && (
+                    <p className="truncate text-xs text-muted-foreground">{item.description}</p>
+                  )}
+                </div>
+              </div>
+              {item.node ? (
+                <span
+                  className={cn(
+                    "shrink-0 rounded-full border border-current px-1.5 py-0.5 font-mono text-sm font-semibold",
+                    NODE_MINERAL[item.node] ?? "text-muted-foreground"
+                  )}
+                >
+                  N{item.node}
+                </span>
+              ) : (
+                item.shortcut && (
+                  <kbd className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-muted-foreground">
+                    {item.shortcut}
+                  </kbd>
+                )
+              )}
+            </button>
+          ))}
+        </div>
+      ))}
     </>
   )
 }

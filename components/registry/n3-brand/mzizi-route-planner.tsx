@@ -46,24 +46,20 @@ const modeIcons = { bus: Car, kombi: Car, taxi: Car, walk: Navigation, mixed: Sh
 export function MziziRoutePlanner({ state: asked, onRetry, ...card }: MziziRoutePlannerProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section="This route"
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.stops}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-route-planner" role="article" className={card.className} />
+      }
     >
       <Route {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-route-planner" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 

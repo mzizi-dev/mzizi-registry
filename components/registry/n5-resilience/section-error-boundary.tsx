@@ -73,9 +73,17 @@ export interface SectionErrorBoundaryProps {
   retryLabel?: string
   /** The part's own error version. `null` draws nothing: the failure is still reported. */
   fallback?: React.ReactNode | ((failure: SectionErrorFallbackProps) => React.ReactNode)
+  /**
+   * The box that the failed version stands in, as an element: the version goes after what is in
+   * it already. For a part that draws its own frame, so that its class, its role and its name stay.
+   */
+  frame?: React.ReactElement<{ children?: React.ReactNode }>
   /** Drawn while the part waits for its data, and where it failed on the server. */
   pending?: React.ReactNode
-  /** A failure is cleared when this changes: the id of what the part shows. */
+  /**
+   * A failure is cleared when this changes: the id of what the part shows, or all of its data.
+   * An object counts as changed when what is in it is different, and not when it is only a new one.
+   */
   resetKey?: unknown
   /** Runs before the part is drawn again. Ask for its data again here. */
   onRetry?: () => void
@@ -93,6 +101,27 @@ const CLEAR = { failed: false, error: undefined }
 /** Runs a part that was given as a function, inside the boundary. */
 function Drawn({ draw }: { draw: () => React.ReactNode }) {
   return <>{draw()}</>
+}
+
+/**
+ * The same data, whichever object holds it. Functions and drawn parts are new ones on every
+ * draw, so they say nothing about it.
+ */
+function sameData(a: unknown, b: unknown, depth = 5): boolean {
+  if (Object.is(a, b)) return true
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false
+  if (React.isValidElement(a)) return React.isValidElement(b)
+  if (a instanceof Date) return b instanceof Date && a.getTime() === b.getTime()
+  const kind = Object.getPrototypeOf(a) as unknown
+  if (kind !== Object.getPrototypeOf(b) || depth === 0) return false
+  if (kind !== Array.prototype && kind !== Object.prototype && kind !== null) return false
+  const before = a as Record<string, unknown>
+  const after = b as Record<string, unknown>
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])].every(
+    (name) =>
+      typeof (before[name] ?? after[name]) === "function" ||
+      sameData(before[name], after[name], depth - 1)
+  )
 }
 
 /** The browser's own record of page changes. Not in every TypeScript `lib` yet. */
@@ -151,7 +180,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     // A router can change the address first and the page after it.
     const now = Date.now()
     if (
-      Object.is(before.resetKey, resetKey)
+      sameData(before.resetKey, resetKey)
         ? before.children !== children && this.guard.arrived(now)
         : this.guard.changed(now)
     )
@@ -200,14 +229,17 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     // The button that was pressed goes away. Remember its place, so that the keyboard stays there.
     const box = this.root.current
     const held = !!box?.contains(document.activeElement)
-    const parent = box?.parentNode
-    const before = box?.previousSibling
+    // Its frame can go away with it, so remember the place at every level.
+    const places: [parent: Node, before: ChildNode | null][] = []
+    for (let at: ChildNode | null = box; at?.parentElement; at = at.parentElement)
+      places.push([at.parentElement, at.previousSibling])
     this.props.onRetry?.()
     this.guard.retry(retrySection(this.props.section) || !!this.props.onRetry)
     this.setState(
       { ...CLEAR, tries: this.guard.tries },
       () => {
         if (!held) return
+        const [parent, before] = places.find(([place]) => place.isConnected) ?? []
         const next = this.state.failed
           ? this.root.current?.querySelector("button")
           : before
@@ -235,7 +267,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     if (fallback !== undefined)
       return typeof fallback === "function" ? fallback({ error, retry: this.retry }) : fallback
 
-    const { section, size = "section", look, level, title, message, onRetry } = this.props
+    const { section, size = "section", look, level, title, message, onRetry, frame } = this.props
     const kind = state ?? sectionErrorState(error)
     const words = sectionErrorWords(section, kind, this.state.tries)
     const heading = title ?? words.title
@@ -243,7 +275,7 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
     // A state that the page set is the page's to clear: with no `onRetry` there is nothing to try.
     const canRetry = kind === "failed" && (failed || !!onRetry)
 
-    return (
+    const version = (
       <div
         ref={this.root}
         data-slot="section-error-boundary"
@@ -285,18 +317,28 @@ export class SectionErrorBoundary extends React.Component<SectionErrorBoundaryPr
         )}
       </div>
     )
+    return frame ? React.cloneElement(frame, undefined, frame.props.children, version) : version
   }
 }
 
 /** Holds each thing by itself. A server component can arrive here unread, so nothing looks inside one. */
-function holdEach(parts: readonly React.ReactNode[], resetKey: unknown): React.ReactNode[] {
+function holdEach(
+  parts: readonly React.ReactNode[],
+  resetKey: unknown,
+  onRetry?: () => void
+): React.ReactNode[] {
   return parts.map((part, i) => {
-    if (Array.isArray(part)) return holdEach(part, resetKey)
+    if (Array.isArray(part)) return holdEach(part, resetKey, onRetry)
     // Words and gaps can't fail.
     if (typeof part !== "object" || part === null) return part
     const key = (part as { key?: React.Key | null }).key
     return (
-      <SectionErrorBoundary key={key == null ? i : `.${String(key)}`} section="This part" resetKey={resetKey}>
+      <SectionErrorBoundary
+        key={key == null ? i : `.${String(key)}`}
+        section="This part"
+        resetKey={resetKey}
+        onRetry={onRetry}
+      >
         {part}
       </SectionErrorBoundary>
     )
@@ -326,7 +368,7 @@ export function PageErrorBoundary({
   onRetry?: () => void
 }) {
   // By the shape and not the count: a part that comes and goes must not draw the others again.
-  if (Array.isArray(children)) return holdEach(children, resetKey)
+  if (Array.isArray(children)) return holdEach(children, resetKey, onRetry)
   return (
     <SectionErrorBoundary
       {...(section ? { section } : PAGE_ERROR)}

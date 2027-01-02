@@ -131,7 +131,9 @@ export function BillingPage({
       )}
       {paymentMethods && <section aria-label="Payment methods"><SectionErrorBoundary section="Ways to pay">{paymentMethods}</SectionErrorBoundary></section>}
       {invoices && <section aria-label="Invoices"><SectionErrorBoundary section="Invoices">{invoices}</SectionErrorBoundary></section>}
-      <PageErrorBoundary section="This part">{children}</PageErrorBoundary>
+      <PageErrorBoundary section="This part" onRetry={onRetry}>
+        {children}
+      </PageErrorBoundary>
     </main>
   )
 }

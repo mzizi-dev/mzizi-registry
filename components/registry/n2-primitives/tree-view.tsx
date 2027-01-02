@@ -5,6 +5,7 @@ import { ChevronRight } from "@/lib/icons"
 
 import { cn } from "@/lib/utils"
 import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface TreeNode {
   id: string
@@ -18,6 +19,12 @@ interface TreeViewProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
   onSelect?: (id: string) => void
   expandedIds?: Set<string>
   defaultExpandedIds?: Set<string>
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** What it says when there is nothing in it. */
   emptyTitle?: string
   emptyMessage?: string
@@ -29,6 +36,9 @@ function TreeView({
   onSelect,
   expandedIds: controlledExpandedIds,
   defaultExpandedIds,
+  loading = false,
+  state,
+  onRetry,
   emptyTitle = "Nothing here yet",
   emptyMessage,
   ...props
@@ -52,10 +62,21 @@ function TreeView({
     [controlledExpandedIds]
   )
 
-  if (data.length === 0)
+  const failed = loading ? undefined : state
+  if (failed || (!loading && data.length === 0))
     return (
       <div data-slot="tree-view" className={className} {...props}>
-        <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        {failed ? (
+          <SectionErrorBoundary
+            section="This list"
+            look="plain"
+            level={3}
+            state={failed}
+            onRetry={onRetry}
+          />
+        ) : (
+          <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
+        )}
       </div>
     )
 

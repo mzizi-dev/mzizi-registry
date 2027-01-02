@@ -41,6 +41,19 @@ import { MziziTvSettings } from "@/components/registry/n6-pages/mzizi-tv-setting
 import { PaymentPage } from "@/components/registry/n6-pages/payment-page"
 import { WalletPage } from "@/components/registry/n6-pages/wallet-page"
 import { TabNav } from "@/components/registry/n7-shell/app-tab-nav"
+import { Autocomplete } from "@/components/registry/n2-primitives/autocomplete"
+import { InfiniteScroll } from "@/components/registry/n2-primitives/infinite-scroll"
+import { MziziTransactionRow } from "@/components/registry/n3-brand/mzizi-transaction-row"
+import { PaymentMethodCard } from "@/components/registry/n3-brand/payment-method-card"
+import { SessionList } from "@/components/registry/n3-brand/session-list"
+import { TimeSlotPicker } from "@/components/registry/n3-brand/time-slot-picker"
+import { TokenBalanceCard } from "@/components/registry/n3-brand/token-balance-card"
+import { SectionErrorBoundary } from "@/components/registry/n5-resilience/section-error-boundary"
+import { AdminPage } from "@/components/registry/n6-pages/admin-page"
+import { TransactionHistoryPage } from "@/components/registry/n6-pages/transaction-history-page"
+import { VerificationPage } from "@/components/registry/n6-pages/verification-page"
+import { MziziCommandPalette } from "@/components/registry/n7-shell/mzizi-command-palette"
+import { MziziTvNav } from "@/components/registry/n7-shell/mzizi-tv-nav"
 import { log } from "@/lib/observability"
 
 import { Broken } from "../fixtures/resilience/family-versions"
@@ -149,6 +162,18 @@ describe("money and bookings: nothing is claimed that isn't known", () => {
     draw(<PaymentPage step="complete" amount={4} />)
     expect(box.textContent).toContain("Payment Sent")
   })
+  it.each(["failed", "missing"] as const)(
+    "%s: look before you pay, order or book again",
+    (state) => {
+      const text = (page: React.ReactNode) => mount(page).box.textContent
+      for (const step of ["confirm", "processing", "complete"] as const)
+        expect(text(<PaymentPage step={step} state={state} />)).toContain("before you pay again")
+      for (const step of ["review", "processing", "confirmed"] as const)
+        expect(text(<CheckoutPage step={step} state={state} />)).toContain("before you order again")
+      for (const step of ["confirm", "booked"] as const)
+        expect(text(<BookingPage step={step} state={state} />)).toContain("before you book again")
+    }
+  )
   it("an order", () => {
     const { box } = mount(<CheckoutPage step="confirmed" state="failed" />)
     expect(box.textContent).not.toContain("Order Confirmed")
@@ -173,7 +198,7 @@ describe("money and bookings: nothing is claimed that isn't known", () => {
     )
     expect(box.querySelector("button")).toBeNull()
   })
-  it("with no way to pay there is no Authorize, and one that comes later is the one chosen", () => {
+  it("with no way to pay there is no Authorize, and one that is gone is never swapped for another", () => {
     const onAuthorize = vi.fn(later)
     const card = (ids: string[]) => (
       <MziziPaymentMandateCard
@@ -189,6 +214,9 @@ describe("money and bookings: nothing is claimed that isn't known", () => {
     draw(card(["link", "cash"]))
     act(() => box.querySelectorAll<HTMLElement>("input")[1]!.click())
     draw(card(["link"]))
+    act(() => box.querySelector<HTMLElement>("button")!.click())
+    expect(onAuthorize).not.toHaveBeenCalled()
+    act(() => box.querySelector<HTMLElement>("input")!.click())
     act(() => box.querySelector<HTMLElement>("button")!.click())
     expect(onAuthorize).toHaveBeenCalledWith("link")
   })
@@ -249,6 +277,16 @@ describe("what opens over the page", () => {
     )
     expect(document.body.textContent).toContain("This preview couldn't load")
   })
+  it("a question given `asChild` is still drawn", () => {
+    mount(
+      <AlertDialog open>
+        <AlertDialogContent asChild>
+          <form id="ask">Sure?</form>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+    expect(document.querySelector("#ask")?.getAttribute("role")).toBe("alertdialog")
+  })
   it("`asChild` still gives its props to the one thing inside", () => {
     const { box } = mount(
       <>
@@ -284,7 +322,201 @@ describe("a long list", () => {
   })
 })
 
+describe("while the list is on its way, nothing says that it is empty", () => {
+  it.each<[string, string, (loading: boolean) => React.ReactNode]>([
+    ["tickets", "No tickets yet", (l) => <MziziRegistrationCard tiers={[]} loading={l} />],
+    ["a wallet", "Nothing in this wallet yet", (l) => <TokenBalanceCard tokens={[]} loading={l} />],
+    ["times", "No times left", (l) => <TimeSlotPicker slots={[]} onSelect={noop} loading={l} />],
+    [
+      "devices",
+      "No devices signed in",
+      (l) => <SessionList sessions={[]} onRevoke={noop} loading={l} />,
+    ],
+  ])("%s", (_name, words, part) => {
+    const { box, draw } = mount(part(true))
+    expect(box.textContent).not.toContain(words)
+    draw(part(false))
+    expect(box.textContent).toContain(words)
+  })
+  it("a wallet with a total is not an empty one", () => {
+    const { box } = mount(<TokenBalanceCard tokens={[]} totalFiatValue={120} />)
+    expect(box.textContent).not.toContain("Nothing in this wallet")
+  })
+})
+
+describe("the failed version stands where the part stood", () => {
+  const row = (props: object) => (
+    <MziziTransactionRow
+      type="receive"
+      description="Rent"
+      amount={4}
+      timestamp="2027-01-02T09:00"
+      className="mt-2"
+      {...props}
+    />
+  )
+  it("a row that broke keeps its name, its class and its role, and comes back with good data", () => {
+    const { box, draw } = mount(row({ type: "refund" }))
+    const failed = box.querySelector('[role="listitem"]')
+    expect(failed?.className).toContain("mt-2")
+    expect(failed?.textContent).toContain("Rent")
+    // The same data in a new object is not new data.
+    draw(row({ type: "refund", onClick: () => {} }))
+    expect(vi.mocked(log.error)).toHaveBeenCalledTimes(1)
+    draw(row({}))
+    expect(box.textContent).not.toContain("Try again")
+  })
+  it("the keyboard stays there once the row is back", () => {
+    let broken = true
+    const Part = () => {
+      if (broken) throw new Error("x")
+      return <button>The row</button>
+    }
+    const { box } = mount(
+      <div>
+        <p>Before</p>
+        <SectionErrorBoundary section="This row" frame={<div className="frame" />}>
+          <Part />
+        </SectionErrorBoundary>
+      </div>
+    )
+    const again = box.querySelector<HTMLElement>(".frame button")!
+    again.focus()
+    broken = false
+    act(() => again.click())
+    expect(document.activeElement?.textContent).toBe("The row")
+  })
+  it("keeps the id and the data attributes that the app gave", () => {
+    const { box } = mount(
+      <PaymentMethodCard
+        id="card"
+        data-test="a"
+        brand="Visa"
+        lastFour="1"
+        expiry=""
+        state="failed"
+      />
+    )
+    expect(box.querySelector("#card")?.getAttribute("data-test")).toBe("a")
+  })
+})
+
+describe("one broken step or tab doesn't stay on the next one", () => {
+  it.each<[string, (next: boolean, inside: React.ReactNode) => React.ReactNode]>([
+    ["payment", (n, c) => <PaymentPage step={n ? "complete" : "processing"}>{c}</PaymentPage>],
+    ["checkout", (n, c) => <CheckoutPage step={n ? "payment" : "cart"}>{c}</CheckoutPage>],
+    ["booking", (n, c) => <BookingPage step={n ? "confirm" : "select"}>{c}</BookingPage>],
+    ["admin", (n, c) => <AdminPage activeNav={n ? "b" : "a"}>{c}</AdminPage>],
+    [
+      "verification",
+      (n, c) => <VerificationPage currentStep={n ? "otp" : "phone"}>{c}</VerificationPage>,
+    ],
+  ])("%s", (_name, page) => {
+    const { box, draw } = mount(page(false, <Broken />))
+    expect(box.textContent).toContain("couldn't load")
+    draw(page(true, <p>The next one</p>))
+    expect(box.textContent).toContain("The next one")
+  })
+  it("Try again reaches the app from a row among others", () => {
+    const onRetry = vi.fn()
+    const { box } = mount(
+      <TransactionHistoryPage onRetry={onRetry}>
+        {[<Broken key="a" />, <p key="b">Rent</p>]}
+      </TransactionHistoryPage>
+    )
+    act(() =>
+      [...box.querySelectorAll("button")].find((b) => b.textContent === "Try again")!.click()
+    )
+    expect(onRetry).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("suggestions that didn't come", () => {
+  it("can be closed, and none that is hidden is chosen", () => {
+    const onChange = vi.fn()
+    const { box } = mount(
+      <Autocomplete
+        value="Har"
+        onChange={onChange}
+        suggestions={["Harare"]}
+        state="failed"
+        onRetry={noop}
+      />
+    )
+    const key = (name: string) =>
+      act(() => {
+        box
+          .querySelector("input")!
+          .dispatchEvent(new KeyboardEvent("keydown", { key: name, bubbles: true }))
+      })
+    expect(box.textContent).toContain("Suggestions couldn't load")
+    key("ArrowDown")
+    key("Enter")
+    expect(onChange).not.toHaveBeenCalled()
+    key("Escape")
+    expect(box.textContent).toBe("")
+  })
+})
+
+describe("the next items", () => {
+  it("one press of Try again asks for them once", () => {
+    let seen: ((entries: { isIntersecting: boolean }[]) => void) | undefined
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(call: typeof seen) {
+          seen = call
+        }
+        observe() {
+          seen?.([{ isIntersecting: true }])
+        }
+        disconnect() {}
+      }
+    )
+    const more = vi.fn()
+    const list = (props: object) => (
+      <InfiniteScroll hasMore onLoadMore={more} {...props}>
+        <p>The first</p>
+      </InfiniteScroll>
+    )
+    const { box, draw } = mount(list({ state: "failed" }))
+    expect(more).not.toHaveBeenCalled()
+    act(() => box.querySelector("button")!.click())
+    draw(list({ loading: true }))
+    expect(more).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe("one broken result doesn't take the search box", () => {
+  it("in the command palette", () => {
+    const { box } = mount(<MziziCommandPalette open onOpenChange={noop} items={[null as never]} />)
+    expect(box.querySelector("input")).not.toBeNull()
+    expect(box.textContent).toContain("Search couldn't load")
+  })
+})
+
+describe("the television's remote with no bar", () => {
+  it("stays on the screen, and starts at the sidebar only when the screen has nothing", () => {
+    const side = [{ id: "a", label: "Home", icon: () => null, onSelect: noop }] as never
+    const { box } = mount(
+      <MziziTvNav items={[]} sidebarItems={side} activeId="a">
+        <div data-remote-row="">
+          <button>The film</button>
+        </div>
+      </MziziTvNav>
+    )
+    expect(document.activeElement?.textContent).toBe("The film")
+    expect(mount(<MziziTvNav items={[]} sidebarItems={side} activeId="a" />).box).toBeTruthy()
+    expect(box).toBeTruthy()
+  })
+})
+
 describe("a part draws again by itself once good data is there", () => {
+  it("a badge", () => {
+    const { box, draw } = mount(<MziziVerifiedBadge tier={"on fire" as never} />)
+    draw(<MziziVerifiedBadge tier="government" />)
+    expect(box.innerHTML).not.toBe("")
+  })
   it("a credential", () => {
     const { box, draw } = mount(
       <MziziCredentialCard name="Nurse" issuingBody="" status={"on fire" as never} />

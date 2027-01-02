@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 interface TokenBalance {
   symbol: "MIT" | "MXT" | "NST" | "NHC"
@@ -17,6 +18,12 @@ interface TokenBalanceCardProps extends React.ComponentProps<"div"> {
   tokens: TokenBalance[]
   totalFiatValue?: number
   fiatCurrency?: string
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** What it says when there is nothing in it. */
   emptyTitle?: string
   emptyMessage?: string
@@ -33,6 +40,9 @@ function TokenBalanceCard({
   tokens,
   totalFiatValue,
   fiatCurrency = "USD",
+  loading = false,
+  state,
+  onRetry,
   emptyTitle = "Nothing in this wallet yet",
   emptyMessage,
   className,
@@ -48,6 +58,8 @@ function TokenBalanceCard({
       minimumFractionDigits: 2,
     }).format(value)
 
+  const failed = loading ? undefined : state
+
   return (
     <div
       data-slot="token-balance-card"
@@ -56,17 +68,26 @@ function TokenBalanceCard({
       className={cn("rounded-[var(--radius-xl,17px)] shadow-soft bg-card p-5", className)}
       {...props}
     >
-      {totalFiatValue !== undefined && (
+      {!failed && totalFiatValue !== undefined && (
         <div className="mb-4">
           <div className="text-xs text-muted-foreground">Total Portfolio</div>
           <div className="text-2xl font-bold tabular-nums">{fiat(totalFiatValue)}</div>
         </div>
       )}
-      {tokens.length === 0 && (
+      {failed && (
+        <SectionErrorBoundary
+          section="Your wallet"
+          look="plain"
+          level={3}
+          state={failed}
+          onRetry={onRetry}
+        />
+      )}
+      {!loading && !failed && tokens.length === 0 && !totalFiatValue && (
         <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       )}
       <div className="space-y-3">
-        {tokens.map((token) => (
+        {!failed && tokens.map((token) => (
           <div key={token.symbol} className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div

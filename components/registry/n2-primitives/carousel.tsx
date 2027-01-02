@@ -167,9 +167,11 @@ function CarouselItem({
       )}
       {...props}
     >
-      <SectionErrorBoundary section={label} level={3}>
-        {children}
-      </SectionErrorBoundary>
+      {children != null && (
+        <SectionErrorBoundary section={label} level={3}>
+          {children}
+        </SectionErrorBoundary>
+      )}
     </div>
   )
 }

@@ -122,6 +122,9 @@ Refs #472. 179 React parts got theirs, in all 22 families, and `pnpm versions:li
 - **In Rust too:** `payment-method-picker` says that there is no way to pay (`emptyMessage`), and `timeline-scrubber` and `profile-tabs` draw no empty bar.
 - **Contracts:** `payment-method-picker`, `timeline-scrubber` and `profile-tabs` 1.1.0, `tab-nav` 1.2.0.
 - **Fixed:** `virtual-list` broke React's rule on hooks when it went from loading to its rows, and then never measured its box. `mzizi-payment-mandate-card` could authorize a way to pay that was no longer there.
+- **`section-error-boundary`:** `frame` is the box that a failed part keeps, with its class, its role and its name. `resetKey` can be all of a part's data: it counts as changed when what is in it is different. `onRetry` on `PageErrorBoundary` now reaches the app from one part among several too.
+- **Before you pay, order or book again:** the page says to check first in every step where it may have gone through.
+- **`loading`, `state` and `onRetry`** on 12 lists that had none, such as `time-slot-picker`, `session-list` and `token-balance-card`: while it is loading, nothing says that the list is empty. Pass it where your list starts as `[]`.
 - **Changed:** No part shows an `Error`'s own words any more, which can hold an address or a key: `MziziListView`, `MziziSection`, `error-boundary`, `SectionFallback` and the two older section boundaries did. A string your app gives is still shown. `MziziSection` draws the same calm card as every page, and now uses its `errorFallback`, which it took and never drew. Press Try again inside a card or a link, and the card or the link doesn't open.
 
 ### Added — a list of the parts that still lack an error or an empty version (2027-01-01, #994)

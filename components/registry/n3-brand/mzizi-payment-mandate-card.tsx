@@ -4,6 +4,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { EmptyState } from "@/components/ui/app-empty-state"
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI PAYMENT MANDATE CARD — Agentic Component (AP2, inline)
@@ -30,6 +31,12 @@ export interface MziziPaymentMandateCardProps {
   handlers: PaymentHandlerOption[]
   onAuthorize: (handlerId: string) => Promise<void>
   error?: string | null
+  /** The list is still on its way: it doesn't say yet that there is nothing in it. */
+  loading?: boolean
+  /** Draws the failed or the not found version: the list didn't come. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   /** What it says when there is nothing in it. */
   emptyTitle?: string
   emptyMessage?: string
@@ -45,19 +52,25 @@ export function MziziPaymentMandateCard({
   handlers,
   onAuthorize,
   error,
+  loading = false,
+  state,
+  onRetry,
   emptyTitle = "No way to pay yet",
   emptyMessage,
   className,
 }: MziziPaymentMandateCardProps) {
   const { log, motion } = useMziziHarness("payment-mandate-card")
   const [picked, setPicked] = React.useState<string>()
-  // The handlers can come later than the card, or change: only one that is there is authorised.
-  const handler = (handlers.find((h) => h.id === picked) ?? handlers[0])?.id ?? ""
+  // The handlers can come later than the card, or change. The first one is chosen until the reader
+  // chooses, and one that they chose and that is gone is never swapped for another.
+  const handler =
+    (picked === undefined ? handlers[0] : handlers.find((h) => h.id === picked))?.id ?? ""
   const [pending, setPending] = React.useState(false)
+  const failed = loading ? undefined : state
   const fmt = new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount)
 
   async function authorize() {
-    if (!handler || pending) return
+    if (!handler || failed || pending) return
     setPending(true)
     log.info("mandate_authorize", { handler })
     try {
@@ -95,7 +108,15 @@ export function MziziPaymentMandateCard({
         <span className="text-xl font-semibold">{fmt}</span>
       </div>
 
-      {handlers.length === 0 ? (
+      {failed ? (
+        <SectionErrorBoundary
+          section="The ways to pay"
+          look="plain"
+          level={3}
+          state={failed}
+          onRetry={onRetry}
+        />
+      ) : !loading && handlers.length === 0 ? (
         <EmptyState look="plain" level={3} title={emptyTitle} message={emptyMessage} />
       ) : (
         <fieldset className="mb-4 grid gap-2">
@@ -140,7 +161,7 @@ export function MziziPaymentMandateCard({
         </p>
       )}
 
-      {handlers.length > 0 && (
+      {!failed && handlers.length > 0 && (
         <button
           type="button"
           onClick={authorize}

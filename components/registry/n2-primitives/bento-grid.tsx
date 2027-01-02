@@ -95,9 +95,11 @@ function BentoTile({
       className={cn(bentoTileVariants({ size, tone }), className)}
       {...props}
     >
-      <SectionErrorBoundary section={label} look="plain" level={3}>
-        {children}
-      </SectionErrorBoundary>
+      {children != null && (
+        <SectionErrorBoundary section={label} look="plain" level={3}>
+          {children}
+        </SectionErrorBoundary>
+      )}
     </div>
   )
 }

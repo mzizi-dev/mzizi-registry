@@ -191,6 +191,15 @@ export class SectionGuard {
   }
 }
 
+/**
+ * What names a part on its page and puts it in its place: `id`, `ref`, `style` and every
+ * `data-` and `aria-` attribute. The failed version's own box keeps them.
+ */
+export const placeOf = (props: object): Record<string, unknown> =>
+  Object.fromEntries(
+    Object.entries(props).filter(([name]) => /^(?:id|ref|style|(?:data|aria)-.+)$/.test(name)),
+  );
+
 /** What a shell says when the whole page inside it failed: the shell still stands. */
 export const PAGE_ERROR = {
   section: "This page",

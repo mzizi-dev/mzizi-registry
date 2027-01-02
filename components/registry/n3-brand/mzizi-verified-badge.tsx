@@ -125,7 +125,7 @@ type Mark = {
 function MziziVerifiedBadge(props: MziziVerifiedBadgeProps) {
   // A badge that can't be worked out draws nothing: no one is shown as checked, or as not checked.
   return (
-    <SectionErrorBoundary section="The badge" fallback={null}>
+    <SectionErrorBoundary section="The badge" fallback={null} resetKey={props}>
       <Badge {...props} />
     </SectionErrorBoundary>
   )

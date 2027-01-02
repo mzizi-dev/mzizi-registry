@@ -2999,7 +2999,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/calendar",
         "https://api.mzizi.dev/v1/ui/time-slot-picker",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Booking Calendar",
       "type": "registry:ui"
@@ -3799,7 +3800,10 @@
         "variants": ["default"]
       },
       "name": "category-browser",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-empty-state"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Category Browser",
       "type": "registry:ui"
     },
@@ -9419,7 +9423,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
         "https://api.mzizi.dev/v1/ui/currency-input",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Fare Calculator",
       "type": "registry:ui"
@@ -10345,7 +10350,8 @@
         "https://api.mzizi.dev/v1/ui/timeline",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Itinerary Timeline",
       "type": "registry:ui"
@@ -12857,6 +12863,7 @@
         "https://api.mzizi.dev/v1/ui/tooltip",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
         "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Badge Display",
@@ -13187,7 +13194,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-changelog-renderer",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-empty-state"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Mzizi Changelog Renderer",
       "type": "registry:ui"
     },
@@ -14854,7 +14864,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Escalation Card",
       "type": "registry:ui"
@@ -17275,7 +17286,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/utils",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Mzizi Payment Mandate Card",
       "type": "registry:ui"
@@ -24457,7 +24469,8 @@
       "name": "role-selector",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Role Selector",
       "type": "registry:ui"
@@ -25397,7 +25410,8 @@
       "name": "session-list",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Session List",
       "type": "registry:ui"
@@ -28259,7 +28273,10 @@
         "variants": ["default"]
       },
       "name": "time-slot-picker",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/app-empty-state"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
+      ],
       "title": "Time Slot Picker",
       "type": "registry:ui"
     },
@@ -28578,7 +28595,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Token Balance Card",
       "type": "registry:ui"
@@ -28870,7 +28888,8 @@
       "name": "tree-view",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/app-empty-state"
+        "https://api.mzizi.dev/v1/ui/app-empty-state",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary"
       ],
       "title": "Tree View",
       "type": "registry:ui"

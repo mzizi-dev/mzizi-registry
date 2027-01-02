@@ -86,12 +86,12 @@ export function CheckoutPage({
         state={state}
         onRetry={onRetry}
         message={
-          state === "failed" && (step === "processing" || step === "confirmed")
+          step === "review" || step === "processing" || step === "confirmed"
             ? "It isn't known yet whether the order went through. Look at your orders before you order again."
             : undefined
         }
       >
-        <PageErrorBoundary section="This step" onRetry={onRetry}>
+        <PageErrorBoundary section="This step" onRetry={onRetry} resetKey={step}>
           {children}
         </PageErrorBoundary>
       </SectionErrorBoundary>

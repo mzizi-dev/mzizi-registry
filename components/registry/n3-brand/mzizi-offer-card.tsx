@@ -35,24 +35,20 @@ interface MziziOfferCardProps {
 function MziziOfferCard({ state: asked, onRetry, ...card }: MziziOfferCardProps) {
   // While it is asked for again it is loading, whatever the last answer was.
   const state = card.loading ? undefined : asked
-  const held = (
+  return (
     <SectionErrorBoundary
       section={card.title || "This offer"}
       level={3}
       state={state}
       onRetry={onRetry}
-      resetKey={card.price}
+      resetKey={card}
+      // The app's own class places it in its list, so the failed version keeps it.
+      frame={
+        <div data-slot="mzizi-offer-card" role="article" className={card.className} />
+      }
     >
       <Offer {...card} />
     </SectionErrorBoundary>
-  )
-  // The app's own class places it in its list, so the failed version keeps it.
-  return state ? (
-    <div data-slot="mzizi-offer-card" role="article" className={card.className}>
-      {held}
-    </div>
-  ) : (
-    held
   )
 }
 
