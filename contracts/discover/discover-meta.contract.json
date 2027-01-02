@@ -13,8 +13,14 @@
       "export": "@bundu/ui/discover/DiscoverMeta.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "discover-meta", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "discover-meta",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "discover-meta",
+      "identity": "contract"
+    },
     "related": []
   },
   "props": [

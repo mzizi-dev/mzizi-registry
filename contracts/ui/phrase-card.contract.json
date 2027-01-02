@@ -1,0 +1,320 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/phrase-card",
+  "title": "PhraseCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A phrase to learn: as it is said, what it means, how it sounds, and how it is used in a sentence.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-phrase-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/PhraseCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-phrase-card",
+      "identity": "contract"
+    },
+    "related": ["mzizi-phrase-card"]
+  },
+  "props": [
+    {
+      "name": "phrase",
+      "type": "string",
+      "required": true,
+      "description": "The phrase."
+    },
+    {
+      "name": "translation",
+      "type": "string",
+      "required": true,
+      "description": "What it means."
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": true,
+      "description": "The language of the phrase, in words."
+    },
+    {
+      "name": "targetLanguage",
+      "type": "string",
+      "required": false,
+      "description": "The language of its meaning, in words."
+    },
+    {
+      "name": "lang",
+      "type": "string",
+      "required": false,
+      "description": "The language of the phrase for a machine, as in `sn`, so a screen reader says it right."
+    },
+    {
+      "name": "translationLang",
+      "type": "string",
+      "required": false,
+      "description": "The same for its meaning."
+    },
+    {
+      "name": "pronunciation",
+      "type": "string",
+      "required": false,
+      "description": "How it sounds, written down."
+    },
+    {
+      "name": "example",
+      "type": "string",
+      "required": false,
+      "description": "The phrase in a sentence."
+    },
+    {
+      "name": "exampleTranslation",
+      "type": "string",
+      "required": false,
+      "description": "What that sentence means."
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "required": false,
+      "description": "What it is about: \"Greetings\"."
+    },
+    {
+      "name": "mastered",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The reader knows it."
+    },
+    {
+      "name": "audio",
+      "type": "string",
+      "required": false,
+      "description": "The address of a recording."
+    },
+    {
+      "name": "practiceHref",
+      "type": "string",
+      "required": false,
+      "description": "Where to practise it."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `listen` (\"Listen to {phrase}\"), `mastered` (\"You know this one\"), `practice` (\"Practise\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The recording plays in the browser's own player, so it needs no script, and nothing is fetched before it is asked for.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "phrase": "Mangwanani, marara sei?",
+        "translation": "Good morning, how did you sleep?",
+        "language": "Shona",
+        "targetLanguage": "English",
+        "lang": "sn",
+        "translationLang": "en",
+        "pronunciation": "mah-ngwah-NAH-nee, mah-RAH-rah say",
+        "example": "Mangwanani, marara sei sekuru?",
+        "exampleTranslation": "Good morning, how did you sleep, grandfather?",
+        "category": "Greetings",
+        "audio": "/audio/mangwanani.mp3",
+        "practiceHref": "/practice/12"
+      }
+    },
+    "known": {
+      "description": "The reader knows it.",
+      "props": {
+        "phrase": "Maita basa",
+        "translation": "Thank you",
+        "language": "Shona",
+        "mastered": true
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "phrase": "Good morning",
+        "translation": "Mangwanani",
+        "language": "Chirungu",
+        "practiceHref": "/practice/1",
+        "words": {
+          "practice": "Dzidzira"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading"],
+    "keyboard": ["Tab reaches the player and the link."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "3.1.2", "1.4.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"mzizi-phrase-card\"\n  when default shows h3 \"Mangwanani, marara sei?\"\n  when default shows p \"Good morning, how did you sleep?\"\n  when default shows a \"Practise\"\n  when known shows span \"You know this one\"\n  when language shows a \"Dzidzira\"\nend",
+  "checks": [
+    {
+      "say": "A screen reader says the phrase in its own language.",
+      "select": "h3[lang=\"sn\"]",
+      "count": 1
+    },
+    {
+      "say": "And its meaning in its own.",
+      "select": "[data-slot=\"phrase-meaning\"][lang=\"en\"]",
+      "count": 1
+    },
+    {
+      "say": "The recording is the browser's own player, with a name, and loads only when it is asked for.",
+      "select": "audio[controls][preload=\"none\"][aria-label=\"Listen to Mangwanani, marara sei?\"]",
+      "count": 1
+    },
+    {
+      "say": "No language is claimed that was not given.",
+      "state": "known",
+      "select": "[lang]",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"mzizi-phrase-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This phrase"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"mzizi-phrase-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This phrase"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"mzizi-phrase-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

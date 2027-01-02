@@ -1,0 +1,39 @@
+---
+/**
+ * LearningPage — The page of a course: how far the reader is, the lesson, and the list
+ * of lessons beside or under it.
+ *
+ * The markup is the Rust build's own (`learning-page.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/learning-page.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw, filled } from "./mzizi-part";
+
+interface Props {
+  /** How far the reader is, out of 100. */
+  progress?: number;
+  /** The lesson that is open. */
+  lessonTitle?: string;
+  /** The page's `<h1>`. */
+  title?: string;
+  /** One line about it. */
+  description?: string;
+  /** The shell round it has the page's `<main>` already. */
+  inShell?: boolean;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `progress` ("How far you are"), `lessons` ("Lessons"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const slots = await filled(Astro.slots, ["sidebar", "default", "actions"]);
+const html = draw("learning-page", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

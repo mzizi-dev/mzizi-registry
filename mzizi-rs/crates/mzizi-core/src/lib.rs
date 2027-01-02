@@ -79,6 +79,15 @@ pub mod layout;
 #[cfg(feature = "seating")]
 pub mod seating;
 
+#[cfg(feature = "work")]
+pub mod work;
+
+#[cfg(feature = "health")]
+pub mod health;
+
+#[cfg(feature = "developer")]
+pub mod developer;
+
 use alloc::string::String;
 use alloc::vec;
 

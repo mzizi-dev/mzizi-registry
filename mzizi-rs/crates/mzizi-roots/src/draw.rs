@@ -14,26 +14,38 @@ use mzizi_core::money::Currency;
 use mzizi_core::price::{self, Price};
 
 use crate::components::{
-    account_panel, action_sheet, alert_banner, app_brand_mark, app_data_table, app_detail_panel,
-    app_form_field, app_form_layout, app_notice, app_page_header, app_quick_search, app_shell,
-    app_switcher, artifact, avatar, avatar_stack, badge, badge_display, bar_chart, bottom_nav,
-    button, calendar, card, card_deck, checkbox, connection_notice, content_composer,
-    cover_wash_header, create_listing, device_code, diagram, dialog, discover_card,
-    discover_category_chip, discover_category_chips, discover_detail_actions, discover_detail_hero,
-    discover_hero, discover_meta_list, discover_result_grid, discover_search, discover_section,
-    drawer, dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header,
-    input, invoice, label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom,
-    markdown_renderer, meta_tile, mzizi_calendar, notification_item, order_summary, pagination,
-    payment_method_card, payment_method_picker, payment_receipt, payment_status, place_card,
-    plan_picker, popover, profile_card, profile_page_layout, profile_parts, profile_tabs,
-    programme_item, progress, qr_code, radio_group, rating, registration_card, review_card,
-    rsvp_button, safe_area_frame, search_view, seating_plan, select, separator, settings_group,
-    settings_layout, settings_row, sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner,
-    state_message, stats_card, status_badge, subscription_status, switch, tab_nav, table, tabs,
-    textarea, theme_toggle, ticket_card, timeline, timeline_scrubber, toggle, toggle_group,
-    tooltip, update_prompt, usage_meter, verified_badge,
+    account_panel, action_sheet, alert_banner, api_explorer_page, api_key_display, api_usage_meter,
+    app_brand_mark, app_data_table, app_detail_panel, app_form_field, app_form_layout, app_notice,
+    app_page_header, app_quick_search, app_shell, app_switcher, application_tracker,
+    appointment_card, artifact, assignee_picker, audit_log_entry, avatar, avatar_stack, badge,
+    badge_display, bar_chart, bottom_nav, button, calendar, card, card_deck, checkbox, code_block,
+    code_editor, code_tabs, connection_notice, console_dashboard_page, content_composer,
+    cover_wash_header, create_listing, deployment_status_card, device_code, diagram, dialog,
+    discover_breadcrumb, discover_card, discover_category_chip, discover_category_chips,
+    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta,
+    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
+    dropdown_menu, empty, empty_state, endpoint_card, env_editor, error_page, feature_flag_toggle,
+    filter_bar, footer, group_card, header, health_dashboard, health_dashboard_page,
+    health_record_summary, infrastructure_page, input, invoice, job_board_page, job_card,
+    json_viewer, kanban_board, label, lazy_section, leaderboard_row, learning_page, lesson_card,
+    listing_card, log_viewer, logs_page, map_sheet, map_zoom, markdown_renderer,
+    medication_reminder, meta_tile, mzizi_calendar, node_status_card, note_card, note_editor,
+    notification_item, order_summary, pagination, payment_method_card, payment_method_picker,
+    payment_receipt, payment_status, phrase_card, place_card, plan_picker, popover, profile_card,
+    profile_page_layout, profile_parts, profile_tabs, programme_item, progress, qr_code,
+    radio_group, rating, registration_card, review_card, rsvp_button, safe_area_frame,
+    schema_viewer, search_view, seating_plan, select, separator, service_health_card,
+    settings_group, settings_layout, settings_row, sheet, side_nav, site_breadcrumb,
+    site_head_meta, site_mineral_strip, site_section_header, site_social_icon, skeleton, sonner,
+    spinner, state_message, stats_card, status_badge, subscription_status, switch, symptom_checker,
+    tab_nav, table, tabs, task_board, task_column, task_item, telemedicine_widget, textarea,
+    theme_toggle, ticket_card, time_tracker, timeline, timeline_scrubber, todo_item, toggle,
+    toggle_group, tooltip, update_prompt, usage_meter, verified_badge, vitals_display,
+    webhook_card,
 };
-use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
+use crate::node::{
+    DATA_TYPE, MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css,
+};
 
 /// What a host gives a part: its props, and the names of the slots it has content for.
 #[derive(Debug, Clone, Copy)]
@@ -341,6 +353,7 @@ type Part = fn(Given<'_>) -> Result<Node, Error>;
 /// The parts that show or take money: a price with no currency of its own takes its country's.
 const PRICED: &[&str] = &[
     "invoice",
+    "mzizi-job-card",
     "mzizi-listing-card",
     "mzizi-registration-card",
     "mzizi-rsvp-button",
@@ -637,6 +650,153 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(toggle_group::node(&toggle_group::read(g)?))
     }),
     ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
+    ("site-head-meta", |g| {
+        Ok(site_head_meta::node(&site_head_meta::read(g)?))
+    }),
+    ("discover-meta", |g| {
+        Ok(discover_meta::node(&discover_meta::read(g)?))
+    }),
+    ("site-breadcrumb", |g| {
+        Ok(site_breadcrumb::node(&site_breadcrumb::read(g)?))
+    }),
+    ("discover-breadcrumb", |g| {
+        Ok(discover_breadcrumb::node(&discover_breadcrumb::read(g)?))
+    }),
+    ("site-section-header", |g| {
+        Ok(site_section_header::node(&site_section_header::read(g)?))
+    }),
+    ("site-social-icon", |g| {
+        Ok(site_social_icon::node(&site_social_icon::read(g)?))
+    }),
+    ("mzizi-task-item", |g| {
+        Ok(task_item::node(&task_item::read(g)?))
+    }),
+    ("mzizi-task-column", |g| {
+        Ok(task_column::node(&task_column::read(g)?))
+    }),
+    ("kanban-board", |g| {
+        Ok(kanban_board::node(&kanban_board::read(g)?))
+    }),
+    ("task-board", |g| {
+        Ok(task_board::node(&task_board::read(g)?))
+    }),
+    ("todo-item", |g| Ok(todo_item::node(&todo_item::read(g)?))),
+    ("time-tracker", |g| {
+        Ok(time_tracker::node(&time_tracker::read(g)?))
+    }),
+    ("note-card", |g| Ok(note_card::node(&note_card::read(g)?))),
+    ("note-editor", |g| {
+        Ok(note_editor::node(&note_editor::read(g)?))
+    }),
+    ("assignee-picker", |g| {
+        Ok(assignee_picker::node(&assignee_picker::read(g)?))
+    }),
+    ("mzizi-job-card", |g| {
+        Ok(job_card::node(&job_card::read(g)?))
+    }),
+    ("mzizi-application-tracker", |g| {
+        Ok(application_tracker::node(&application_tracker::read(g)?))
+    }),
+    ("mzizi-lesson-card", |g| {
+        Ok(lesson_card::node(&lesson_card::read(g)?))
+    }),
+    ("mzizi-phrase-card", |g| {
+        Ok(phrase_card::node(&phrase_card::read(g)?))
+    }),
+    ("job-board-page", |g| {
+        Ok(job_board_page::node(&job_board_page::read(g)?))
+    }),
+    ("learning-page", |g| {
+        Ok(learning_page::node(&learning_page::read(g)?))
+    }),
+    ("code-block", |g| {
+        Ok(code_block::node(&code_block::read(g)?))
+    }),
+    ("code-tabs", |g| Ok(code_tabs::node(&code_tabs::read(g)?))),
+    ("code-editor", |g| {
+        Ok(code_editor::node(&code_editor::read(g)?))
+    }),
+    ("api-key-display", |g| {
+        Ok(api_key_display::node(&api_key_display::read(g)?))
+    }),
+    ("api-usage-meter", |g| {
+        Ok(api_usage_meter::node(&api_usage_meter::read(g)?))
+    }),
+    ("audit-log-entry", |g| {
+        Ok(audit_log_entry::node(&audit_log_entry::read(g)?))
+    }),
+    ("deployment-status-card", |g| {
+        Ok(deployment_status_card::node(&deployment_status_card::read(
+            g,
+        )?))
+    }),
+    ("endpoint-card", |g| {
+        Ok(endpoint_card::node(&endpoint_card::read(g)?))
+    }),
+    ("env-editor", |g| {
+        Ok(env_editor::node(&env_editor::read(g)?))
+    }),
+    ("feature-flag-toggle", |g| {
+        Ok(feature_flag_toggle::node(&feature_flag_toggle::read(g)?))
+    }),
+    ("json-viewer", |g| {
+        Ok(json_viewer::node(&json_viewer::read(g)?))
+    }),
+    ("log-viewer", |g| {
+        Ok(log_viewer::node(&log_viewer::read(g)?))
+    }),
+    ("node-status-card", |g| {
+        Ok(node_status_card::node(&node_status_card::read(g)?))
+    }),
+    ("schema-viewer", |g| {
+        Ok(schema_viewer::node(&schema_viewer::read(g)?))
+    }),
+    ("service-health-card", |g| {
+        Ok(service_health_card::node(&service_health_card::read(g)?))
+    }),
+    ("webhook-card", |g| {
+        Ok(webhook_card::node(&webhook_card::read(g)?))
+    }),
+    ("api-explorer-page", |g| {
+        Ok(api_explorer_page::node(&api_explorer_page::read(g)?))
+    }),
+    ("console-dashboard-page", |g| {
+        Ok(console_dashboard_page::node(&console_dashboard_page::read(
+            g,
+        )?))
+    }),
+    ("infrastructure-page", |g| {
+        Ok(infrastructure_page::node(&infrastructure_page::read(g)?))
+    }),
+    ("logs-page", |g| Ok(logs_page::node(&logs_page::read(g)?))),
+    ("appointment-card", |g| {
+        Ok(appointment_card::node(&appointment_card::read(g)?))
+    }),
+    ("vitals-display", |g| {
+        Ok(vitals_display::node(&vitals_display::read(g)?))
+    }),
+    ("health-record-summary", |g| {
+        Ok(health_record_summary::node(&health_record_summary::read(
+            g,
+        )?))
+    }),
+    ("medication-reminder", |g| {
+        Ok(medication_reminder::node(&medication_reminder::read(g)?))
+    }),
+    ("mzizi-health-dashboard", |g| {
+        Ok(health_dashboard::node(&health_dashboard::read(g)?))
+    }),
+    ("symptom-checker", |g| {
+        Ok(symptom_checker::node(&symptom_checker::read(g)?))
+    }),
+    ("telemedicine-widget", |g| {
+        Ok(telemedicine_widget::node(&telemedicine_widget::read(g)?))
+    }),
+    ("health-dashboard-page", |g| {
+        Ok(health_dashboard_page::node(&health_dashboard_page::read(
+            g,
+        )?))
+    }),
     ("usage-meter", |g| {
         Ok(usage_meter::node(&usage_meter::read(g)?))
     }),
@@ -685,6 +845,11 @@ fn tree(node: &Node, depth: usize) -> Json {
             "style".into(),
             Json::Object(Vec::new()),
             Json::List(vec![safe_css(css).as_str().into()]),
+        ]),
+        Node::Data(json) => Json::List(vec![
+            "script".into(),
+            Json::object(vec![("type", DATA_TYPE.into())]),
+            Json::List(vec![json.to_string().into()]),
         ]),
         Node::Element {
             tag,

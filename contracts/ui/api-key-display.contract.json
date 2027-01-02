@@ -1,0 +1,251 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/api-key-display",
+  "title": "ApiKeyDisplay",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A key to an API: what it is for, its last four characters, and the whole of it behind one press.",
+  "implementations": {
+    "astro": {
+      "registry": "api-key-display",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ApiKeyDisplay.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "api-key-display",
+      "identity": "contract"
+    },
+    "related": ["api-key-display"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "api-key",
+      "description": "Unique on the page."
+    },
+    {
+      "name": "apiKey",
+      "type": "string",
+      "required": true,
+      "description": "The key. All of it is in the page, so give it only to a page that may show it."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "What it is for."
+    },
+    {
+      "name": "warning",
+      "type": "string",
+      "required": false,
+      "description": "A line for what to know of it, such as that it is shown once."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `show` (\"Show\"), `hide` (\"Hide\"), `endsIn` (\"A key that ends in {last}\"), `hidden` (\"A key\"), `copy` (\"Copy the key\"), `copied` (\"Copied\"), `copyRefused` (\"Selected. Copy it with your keyboard.\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The dots say nothing of how long the key is.",
+    "The whole key is in the page, behind one press. An app that may not show it again gives only its last characters, and not this part.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "key-1",
+        "apiKey": "example-0000-0000-7f3a",
+        "name": "Farm app",
+        "warning": "Keep it out of code that others can read."
+      }
+    },
+    "short": {
+      "description": "A short key: none of it is shown.",
+      "props": {
+        "apiKey": "example"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "apiKey": "example-0000-0000-7f3a",
+        "words": {
+          "show": "Ratidza",
+          "hide": "Viga"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group"],
+    "keyboard": ["Enter or Space shows and hides it."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.1", "2.5.8"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the button that copies."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"api-key-display\"\n  when default shows p \"Farm app\"\n  when default shows code \"7f3a\"\n  when default shows summary \"Show\"\n  when default shows code \"example-0000-0000-7f3a\"\n  when language shows summary \"Ratidza\"\nend",
+  "checks": [
+    {
+      "say": "The whole key is closed away.",
+      "select": "details[open]",
+      "absent": true
+    },
+    {
+      "say": "A screen reader hears how it ends, and not the dots.",
+      "select": "summary > code[aria-hidden=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "That it is hidden is said.",
+      "select": "summary > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "A key that ends in 7f3a"
+    },
+    {
+      "say": "A short key shows none of itself.",
+      "state": "short",
+      "select": "summary > code",
+      "count": 1,
+      "text": "••••••••"
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"api-key-display\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This key"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"api-key-display\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This key"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"api-key-display\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The button that copies is hidden until the script of `mzizi-copy-button` shows it. Without that script the text is selected by hand.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

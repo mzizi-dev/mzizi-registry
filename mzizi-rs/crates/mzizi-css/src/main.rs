@@ -6,7 +6,7 @@
 //! class: `mzizi-profile.css` (profile and settings), `mzizi-tv-nav.css` (the TV menu),
 //! `mzizi-tv-settings.css`, `mzizi-reading-page.css` and `mzizi-shell.css` (the Astro header, phone menu,
 //! update prompt and sidebar) `card-deck.css` (the swipeable cards),
-//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-parts.css` (what the cards and rows share), `mzizi-cards.css` (the cards of a list and the box a post is written in), `mzizi-data.css` (tables, charts and timelines), `mzizi-artifact.css` (something that was made, and a diagram), `mzizi-events.css` (the parts of an event), `mzizi-seating.css` (the plan of a hall and its seats), `mzizi-device-code.css` (the card that links a television to a phone), `mzizi-markdown.css` (what somebody wrote), `mzizi-discover.css` (a Discover page), `mzizi-frame.css` (what makes them work on a page drawn in Rust, generated), `mzizi-navigation.css` (the app switcher, page numbers, tabs and search), `mzizi-actions.css`, `mzizi-forms.css` and `mzizi-feedback.css` (buttons, fields and messages), `mzizi-layout.css` and `mzizi-overlays.css`, `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
+//! `mzizi-workspace.css` (the search box, tasks and board), `mzizi-chat.css` (messages and their box), `mzizi-payment.css` (the parts of a pay page), `mzizi-map.css` (what lies on a map), `mzizi-parts.css` (what the cards and rows share), `mzizi-cards.css` (the cards of a list and the box a post is written in), `mzizi-data.css` (tables, charts and timelines), `mzizi-artifact.css` (something that was made, and a diagram), `mzizi-events.css` (the parts of an event), `mzizi-seating.css` (the plan of a hall and its seats), `mzizi-device-code.css` (the card that links a television to a phone), `mzizi-markdown.css` (what somebody wrote), `mzizi-discover.css` (a Discover page), `mzizi-site.css` (the small parts of a website), `mzizi-records.css` (what the cards and pages of work, health and development share), `mzizi-work.css`, `mzizi-health.css`, `mzizi-developer.css`, `mzizi-frame.css` (what makes them work on a page drawn in Rust, generated), `mzizi-navigation.css` (the app switcher, page numbers, tabs and search), `mzizi-actions.css`, `mzizi-forms.css` and `mzizi-feedback.css` (buttons, fields and messages), `mzizi-layout.css` and `mzizi-overlays.css`, `mzizi-sidebar.css` (the frame and its sidebar), `mzizi-status.css` (the error page and the offline line) and `mzizi-page.css` (page header and states
 //! without Tailwind). Lightning CSS lowers nesting and `color-mix()` for the browser
 //! targets below, and minifies. The output goes to `styles/pattern/dist/`.
 //!
@@ -23,7 +23,7 @@ use lightningcss::stylesheet::{ParserOptions, PrinterOptions, StyleSheet};
 use lightningcss::targets::{Browsers, Targets};
 
 /// The stylesheets to build, source name and output name.
-const SHEETS: [(&str, &str); 33] = [
+const SHEETS: [(&str, &str); 38] = [
     ("tokens.css", "tokens.min.css"),
     ("floor.css", "floor.min.css"),
     ("mzizi-theme.css", "mzizi-theme.min.css"),
@@ -57,6 +57,11 @@ const SHEETS: [(&str, &str); 33] = [
     ("mzizi-layout.css", "mzizi-layout.min.css"),
     ("mzizi-overlays.css", "mzizi-overlays.min.css"),
     ("mzizi-status.css", "mzizi-status.min.css"),
+    ("mzizi-site.css", "mzizi-site.min.css"),
+    ("mzizi-records.css", "mzizi-records.min.css"),
+    ("mzizi-work.css", "mzizi-work.min.css"),
+    ("mzizi-health.css", "mzizi-health.min.css"),
+    ("mzizi-developer.css", "mzizi-developer.min.css"),
 ];
 
 /// Browser floor: the first versions with `color-mix()`, nesting and `:is()` in the

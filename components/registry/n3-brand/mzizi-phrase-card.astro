@@ -1,0 +1,56 @@
+---
+/**
+ * PhraseCard — A phrase to learn: as it is said, what it means, how it sounds, and how
+ * it is used in a sentence.
+ *
+ * The markup is the Rust build's own (`mzizi-phrase-card.rs`): this file only puts it
+ * in the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/phrase-card.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The phrase. */
+  phrase: string;
+  /** What it means. */
+  translation: string;
+  /** The language of the phrase, in words. */
+  language: string;
+  /** The language of its meaning, in words. */
+  targetLanguage?: string;
+  /** The language of the phrase for a machine, as in `sn`, so a screen reader says it right. */
+  lang?: string;
+  /** The same for its meaning. */
+  translationLang?: string;
+  /** How it sounds, written down. */
+  pronunciation?: string;
+  /** The phrase in a sentence. */
+  example?: string;
+  /** What that sentence means. */
+  exampleTranslation?: string;
+  /** What it is about: "Greetings". */
+  category?: string;
+  /** The reader knows it. */
+  mastered?: boolean;
+  /** The address of a recording. */
+  audio?: string;
+  /** Where to practise it. */
+  practiceHref?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `listen` ("Listen to {phrase}"), `mastered` ("You know this one"), `practice` ("Practise"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("mzizi-phrase-card", Astro.props);
+---
+
+<Fragment set:html={html} />

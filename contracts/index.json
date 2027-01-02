@@ -423,7 +423,7 @@
       "file": "app/task-item.contract.json",
       "astro": "mzizi-task-item",
       "tsx": "mzizi-task-item",
-      "rs": null
+      "rs": "mzizi-task-item"
     },
     {
       "name": "app/task-column",
@@ -432,7 +432,7 @@
       "file": "app/task-column.contract.json",
       "astro": "mzizi-task-column",
       "tsx": "mzizi-task-column",
-      "rs": null
+      "rs": "mzizi-task-column"
     },
     {
       "name": "app/side-panel",
@@ -495,7 +495,7 @@
       "file": "discover/discover-meta.contract.json",
       "astro": "discover-meta",
       "tsx": "discover-meta",
-      "rs": null
+      "rs": "discover-meta"
     },
     {
       "name": "discover/discover-hero",
@@ -585,7 +585,7 @@
       "file": "discover/breadcrumb.contract.json",
       "astro": "discover-breadcrumb",
       "tsx": "discover-breadcrumb",
-      "rs": null
+      "rs": "discover-breadcrumb"
     },
     {
       "name": "discover/detail-actions",
@@ -630,7 +630,7 @@
       "file": "site/breadcrumb.contract.json",
       "astro": "site-breadcrumb",
       "tsx": "site-breadcrumb",
-      "rs": null
+      "rs": "site-breadcrumb"
     },
     {
       "name": "site/container",
@@ -648,7 +648,7 @@
       "file": "site/head-meta.contract.json",
       "astro": "site-head-meta",
       "tsx": "site-head-meta",
-      "rs": null
+      "rs": "site-head-meta"
     },
     {
       "name": "site/hero",
@@ -693,7 +693,7 @@
       "file": "site/section-header.contract.json",
       "astro": "site-section-header",
       "tsx": "site-section-header",
-      "rs": null
+      "rs": "site-section-header"
     },
     {
       "name": "site/social-icon",
@@ -702,7 +702,7 @@
       "file": "site/social-icon.contract.json",
       "astro": "site-social-icon",
       "tsx": "site-social-icon",
-      "rs": null
+      "rs": "site-social-icon"
     },
     {
       "name": "ui/native-select",
@@ -1567,6 +1567,375 @@
       "astro": "mzizi-search-view",
       "tsx": null,
       "rs": "mzizi-search-view"
+    },
+    {
+      "name": "ui/kanban-board",
+      "title": "KanbanBoard",
+      "version": "1.0.0",
+      "file": "ui/kanban-board.contract.json",
+      "astro": "kanban-board",
+      "tsx": null,
+      "rs": "kanban-board"
+    },
+    {
+      "name": "ui/task-board",
+      "title": "TaskBoard",
+      "version": "1.0.0",
+      "file": "ui/task-board.contract.json",
+      "astro": "task-board",
+      "tsx": null,
+      "rs": "task-board"
+    },
+    {
+      "name": "ui/todo-item",
+      "title": "TodoItem",
+      "version": "1.0.0",
+      "file": "ui/todo-item.contract.json",
+      "astro": "todo-item",
+      "tsx": null,
+      "rs": "todo-item"
+    },
+    {
+      "name": "ui/time-tracker",
+      "title": "TimeTracker",
+      "version": "1.0.0",
+      "file": "ui/time-tracker.contract.json",
+      "astro": "time-tracker",
+      "tsx": null,
+      "rs": "time-tracker"
+    },
+    {
+      "name": "ui/note-card",
+      "title": "NoteCard",
+      "version": "1.0.0",
+      "file": "ui/note-card.contract.json",
+      "astro": "note-card",
+      "tsx": null,
+      "rs": "note-card"
+    },
+    {
+      "name": "ui/note-editor",
+      "title": "NoteEditor",
+      "version": "1.0.0",
+      "file": "ui/note-editor.contract.json",
+      "astro": "note-editor",
+      "tsx": null,
+      "rs": "note-editor"
+    },
+    {
+      "name": "ui/assignee-picker",
+      "title": "AssigneePicker",
+      "version": "1.0.0",
+      "file": "ui/assignee-picker.contract.json",
+      "astro": "assignee-picker",
+      "tsx": null,
+      "rs": "assignee-picker"
+    },
+    {
+      "name": "ui/job-card",
+      "title": "JobCard",
+      "version": "1.0.0",
+      "file": "ui/job-card.contract.json",
+      "astro": "mzizi-job-card",
+      "tsx": null,
+      "rs": "mzizi-job-card"
+    },
+    {
+      "name": "ui/application-tracker",
+      "title": "ApplicationTracker",
+      "version": "1.0.0",
+      "file": "ui/application-tracker.contract.json",
+      "astro": "mzizi-application-tracker",
+      "tsx": null,
+      "rs": "mzizi-application-tracker"
+    },
+    {
+      "name": "ui/lesson-card",
+      "title": "LessonCard",
+      "version": "1.0.0",
+      "file": "ui/lesson-card.contract.json",
+      "astro": "mzizi-lesson-card",
+      "tsx": null,
+      "rs": "mzizi-lesson-card"
+    },
+    {
+      "name": "ui/phrase-card",
+      "title": "PhraseCard",
+      "version": "1.0.0",
+      "file": "ui/phrase-card.contract.json",
+      "astro": "mzizi-phrase-card",
+      "tsx": null,
+      "rs": "mzizi-phrase-card"
+    },
+    {
+      "name": "ui/job-board-page",
+      "title": "JobBoardPage",
+      "version": "1.0.0",
+      "file": "ui/job-board-page.contract.json",
+      "astro": "job-board-page",
+      "tsx": null,
+      "rs": "job-board-page"
+    },
+    {
+      "name": "ui/learning-page",
+      "title": "LearningPage",
+      "version": "1.0.0",
+      "file": "ui/learning-page.contract.json",
+      "astro": "learning-page",
+      "tsx": null,
+      "rs": "learning-page"
+    },
+    {
+      "name": "ui/appointment-card",
+      "title": "AppointmentCard",
+      "version": "1.0.0",
+      "file": "ui/appointment-card.contract.json",
+      "astro": "appointment-card",
+      "tsx": null,
+      "rs": "appointment-card"
+    },
+    {
+      "name": "ui/vitals-display",
+      "title": "VitalsDisplay",
+      "version": "1.0.0",
+      "file": "ui/vitals-display.contract.json",
+      "astro": "vitals-display",
+      "tsx": null,
+      "rs": "vitals-display"
+    },
+    {
+      "name": "ui/health-record-summary",
+      "title": "HealthRecordSummary",
+      "version": "1.0.0",
+      "file": "ui/health-record-summary.contract.json",
+      "astro": "health-record-summary",
+      "tsx": null,
+      "rs": "health-record-summary"
+    },
+    {
+      "name": "ui/medication-reminder",
+      "title": "MedicationReminder",
+      "version": "1.0.0",
+      "file": "ui/medication-reminder.contract.json",
+      "astro": "medication-reminder",
+      "tsx": null,
+      "rs": "medication-reminder"
+    },
+    {
+      "name": "ui/health-dashboard",
+      "title": "HealthDashboard",
+      "version": "1.0.0",
+      "file": "ui/health-dashboard.contract.json",
+      "astro": "mzizi-health-dashboard",
+      "tsx": null,
+      "rs": "mzizi-health-dashboard"
+    },
+    {
+      "name": "ui/symptom-checker",
+      "title": "SymptomChecker",
+      "version": "1.0.0",
+      "file": "ui/symptom-checker.contract.json",
+      "astro": "symptom-checker",
+      "tsx": null,
+      "rs": "symptom-checker"
+    },
+    {
+      "name": "ui/telemedicine-widget",
+      "title": "TelemedicineWidget",
+      "version": "1.0.0",
+      "file": "ui/telemedicine-widget.contract.json",
+      "astro": "telemedicine-widget",
+      "tsx": null,
+      "rs": "telemedicine-widget"
+    },
+    {
+      "name": "ui/health-dashboard-page",
+      "title": "HealthDashboardPage",
+      "version": "1.0.0",
+      "file": "ui/health-dashboard-page.contract.json",
+      "astro": "health-dashboard-page",
+      "tsx": null,
+      "rs": "health-dashboard-page"
+    },
+    {
+      "name": "ui/code-block",
+      "title": "CodeBlock",
+      "version": "1.0.0",
+      "file": "ui/code-block.contract.json",
+      "astro": "code-block",
+      "tsx": null,
+      "rs": "code-block"
+    },
+    {
+      "name": "ui/code-tabs",
+      "title": "CodeTabs",
+      "version": "1.0.0",
+      "file": "ui/code-tabs.contract.json",
+      "astro": "code-tabs",
+      "tsx": null,
+      "rs": "code-tabs"
+    },
+    {
+      "name": "ui/code-editor",
+      "title": "CodeEditor",
+      "version": "1.0.0",
+      "file": "ui/code-editor.contract.json",
+      "astro": "code-editor",
+      "tsx": null,
+      "rs": "code-editor"
+    },
+    {
+      "name": "ui/api-key-display",
+      "title": "ApiKeyDisplay",
+      "version": "1.0.0",
+      "file": "ui/api-key-display.contract.json",
+      "astro": "api-key-display",
+      "tsx": null,
+      "rs": "api-key-display"
+    },
+    {
+      "name": "ui/api-usage-meter",
+      "title": "ApiUsageMeter",
+      "version": "1.0.0",
+      "file": "ui/api-usage-meter.contract.json",
+      "astro": "api-usage-meter",
+      "tsx": null,
+      "rs": "api-usage-meter"
+    },
+    {
+      "name": "ui/audit-log-entry",
+      "title": "AuditLogEntry",
+      "version": "1.0.0",
+      "file": "ui/audit-log-entry.contract.json",
+      "astro": "audit-log-entry",
+      "tsx": null,
+      "rs": "audit-log-entry"
+    },
+    {
+      "name": "ui/deployment-status-card",
+      "title": "DeploymentStatusCard",
+      "version": "1.0.0",
+      "file": "ui/deployment-status-card.contract.json",
+      "astro": "deployment-status-card",
+      "tsx": null,
+      "rs": "deployment-status-card"
+    },
+    {
+      "name": "ui/endpoint-card",
+      "title": "EndpointCard",
+      "version": "1.0.0",
+      "file": "ui/endpoint-card.contract.json",
+      "astro": "endpoint-card",
+      "tsx": null,
+      "rs": "endpoint-card"
+    },
+    {
+      "name": "ui/env-editor",
+      "title": "EnvEditor",
+      "version": "1.0.0",
+      "file": "ui/env-editor.contract.json",
+      "astro": "env-editor",
+      "tsx": null,
+      "rs": "env-editor"
+    },
+    {
+      "name": "ui/feature-flag-toggle",
+      "title": "FeatureFlagToggle",
+      "version": "1.0.0",
+      "file": "ui/feature-flag-toggle.contract.json",
+      "astro": "feature-flag-toggle",
+      "tsx": null,
+      "rs": "feature-flag-toggle"
+    },
+    {
+      "name": "ui/json-viewer",
+      "title": "JsonViewer",
+      "version": "1.0.0",
+      "file": "ui/json-viewer.contract.json",
+      "astro": "json-viewer",
+      "tsx": null,
+      "rs": "json-viewer"
+    },
+    {
+      "name": "ui/log-viewer",
+      "title": "LogViewer",
+      "version": "1.0.0",
+      "file": "ui/log-viewer.contract.json",
+      "astro": "log-viewer",
+      "tsx": null,
+      "rs": "log-viewer"
+    },
+    {
+      "name": "ui/node-status-card",
+      "title": "NodeStatusCard",
+      "version": "1.0.0",
+      "file": "ui/node-status-card.contract.json",
+      "astro": "node-status-card",
+      "tsx": null,
+      "rs": "node-status-card"
+    },
+    {
+      "name": "ui/schema-viewer",
+      "title": "SchemaViewer",
+      "version": "1.0.0",
+      "file": "ui/schema-viewer.contract.json",
+      "astro": "schema-viewer",
+      "tsx": null,
+      "rs": "schema-viewer"
+    },
+    {
+      "name": "ui/service-health-card",
+      "title": "ServiceHealthCard",
+      "version": "1.0.0",
+      "file": "ui/service-health-card.contract.json",
+      "astro": "service-health-card",
+      "tsx": null,
+      "rs": "service-health-card"
+    },
+    {
+      "name": "ui/webhook-card",
+      "title": "WebhookCard",
+      "version": "1.0.0",
+      "file": "ui/webhook-card.contract.json",
+      "astro": "webhook-card",
+      "tsx": null,
+      "rs": "webhook-card"
+    },
+    {
+      "name": "ui/api-explorer-page",
+      "title": "ApiExplorerPage",
+      "version": "1.0.0",
+      "file": "ui/api-explorer-page.contract.json",
+      "astro": "api-explorer-page",
+      "tsx": null,
+      "rs": "api-explorer-page"
+    },
+    {
+      "name": "ui/console-dashboard-page",
+      "title": "ConsoleDashboardPage",
+      "version": "1.0.0",
+      "file": "ui/console-dashboard-page.contract.json",
+      "astro": "console-dashboard-page",
+      "tsx": null,
+      "rs": "console-dashboard-page"
+    },
+    {
+      "name": "ui/infrastructure-page",
+      "title": "InfrastructurePage",
+      "version": "1.0.0",
+      "file": "ui/infrastructure-page.contract.json",
+      "astro": "infrastructure-page",
+      "tsx": null,
+      "rs": "infrastructure-page"
+    },
+    {
+      "name": "ui/logs-page",
+      "title": "LogsPage",
+      "version": "1.0.0",
+      "file": "ui/logs-page.contract.json",
+      "astro": "logs-page",
+      "tsx": null,
+      "rs": "logs-page"
     }
   ]
 }

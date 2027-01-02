@@ -1,0 +1,282 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/time-tracker",
+  "title": "TimeTracker",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A clock that counts the time spent on something: what it counts, how long so far, and buttons to start, pause and stop.",
+  "implementations": {
+    "astro": {
+      "registry": "time-tracker",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/TimeTracker.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "time-tracker",
+      "identity": "contract"
+    },
+    "related": ["time-tracker"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What is being counted. It is also what the clock is called."
+    },
+    {
+      "name": "seconds",
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "What it has counted so far."
+    },
+    {
+      "name": "clock",
+      "type": "\"stopped\" | \"running\" | \"paused\"",
+      "required": false,
+      "default": "stopped",
+      "values": ["stopped", "running", "paused"],
+      "description": "Whether it counts."
+    },
+    {
+      "name": "compact",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "In one line with other things: no card round it, and its name only read."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `start` (\"Start\"), `resume` (\"Resume\"), `pause` (\"Pause\"), `stop` (\"Stop\"), `running` (\"Counting\"), `paused` (\"Paused\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "It shows the time it is given. A page that is drawn again, or a script of the app's own, moves it on.",
+    "Only what can be done now has a button: a running clock can be paused or stopped, and a paused one can go on.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Ploughing",
+        "seconds": 3845,
+        "clock": "running",
+        "action": "/time"
+      }
+    },
+    "stopped": {
+      "description": "Nothing counted yet.",
+      "props": {
+        "label": "Ploughing",
+        "action": "/time"
+      }
+    },
+    "paused": {
+      "description": "It stands still.",
+      "props": {
+        "label": "Ploughing",
+        "seconds": 245,
+        "clock": "paused",
+        "action": "/time",
+        "compact": true
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "label": "Kurima",
+        "seconds": 60,
+        "clock": "running",
+        "action": "/time",
+        "words": {
+          "pause": "Mira",
+          "stop": "Pedza",
+          "running": "Inoverenga"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group", "timer"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [
+      "role=\"timer\" is on the time alone, so a screen reader does not read the buttons with it."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything but the seconds moving by themselves."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"time-tracker\"\n  label is \"Ploughing\"\n  when default shows time \"1:04:05\"\n  when default shows button \"Pause\"\n  when default shows button \"Stop\"\n  when stopped shows button \"Start\"\n  when paused shows button \"Resume\"\n  when paused shows time \"4:05\"\n  when language shows button \"Mira\"\nend",
+  "checks": [
+    {
+      "say": "The time is written for a machine too.",
+      "select": "time[datetime=\"PT1H4M5S\"]",
+      "count": 1
+    },
+    {
+      "say": "It says that it counts, in words.",
+      "select": "[data-slot=\"record-state\"][data-tone=\"good\"]",
+      "count": 1,
+      "text": "Counting"
+    },
+    {
+      "say": "A clock that was never started has only one thing to do.",
+      "state": "stopped",
+      "select": "button",
+      "count": 1
+    },
+    {
+      "say": "What is asked for is sent.",
+      "select": "button[type=\"submit\"][name=\"do\"][value=\"pause\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"time-tracker\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Time tracker"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"time-tracker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Time tracker"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"time-tracker\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "It has no script of its own yet, so the seconds move when the page is drawn again or when the app moves them.",
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

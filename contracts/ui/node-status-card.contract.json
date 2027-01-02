@@ -1,0 +1,292 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/node-status-card",
+  "title": "NodeStatusCard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "A machine that somebody runs for a network: whether it is there, how long it has been, how many it talks to and how full it is.",
+  "implementations": {
+    "astro": {
+      "registry": "node-status-card",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/NodeStatusCard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "node-status-card",
+      "identity": "contract"
+    },
+    "related": ["node-status-card"]
+  },
+  "props": [
+    {
+      "name": "nodeId",
+      "type": "string",
+      "required": true,
+      "description": "What it is called in the network."
+    },
+    {
+      "name": "type",
+      "type": "\"consumer\" | \"business\" | \"infrastructure\"",
+      "required": false,
+      "default": "consumer",
+      "values": ["consumer", "business", "infrastructure"],
+      "description": "What kind of machine it is."
+    },
+    {
+      "name": "status",
+      "type": "\"offline\" | \"syncing\" | \"online\"",
+      "required": false,
+      "default": "offline",
+      "values": ["offline", "syncing", "online"],
+      "description": "Whether it is there. It is always a word."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page."
+    },
+    {
+      "name": "uptime",
+      "type": "number | string",
+      "required": false,
+      "description": "How much of the time it was there, out of 100."
+    },
+    {
+      "name": "peerCount",
+      "type": "number",
+      "required": false,
+      "description": "How many others it talks to."
+    },
+    {
+      "name": "storageUsedGB",
+      "type": "number | string",
+      "required": false,
+      "description": "How much of its room is used, in GB."
+    },
+    {
+      "name": "storageTotalGB",
+      "type": "number | string",
+      "required": false,
+      "description": "How much room it has, in GB."
+    },
+    {
+      "name": "nhcEarned",
+      "type": "number | string",
+      "required": false,
+      "description": "What it has earned so far."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "How the reader writes a number."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `uptime` (\"Uptime\"), `peers` (\"Peers\"), `earned` (\"Earned so far\"), `storage` (\"Storage\"), `storageUsed` (\"{used} of {total} GB\"), `consumer` (\"Home\"), `business` (\"Business\"), `infrastructure` (\"Infrastructure\"), `offline` (\"Offline\"), `syncing` (\"Catching up\"), `online` (\"Online\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "What it has earned is shown as it is given, and never as an amount of money or as what it will earn.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "nodeId": "harare-02",
+        "type": "business",
+        "status": "online",
+        "href": "/nodes/2",
+        "uptime": 99.4,
+        "peerCount": 38,
+        "storageUsedGB": 212,
+        "storageTotalGB": 500,
+        "nhcEarned": 12.5,
+        "locale": "en"
+      }
+    },
+    "away": {
+      "description": "It is not there.",
+      "props": {
+        "nodeId": "mutare-01",
+        "status": "offline"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "nodeId": "harare-02",
+        "status": "syncing",
+        "peerCount": 3,
+        "words": {
+          "syncing": "Iri kubatanidza"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["article", "heading", "definition", "progressbar"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "cobalt", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"node-status-card\"\n  when default shows h3 \"harare-02\"\n  when default shows span \"Online\"\n  when default shows p \"Business\"\n  when default shows dd \"99.4%\"\n  when default shows span \"212 of 500 GB\"\n  when away shows span \"Offline\"\n  when language shows span \"Iri kubatanidza\"\nend",
+  "checks": [
+    {
+      "say": "How full it is has a name and a value.",
+      "select": "progress[aria-label=\"Storage\"][value=\"212\"][max=\"500\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not known is not claimed.",
+      "state": "away",
+      "select": "dl, progress",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"node-status-card\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This machine"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"node-status-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This machine"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"node-status-card\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

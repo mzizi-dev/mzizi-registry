@@ -17,7 +17,10 @@
       "registry": "discover-breadcrumb",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "discover-breadcrumb",
+      "identity": "contract"
+    },
     "related": ["site-breadcrumb", "discover-hero"]
   },
   "props": [

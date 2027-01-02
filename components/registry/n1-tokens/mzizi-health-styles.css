@@ -1,0 +1,187 @@
+/* GENERATED from styles/pattern/mzizi-health.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-health.css: the Mzizi look of somebody's health: a visit, what was measured, a
+ * medicine, what they feel, a call, and the record and the page that hold them.
+ *
+ * It targets the attributes that appointment-card, vitals-display,
+ * health-record-summary, medication-reminder, mzizi-health-dashboard, symptom-checker,
+ * telemedicine-widget and health-dashboard-page emit in Rust, and reads values only
+ * from tokens.css. Load it once, after mzizi-records.css. Nothing in it moves.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --foreground --fs-h4 --fs-small
+ *   --muted-foreground --primary --r-md --r-sm --r-xs --radius-unit --ring
+ *   --space-label-gap --status-warning-container --status-warning-on-container
+ *   --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── A visit ───────────────────────────────────────────────────────────────── */
+
+[data-slot="visit-when"] {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5625rem;
+  margin: 0;
+  font-weight: 500;
+  & > svg { flex-shrink: 0; width: 1.0625rem; height: 1.0625rem; translate: 0 0.1875rem; }
+}
+[data-slot="appointment-card"] {
+  & > :is([data-slot="fact"], [data-slot="record-state"]) { justify-self: start; }
+  &[data-status="cancelled"] [data-slot="visit-when"] { color: var(--muted-foreground); text-decoration-line: line-through; }
+}
+
+/* ── What was measured ─────────────────────────────────────────────────────── */
+
+[data-slot="vitals"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  gap: 1.3125rem 0.875rem;
+  margin: 0;
+}
+[data-slot="vital"] {
+  min-width: 0;
+  & > dt { color: var(--muted-foreground); font-size: var(--fs-small); }
+  & > dd { margin: 0; font-size: var(--fs-small); }
+  & > dd > [data-slot="fact"] { color: var(--muted-foreground); }
+  & > [data-slot="vital-value"] { font-size: var(--fs-h4); font-weight: 600; font-variant-numeric: tabular-nums; }
+}
+[data-slot="vital-unit"] { color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 400; }
+
+/* ── The record ────────────────────────────────────────────────────────────── */
+
+[data-slot="health-lines"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; margin: 0; }
+/* What a line is called stands beside it where there is room, and over it where there is not. */
+[data-slot="health-line"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: a name and what it says, which are one line of text */
+  min-width: 0;
+  & > dt { flex: 0 0 7.4375rem; color: var(--muted-foreground); font-size: var(--fs-small); line-height: 1.75; }
+  & > dd { flex: 1 1 10.5rem; min-width: 0; margin: 0; }
+}
+[data-slot="health-allergies"] { display: flex; flex-wrap: wrap; gap: 0.4375rem; margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: each pill carries its own inset */
+
+/* ── A medicine ────────────────────────────────────────────────────────────── */
+
+[data-slot="dose"] { margin: 0; }
+[data-slot="dose-time"] { font-size: var(--fs-h4); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.5; }
+[data-slot="medication-reminder"]:not([data-done="waiting"]) [data-slot="dose-time"] { color: var(--muted-foreground); }
+
+/* ── At a glance ───────────────────────────────────────────────────────────── */
+
+[data-slot="health-title"] { margin: 0; font-size: var(--fs-h4); font-weight: 600; line-height: 1.5; }
+[data-slot="health-part"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4375rem; min-width: 0; }
+[data-slot="health-part"] + [data-slot="health-part"] { margin-block-start: 0.4375rem; }
+[data-slot="health-rows"] { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; } /* mzizi-spacing-exempt: the card round it carries the inset */
+[data-slot="health-row"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 0.1875rem; /* mzizi-spacing-exempt: the lines of one row of text */
+  min-width: 0;
+  padding-block: 0.875rem;
+  & > strong { font-weight: 500; }
+  & > [data-slot="button"] { margin-block-start: 0.4375rem; }
+  & + & { border-block-start: 1px solid var(--border); }
+  &:first-child { padding-block-start: 0.4375rem; } /* mzizi-spacing-exempt: it stands right under its heading */
+  &:last-child { padding-block-end: 0.4375rem; } /* mzizi-spacing-exempt: the card round it carries the inset */
+}
+
+/* ── What somebody feels ───────────────────────────────────────────────────── */
+
+[data-slot="symptom-checker"] { gap: 1.3125rem; }
+[data-slot="symptom-urgent"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5625rem;
+  padding: 0.875rem;
+  border-radius: var(--r-md);
+  background-color: var(--status-warning-container);
+  color: var(--status-warning-on-container);
+  font-weight: 500;
+  & > svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; margin-block-start: 0.125rem; }
+  & > span { min-width: 0; }
+  & a {
+    position: relative;
+    color: inherit;
+    font-weight: 700;
+    text-underline-offset: 0.1875rem;
+    &::after { content: ""; position: absolute; top: 50%; left: 50%; width: max(100%, var(--target-floor)); height: var(--target-floor); translate: -50% -50%; }
+    &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--r-xs); }
+  }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+:is([data-slot="symptom-where"], [data-slot="symptom-severity"]) {
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: the card round it carries the inset */
+  border: 0;
+  & > legend { margin-block-end: 0.4375rem; padding: 0; font-weight: 600; } /* mzizi-spacing-exempt: a name over its choices */
+}
+[data-slot="symptom-choices"] { display: flex; flex-wrap: wrap; gap: 0.5625rem; }
+[data-slot="symptom-choice"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.8125rem;
+  padding: 0.4375rem 0.875rem; /* mzizi-spacing-exempt: a choice as high as a field */
+  border-radius: calc(var(--radius-unit) * 2);
+  box-shadow: inset 0 0 0 1px var(--border-control);
+  cursor: pointer;
+  & > input { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; margin: 0; accent-color: var(--primary); }
+  & > input:focus-visible { outline: none; }
+  &:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &:has(:checked) { box-shadow: inset 0 0 0 2px var(--primary); font-weight: 500; }
+  [data-slot="symptom-severity"] & { flex: 1 1 auto; }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+[data-slot="symptom-field"] { display: grid; gap: var(--space-label-gap); min-width: 0; & > label { font-weight: 600; } }
+
+/* ── A call ────────────────────────────────────────────────────────────────── */
+
+/* A picture of the person, or their face where there is no moving one. The reader's own lies in its corner. */
+[data-slot="call-picture"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  max-height: 70dvh;
+  border-radius: var(--r-md);
+  background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+  & > video { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+  @media (min-width: 40rem) { aspect-ratio: 16 / 9; }
+  @media (forced-colors: active) { outline: 1px solid; }
+}
+[data-slot="call-own"] {
+  position: absolute;
+  inset-block-end: 0.875rem;
+  inset-inline-end: 0.875rem;
+  overflow: hidden;
+  width: clamp(5.25rem, 28%, 10.5rem);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-sm);
+  background-color: color-mix(in oklab, var(--foreground) 24%, var(--card));
+  box-shadow: 0 0 0 2px var(--card);
+  & > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+}
+[data-slot="call-about"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: the words of one line */
+  min-width: 0;
+  & > strong { font-weight: 600; }
+}
+[data-slot="call-time"] { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+[data-slot="call-controls"] { display: flex; flex-wrap: wrap; gap: 0.5625rem; margin: 0; & > [data-slot="button"] { flex: 1 1 auto; } }
+
+/* ── The page ──────────────────────────────────────────────────────────────── */
+
+[data-slot="health-page"] { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1.75rem; min-width: 0; }
+@container record-page (min-width: 56rem) {
+  [data-slot="health-page"]:has(> [data-slot="record-section"] + [data-slot="record-section"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

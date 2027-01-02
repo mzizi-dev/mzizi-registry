@@ -77,6 +77,47 @@ const PARTS = [
   "mzizi-settings-group",
   "mzizi-settings-row",
   "mzizi-verified-badge",
+  "kanban-board",
+  "task-board",
+  "todo-item",
+  "time-tracker",
+  "note-card",
+  "note-editor",
+  "assignee-picker",
+  "mzizi-job-card",
+  "mzizi-application-tracker",
+  "mzizi-lesson-card",
+  "mzizi-phrase-card",
+  "job-board-page",
+  "learning-page",
+  "appointment-card",
+  "vitals-display",
+  "health-record-summary",
+  "medication-reminder",
+  "mzizi-health-dashboard",
+  "symptom-checker",
+  "telemedicine-widget",
+  "health-dashboard-page",
+  "code-block",
+  "code-tabs",
+  "code-editor",
+  "api-key-display",
+  "api-usage-meter",
+  "audit-log-entry",
+  "deployment-status-card",
+  "endpoint-card",
+  "env-editor",
+  "feature-flag-toggle",
+  "json-viewer",
+  "log-viewer",
+  "node-status-card",
+  "schema-viewer",
+  "service-health-card",
+  "webhook-card",
+  "api-explorer-page",
+  "console-dashboard-page",
+  "infrastructure-page",
+  "logs-page",
 ];
 const modules = import.meta.glob<{ default: unknown }>(
   "/components/registry/*/*.astro",
@@ -106,6 +147,17 @@ function tree(nodes: AnyNode[]): unknown[] {
     return [[n.name, attrs, mark ? [] : tree(n.children)]];
   });
 }
+/** The fields of an example in name order, as the Rust tests read them: a part that shows data keeps its order. */
+function byName(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(byName);
+  if (value === null || typeof value !== "object" || value instanceof URL)
+    return value;
+  return Object.fromEntries(
+    Object.entries(value)
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([name, one]) => [name, byName(one)]),
+  );
+}
 const parse = (html: string) => tree(parseDocument(html).children);
 
 const contracts = loadContracts();
@@ -125,7 +177,10 @@ describe("the Astro build is the Rust build", () => {
       Object.entries(modules).find(([file]) =>
         file.endsWith(`/${name}.astro`),
       )![1].default as Parameters<AstroContainer["renderToString"]>[0],
-      { props: hydrate(body.props), slots: body.slots ?? {} },
+      {
+        props: byName(hydrate(body.props)) as Record<string, unknown>,
+        slots: body.slots ?? {},
+      },
     );
     const golden = readFileSync(
       path.join(GOLDENS, name, `${state}.html`),

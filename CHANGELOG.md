@@ -35,6 +35,20 @@ Refs #963. Something that was made in a chat can be opened beside it, looked at,
 - **A table drawn as cards on a phone** has no line for a cell with nothing in it.
 - The viewer and the diagram are one Rust build each with a thin Astro file, held to the contracts `ui/artifact` and `ui/diagram` 1.0.0. The script of `mzizi-side-panel` moved to `setupSidePanels` in `shell-parts`, so that both use it. Nothing in it changed.
 
+### Added — work, health, developer and page head parts, built once in Rust (2027-01-02)
+
+Refs #978, #973. 49 parts that had only a React or an Astro build are written once in Rust, and Astro draws the new ones from that same build. The React versions stay as they are.
+
+- **Site:** `site-head-meta`, `discover-meta`, `site-breadcrumb`, `discover-breadcrumb`, `site-section-header` and `site-social-icon`. A page drawn in Rust can now write its own title, description, sharing picture and structured data.
+- **Work and learning:** `kanban-board`, `task-board`, `mzizi-task-item`, `mzizi-task-column`, `todo-item`, `time-tracker`, `note-card`, `note-editor`, `assignee-picker`, `mzizi-job-card`, `mzizi-application-tracker`, `mzizi-lesson-card`, `mzizi-phrase-card`, `job-board-page` and `learning-page`. A card on a board is moved by a press, so it works by keyboard and with no script. A wage is shown in its own currency, or in that of the `country` it is paid in; with neither, none is guessed.
+- **Health:** `appointment-card`, `vitals-display`, `health-record-summary`, `medication-reminder`, `mzizi-health-dashboard`, `symptom-checker`, `telemedicine-widget` and `health-dashboard-page`. Nothing is claimed that the app did not give: a reading is called fine only where the app says so, and a record nobody asked about says "Not known" and never "None".
+- **Developer:** `code-block`, `code-tabs`, `code-editor`, `api-key-display`, `api-usage-meter`, `audit-log-entry`, `deployment-status-card`, `endpoint-card`, `env-editor`, `feature-flag-toggle`, `json-viewer`, `log-viewer`, `node-status-card`, `schema-viewer`, `service-health-card`, `webhook-card`, `api-explorer-page`, `console-dashboard-page`, `infrastructure-page` and `logs-page`. A saved secret is never written back into the page, and a log is filtered with no script.
+- **Each has its own failed, missing and loading version**, with words an app can change, and a list says so when it is empty.
+- **Five stylesheets**, each an item to install: `mzizi-site-styles`, `mzizi-records-styles`, `mzizi-work-styles`, `mzizi-health-styles` and `mzizi-developer-styles`. A card is soft, with an edge only where the device asks for one. Nothing is under 45px to press on a phone, and nothing is squeezed at 320px.
+- **`mzizi-core`** has the rules behind them in three features, `work`, `health` and `developer`: what a clock, a visit and a job application can do next, and how near a limit is.
+- **`mzizi-roots`:** a node for structured data (`Node::Data`), and a contract is held to every element a part draws at its root, not only the first.
+- **Fixed: a part brings every sheet it needs.** `styles::for_parts` gave a part its own sheet and not those of the parts it is made of, so an event card in a Rust app came without the look of its picture, its facts and its pills. The list is now read from what each part draws with.
+
 ### Added — a price is shown in its country's own currency, and Zimbabwe is US dollars (2027-01-02, #950)
 
 Refs #569. An app no longer has to name a currency where it can name a country: `country="ZW"` shows US dollars, `"ZA"` rand, `"SG"` Singapore dollars and `"RW"` francs with no cents. The country also finishes a language that names none, so "en" in Zimbabwe reads US$12.50 and in South Africa R 12,50.
