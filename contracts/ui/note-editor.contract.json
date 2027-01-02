@@ -1,0 +1,297 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/note-editor",
+  "title": "NoteEditor",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Where a note is written: its name, its words and its tags, in one form that saves with no script.",
+  "implementations": {
+    "astro": {
+      "registry": "note-editor",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/NoteEditor.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "note-editor",
+      "identity": "contract"
+    },
+    "related": ["note-editor"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "default": "note",
+      "description": "Unique on the page: the ids of its fields are made from it."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": "What it is called."
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "required": false,
+      "description": "Its words."
+    },
+    {
+      "name": "tags",
+      "type": "string[]",
+      "required": false,
+      "description": "Its tags."
+    },
+    {
+      "name": "lastSaved",
+      "type": "string",
+      "required": false,
+      "description": "When it was last saved, in short words."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "default": "Start writing…",
+      "description": "What the empty note says."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `title` (\"Title\"), `content` (\"Note\"), `newTag` (\"Add a tag\"), `tags` (\"Tags\"), `removeTag` (\"Remove the tag {tag}\"), `saved` (\"Saved {when}\"), `save` (\"Save\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Enter in its name or in the field for a tag saves the note.",
+    "A tag is added by writing it and saving, and taken off by its own button.",
+    "It never says that it is saved unless the app says when.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "action": "/notes/4",
+        "title": "Seed prices",
+        "content": "Ask about 25 kg bags.",
+        "tags": ["farm", "buying"],
+        "lastSaved": "at 09:12"
+      }
+    },
+    "new": {
+      "description": "Nothing written yet.",
+      "props": {
+        "action": "/notes"
+      }
+    },
+    "read-only": {
+      "description": "Nowhere to send it: it can be read and not changed.",
+      "props": {
+        "title": "Seed prices",
+        "content": "Ask about 25 kg bags.",
+        "tags": ["farm"]
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "action": "/notes",
+        "placeholder": "Tanga kunyora…",
+        "words": {
+          "title": "Musoro",
+          "save": "Chengeta",
+          "newTag": "Wedzera chiratidzo"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["textbox", "status", "list"],
+    "keyboard": ["Enter in a field of one line saves it."],
+    "focus": ["The whole card shows the focus of its words."],
+    "aria": [],
+    "wcag": ["1.3.1", "2.1.1", "2.5.8", "3.3.2", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything. Saving draws the page again."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"note-editor\"\n  when default shows button \"Save\"\n  when default shows textarea \"Ask about 25 kg bags.\"\n  when default shows p \"Saved at 09:12\"\n  when language shows button \"Chengeta\"\nend",
+  "checks": [
+    {
+      "say": "Every field has a name for a screen reader.",
+      "state": "default",
+      "select": "input[aria-label=\"Title\"], textarea[aria-label=\"Note\"], input[aria-label=\"Add a tag\"]",
+      "count": 3
+    },
+    {
+      "say": "Each tag can be taken off.",
+      "select": "button[type=\"submit\"][name=\"removeTag\"]",
+      "count": 2
+    },
+    {
+      "say": "The first button of the form saves, so Enter does too.",
+      "select": "form > button[hidden][value=\"save\"]",
+      "count": 1
+    },
+    {
+      "say": "When it was saved is told as it changes.",
+      "select": "p[role=\"status\"]",
+      "count": 1
+    },
+    {
+      "say": "What can only be read has no button.",
+      "state": "read-only",
+      "select": "button, form",
+      "absent": true
+    },
+    {
+      "say": "And its fields can't be changed.",
+      "state": "read-only",
+      "select": "textarea[readonly]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"note-editor\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This note"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"note-editor\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This note"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"note-editor\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

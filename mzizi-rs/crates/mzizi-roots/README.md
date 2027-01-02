@@ -111,6 +111,13 @@ browser's own dialog or popover and needs no script; `styles/pattern/mzizi-overl
 `site_mineral_strip` and `app_brand_mark`, `mzizi-discover.css` the Discover parts, and `card-deck.css`
 the `card_deck`, whose rules are `mzizi-core-layout.wasm`.
 
+The parts of work and learning, of health and of what developers use are in `mzizi-work.css`, `mzizi-health.css`
+and `mzizi-developer.css`, each over `mzizi-records.css`, which has their shared frame. Every one of them is a
+form or a link where something can be done, so it works before any script runs, and every one has a version
+for data that is on its way, is missing or failed. `site_section_header`, `site_breadcrumb`,
+`discover_breadcrumb` and `site_social_icon` are in `mzizi-site.css`; `site_head_meta` and `discover_meta`
+write what belongs in a page's `<head>`.
+
 A host that is not Rust asks for a part by name, with its props as JSON, and gets the same markup
 (`draw::draw`). The registry's `mzizi-part` and `mzizi-part-react` do that for an Astro and a React page.
 

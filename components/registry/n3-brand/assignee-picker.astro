@@ -1,0 +1,48 @@
+---
+/**
+ * AssigneePicker — Who has a task, and behind one press the list of people to choose
+ * from: one of them, or several.
+ *
+ * The markup is the Rust build's own (`assignee-picker.rs`): this file only puts it in
+ * the page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/assignee-picker.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** Unique on the page. */
+  id?: string;
+  /** What the choice is called in the form. */
+  name?: string;
+  /** The people to choose from. */
+  assignees: { id: string; name: string; avatar?: string; available?: boolean }[];
+  /** The ids of who has it now. */
+  selected?: string[];
+  /** More than one person can have it. */
+  multiple?: boolean;
+  /** What it says while nobody has it. */
+  placeholder?: string;
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `assigned` ("Assigned to"), `available` ("Free"), `away` ("Away"), `save` ("Assign"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("assignee-picker", Astro.props);
+---
+
+<Fragment set:html={html} />

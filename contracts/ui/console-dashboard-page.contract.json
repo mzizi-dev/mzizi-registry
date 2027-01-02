@@ -1,0 +1,308 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/console-dashboard-page",
+  "title": "ConsoleDashboardPage",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The first page of a developer's console: their projects and how each is doing, what they use, and what goes through.",
+  "implementations": {
+    "astro": {
+      "registry": "console-dashboard-page",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ConsoleDashboardPage.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "console-dashboard-page",
+      "identity": "contract"
+    },
+    "related": ["console-dashboard-page"]
+  },
+  "props": [
+    {
+      "name": "projects",
+      "type": "{ name: string; status: \"active\" | \"deploying\" | \"error\" | \"paused\"; href?: string; lastDeploy?: string; region?: string }[]",
+      "required": false,
+      "default": [],
+      "description": "The projects."
+    },
+    {
+      "name": "newHref",
+      "type": "string",
+      "required": false,
+      "description": "Where to make a project."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Dashboard",
+      "description": "The page's `<h1>`."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line about it."
+    },
+    {
+      "name": "inShell",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The shell round it has the page's `<main>` already."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No projects yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "Your first project shows up here.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `projects` (\"Projects\"), `usage` (\"Usage\"), `traffic` (\"Traffic\"), `new` (\"New project\"), `active` (\"Running\"), `deploying` (\"Being put live\"), `error` (\"Failed\"), `paused` (\"Paused\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [
+    {
+      "name": "usage",
+      "description": "What is used."
+    },
+    {
+      "name": "traffic",
+      "description": "What goes through."
+    },
+    {
+      "name": "default",
+      "description": "More."
+    },
+    {
+      "name": "actions",
+      "description": "What can be done, beside the heading."
+    }
+  ],
+  "behaviour": [
+    "With no projects it says how to make the first.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Your projects",
+        "newHref": "/new",
+        "projects": [
+          {
+            "name": "farm-app",
+            "status": "active",
+            "href": "/p/1",
+            "lastDeploy": "2 hours ago",
+            "region": "Harare"
+          },
+          {
+            "name": "weather-worker",
+            "status": "deploying"
+          },
+          {
+            "name": "old-site",
+            "status": "error",
+            "lastDeploy": "Yesterday"
+          }
+        ]
+      },
+      "slots": {
+        "usage": "<p id='u'>4,200 requests</p>",
+        "traffic": "<p id='t'>Chart</p>"
+      }
+    },
+    "empty": {
+      "description": "No projects yet.",
+      "props": {
+        "newHref": "/new"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Mapurojekiti",
+        "projects": [
+          {
+            "name": "farm-app",
+            "status": "active"
+          }
+        ],
+        "words": {
+          "active": "Iri kushanda",
+          "projects": "Mapurojekiti ako"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["main", "region", "heading", "list"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "cobalt", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "Projects stand under each other on a phone, and two or three beside each other where each has room."
+  ],
+  "contract": "contract\n  slot is \"console-dashboard-page\"\n  when default shows h1 \"Your projects\"\n  when default shows h3 \"farm-app\"\n  when default shows span \"Running\"\n  when default shows h2 \"Usage\"\n  when default shows a \"New project\"\n  when empty shows h1 \"Dashboard\"\n  when empty shows h3 \"No projects yet\"\n  when language shows h2 \"Mapurojekiti ako\"\n  when language shows span \"Iri kushanda\"\nend",
+  "checks": [
+    {
+      "say": "Each project is in the list.",
+      "select": "ul > li > article",
+      "count": 3
+    },
+    {
+      "say": "How it is doing is a word with its colour.",
+      "select": "[data-slot=\"record-state\"][data-tone=\"bad\"]",
+      "count": 1,
+      "text": "Failed"
+    },
+    {
+      "say": "A part with nothing in it is not there.",
+      "state": "empty",
+      "select": "section[aria-label=\"Usage\"]",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"console-dashboard-page\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The dashboard"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"console-dashboard-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The dashboard"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"console-dashboard-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

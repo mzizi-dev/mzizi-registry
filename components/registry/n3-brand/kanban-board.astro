@@ -1,0 +1,43 @@
+---
+/**
+ * KanbanBoard — A board of work in columns, and a way to move a task from one to
+ * another that needs neither dragging nor a script.
+ *
+ * The markup is the Rust build's own (`kanban-board.rs`): this file only puts it in the
+ * page, and has none of its own. What it does, and what each slot is for, is in
+ * `contracts/ui/kanban-board.contract.json`. It carries no class: the look is in
+ * `styles/pattern/mzizi-workspace.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+import type { TaskState } from "./mzizi-task-state";
+interface Props {
+  /** Unique on the page: the names of its columns are made from it. */
+  id?: string;
+  /** The columns, in their order, each with its tasks. `state` is what state a task in it is in, and sets the picture on it. */
+  columns: { id: string; title: string; state?: TaskState; items: { id: string; title: string; description?: string; href?: string }[] }[];
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** The app's own address that its buttons send a form to. Without it, nothing can be pressed. */
+  action?: string;
+  /** What is sent with it, such as the record's id or the page's token. */
+  fields?: Record<string, string>;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `move` ("Move {title}"), `to` ("To {column}"), `emptyColumn` ("Nothing here"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("kanban-board", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,290 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/vitals-display",
+  "title": "VitalsDisplay",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What was measured of somebody's body: each with its number, its unit and, where it is known, whether it is as it should be.",
+  "implementations": {
+    "astro": {
+      "registry": "vitals-display",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/VitalsDisplay.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "vitals-display",
+      "identity": "contract"
+    },
+    "related": ["vitals-display"]
+  },
+  "props": [
+    {
+      "name": "vitals",
+      "type": "{ label: string; value: number | string; unit?: string; status?: \"normal\" | \"warning\" | \"critical\"; trend?: \"up\" | \"down\" | \"stable\" }[]",
+      "required": true,
+      "description": "What was measured. `status` is for the app to give: it is never worked out from the number."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Your readings",
+      "description": "What it is called."
+    },
+    {
+      "name": "lastUpdated",
+      "type": "string",
+      "required": false,
+      "description": "When it was measured, in short words."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "How the reader writes a number."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No readings yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `updated` (\"Measured {when}\"), `normal` (\"As it should be\"), `warning` (\"Have it looked at\"), `critical` (\"Get help now\"), `up` (\"Going up\"), `down` (\"Going down\"), `stable` (\"Steady\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Whether a number is as it should be is for the app to say, from somebody who knows. The part never works it out, and says nothing where it is not given.",
+    "Which way it goes is a word with its arrow, and has no colour: going up is good for some and bad for others.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "lastUpdated": "today at 07:40",
+        "vitals": [
+          {
+            "label": "Heart rate",
+            "value": 72,
+            "unit": "beats a minute",
+            "status": "normal",
+            "trend": "stable"
+          },
+          {
+            "label": "Blood pressure",
+            "value": "142 over 91",
+            "unit": "mmHg",
+            "status": "warning",
+            "trend": "up"
+          },
+          {
+            "label": "Temperature",
+            "value": 36.8,
+            "unit": "°C"
+          }
+        ]
+      }
+    },
+    "critical": {
+      "description": "One of them needs help now.",
+      "props": {
+        "vitals": [
+          {
+            "label": "Oxygen in the blood",
+            "value": 86,
+            "unit": "%",
+            "status": "critical"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "Nothing measured yet.",
+      "props": {
+        "vitals": []
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Zvakayerwa",
+        "vitals": [
+          {
+            "label": "Kurova kwemoyo",
+            "value": 72,
+            "status": "normal"
+          }
+        ],
+        "words": {
+          "normal": "Zvakanaka"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "heading", "definition"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "Two readings beside each other on a phone where each has room, and more on a wider screen."
+  ],
+  "contract": "contract\n  slot is \"vitals-display\"\n  label is \"Your readings\"\n  when default shows h3 \"Your readings\"\n  when default shows dd \"72\"\n  when default shows dd \"142 over 91\"\n  when default shows span \"Have it looked at\"\n  when default shows p \"Measured today at 07:40\"\n  when critical shows span \"Get help now\"\n  when empty shows h4 \"No readings yet\"\n  when language shows span \"Zvakanaka\"\nend",
+  "checks": [
+    {
+      "say": "Each has its name.",
+      "select": "dl > div > dt",
+      "count": 3
+    },
+    {
+      "say": "Whether it is as it should be is a word with its colour.",
+      "select": "[data-slot=\"record-state\"]",
+      "count": 2
+    },
+    {
+      "say": "Nothing is claimed of one the app says nothing of.",
+      "select": "[data-slot=\"vital\"]",
+      "count": 3
+    },
+    {
+      "say": "What needs help now says so.",
+      "state": "critical",
+      "select": "[data-slot=\"record-state\"][data-tone=\"bad\"]",
+      "count": 1
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"vitals-display\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Vitals"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"vitals-display\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Vitals"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"vitals-display\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

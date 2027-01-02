@@ -1,0 +1,289 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/todo-item",
+  "title": "TodoItem",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "One thing to do in a list: a box to tick, what it is, how soon it has to be done and when it is due.",
+  "implementations": {
+    "astro": {
+      "registry": "todo-item",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/TodoItem.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "todo-item",
+      "identity": "contract"
+    },
+    "related": ["todo-item"]
+  },
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "What is to be done."
+    },
+    {
+      "name": "completed",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is done."
+    },
+    {
+      "name": "priority",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "required": false,
+      "default": "low",
+      "values": ["low", "medium", "high"],
+      "description": "How soon it has to be done. Shown where it is more than `low`."
+    },
+    {
+      "name": "dueDate",
+      "type": "string",
+      "required": false,
+      "description": "When it is due, in short words."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "Its own page."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "The app's own address that its buttons send a form to. Without it, nothing can be pressed."
+    },
+    {
+      "name": "fields",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "What is sent with it, such as the record's id or the page's token."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `done` (\"Done\"), `todo` (\"To do\"), `low` (\"Low\"), `medium` (\"Medium\"), `high` (\"High\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The box sends a form, so ticking it needs no script.",
+    "A done task is struck through and quiet, and its box is ticked.",
+    "What can be pressed sends a form to `action`, so a server can answer it with no script. What was asked for comes as `do`.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-work.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "Buy seed",
+        "priority": "high",
+        "dueDate": "Today",
+        "action": "/todo",
+        "fields": {
+          "id": "7"
+        }
+      }
+    },
+    "done": {
+      "description": "It is done.",
+      "props": {
+        "title": "Buy seed",
+        "completed": true,
+        "action": "/todo"
+      }
+    },
+    "read-only": {
+      "description": "Nowhere to send it: the state is a picture with its word.",
+      "props": {
+        "title": "Buy seed",
+        "href": "/todo/7"
+      }
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Tenga mbeu",
+        "priority": "medium",
+        "words": {
+          "medium": "Nekukurumidza",
+          "todo": "Hazvisati zvaitwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["checkbox", "link"],
+    "keyboard": ["Space or Enter ticks it."],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": ["aria-checked says whether it is done."],
+    "wcag": ["1.4.1", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--card",
+      "--elevation-soft",
+      "--font-family-serif",
+      "--foreground",
+      "--fs-body",
+      "--fs-body-lg",
+      "--fs-h2",
+      "--fs-h3",
+      "--fs-h5",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-gold-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--mineral-terracotta-text",
+      "--muted-foreground",
+      "--note-edge",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-lg",
+      "--r-md",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-success-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything, ticking included."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"todo-item\"\n  when default shows span \"Buy seed\"\n  when default shows span \"High\"\n  when read-only shows a \"Buy seed\"\n  when language shows span \"Nekukurumidza\"\nend",
+  "checks": [
+    {
+      "say": "The box is a checkbox with the name of the task.",
+      "select": "button[type=\"submit\"][role=\"checkbox\"][aria-checked=\"false\"][aria-label=\"Buy seed\"][value=\"done\"]",
+      "count": 1
+    },
+    {
+      "say": "A done task can be taken back.",
+      "state": "done",
+      "select": "button[role=\"checkbox\"][aria-checked=\"true\"][value=\"undone\"]",
+      "count": 1
+    },
+    {
+      "say": "What the app needs is sent with it.",
+      "select": "input[type=\"hidden\"][name=\"id\"][value=\"7\"]",
+      "count": 1
+    },
+    {
+      "say": "With nowhere to send it, its state is said.",
+      "state": "read-only",
+      "select": "[data-slot=\"said\"]",
+      "count": 1,
+      "text": "To do"
+    },
+    {
+      "say": "Nothing says whether it is done where nobody knows.",
+      "state": "failed",
+      "select": "[role=\"checkbox\"], [data-slot=\"todo-mark\"]",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"todo-item\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: This task"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"todo-item\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "This task"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"todo-item\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * ApplicationTracker — How far a job application is: each stage with its day and a
+ * note, and where it is now.
+ *
+ * The markup is the Rust build's own (`mzizi-application-tracker.rs`): this file only
+ * puts it in the page, and has none of its own. What it does, and what each slot is
+ * for, is in `contracts/ui/application-tracker.contract.json`. It carries no class: the
+ * look is in `styles/pattern/mzizi-work.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The job. */
+  jobTitle: string;
+  /** Who offers it. */
+  company: string;
+  /** The application's own page. */
+  href?: string;
+  /** The stages, in their order. `active` is the one it is at. */
+  stages: { stage: "applied" | "reviewed" | "interview" | "offer" | "rejected" | "withdrawn"; date?: string; note?: string; active?: boolean }[];
+  /** What it says when there is nothing in it. */
+  emptyTitle?: string;
+  /** What will show up, or what to do. Empty for none. */
+  emptyMessage?: string;
+  /** The level of its heading, 2 to 6. */
+  headingLevel?: number;
+  /** It is still on its way: its own frame, with lines where the words will be. */
+  loading?: boolean;
+  /** It can't be had: the request went wrong, or there is no such thing. */
+  state?: "failed" | "missing";
+  /** What it is called where it stands, while it loads or where it can't be had. */
+  label?: string;
+  /** Where trying again leads. To the same page, where it is not given. */
+  retryHref?: string;
+  /** Its own words, in the reader's language: `steps` ("Stages"), `done` ("done"), `ahead` ("not yet"), `applied` ("Applied"), `reviewed` ("Reviewed"), `interview` ("Interview"), `offer` ("Offer"), `rejected` ("Not this time"), `withdrawn` ("Withdrawn"), `loading` ("Loading: {label}"), `failed` ("{label} couldn't load"), `failedMessage` ("what to do next"), `retry` ("Try again"). */
+  words?: Record<string, string>;
+}
+const html = draw("mzizi-application-tracker", Astro.props);
+---
+
+<Fragment set:html={html} />

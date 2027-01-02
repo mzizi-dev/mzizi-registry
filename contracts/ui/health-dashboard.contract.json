@@ -1,0 +1,297 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/health-dashboard",
+  "title": "HealthDashboard",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Somebody's health at a glance: what was measured, which visits are coming and which medicines are due.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-health-dashboard",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/HealthDashboard.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-health-dashboard",
+      "identity": "contract"
+    },
+    "related": ["mzizi-health-dashboard"]
+  },
+  "props": [
+    {
+      "name": "vitals",
+      "type": "{ label: string; value: number | string; unit?: string; status?: \"normal\" | \"warning\" | \"critical\"; trend?: \"up\" | \"down\" | \"stable\" }[]",
+      "required": false,
+      "default": [],
+      "description": "What was measured, as `vitals-display` takes it."
+    },
+    {
+      "name": "appointments",
+      "type": "{ provider: string; specialty?: string; date: string; time?: string }[]",
+      "required": false,
+      "default": [],
+      "description": "The visits that are coming."
+    },
+    {
+      "name": "medications",
+      "type": "{ name: string; dosage: string; nextDue?: string; taken?: boolean }[]",
+      "required": false,
+      "default": [],
+      "description": "The medicines."
+    },
+    {
+      "name": "lastSync",
+      "type": "string",
+      "required": false,
+      "description": "When it was last brought up to date, in short words."
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "required": false,
+      "description": "All of it."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "default": "",
+      "description": "How the reader writes a number."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "Nothing here yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "Your medicines, visits and readings show up here.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "headingLevel",
+      "type": "number",
+      "required": false,
+      "default": 3,
+      "description": "The level of its heading, 2 to 6."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `medications` (\"Medicines\"), `appointments` (\"Coming visits\"), `vitals` (\"Readings\"), `due` (\"Next at {when}\"), `taken` (\"Taken\"), `synced` (\"Up to date {when}\"), `open` (\"See all of it\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "The medicines come first, then the visits, then what was measured: what has to be done stands before what is only to know.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-health.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "vitals": [
+          {
+            "label": "Heart rate",
+            "value": 72,
+            "unit": "beats a minute",
+            "status": "normal"
+          },
+          {
+            "label": "Temperature",
+            "value": 36.8,
+            "unit": "°C"
+          }
+        ],
+        "appointments": [
+          {
+            "provider": "Dr. Rudo Banda",
+            "specialty": "General practice",
+            "date": "14 January",
+            "time": "10:30"
+          }
+        ],
+        "medications": [
+          {
+            "name": "Amoxicillin",
+            "dosage": "One 500 mg capsule",
+            "nextDue": "14:00"
+          },
+          {
+            "name": "Vitamin D",
+            "dosage": "One drop",
+            "taken": true
+          }
+        ],
+        "lastSync": "5 minutes ago",
+        "href": "/health"
+      }
+    },
+    "empty": {
+      "description": "Nothing in it yet.",
+      "props": {}
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "label": "Hutano hwako",
+        "medications": [
+          {
+            "name": "Amoxicillin",
+            "dosage": "Piritsi rimwe",
+            "taken": true
+          }
+        ],
+        "words": {
+          "medications": "Mishonga",
+          "taken": "Wanwa"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "heading", "list", "definition"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--border-control",
+      "--card",
+      "--foreground",
+      "--fs-h4",
+      "--fs-small",
+      "--muted-foreground",
+      "--primary",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--space-label-gap",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold", "terracotta"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "It is as wide as its container. Words keep the whole width of a narrow one."
+  ],
+  "contract": "contract\n  slot is \"mzizi-health-dashboard\"\n  label is \"Your health record\"\n  when default shows h3 \"Your health record\"\n  when default shows h4 \"Medicines\"\n  when default shows h4 \"Coming visits\"\n  when default shows li \"Amoxicillin\"\n  when default shows p \"Next at 14:00\"\n  when default shows span \"Taken\"\n  when default shows dd \"72\"\n  when default shows a \"See all of it\"\n  when empty shows h4 \"Nothing here yet\"\n  when language shows h4 \"Mishonga\"\nend",
+  "checks": [
+    {
+      "say": "What has to be done comes first: the medicines.",
+      "select": "[data-slot=\"health-part\"]",
+      "count": 3
+    },
+    {
+      "say": "The medicines and the visits are lists.",
+      "select": "ul > li",
+      "count": 3
+    },
+    {
+      "say": "With nothing in it there is no list.",
+      "state": "empty",
+      "select": "ul, dl",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"mzizi-health-dashboard\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: Your health record"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"mzizi-health-dashboard\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "Your health record"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"mzizi-health-dashboard\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}

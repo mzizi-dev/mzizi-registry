@@ -1,0 +1,326 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/infrastructure-page",
+  "title": "InfrastructurePage",
+  "version": "1.0.0",
+  "node": 6,
+  "kind": "pattern",
+  "summary": "The page that says how everything an organization runs is doing: first in one sentence, then each service.",
+  "implementations": {
+    "astro": {
+      "registry": "infrastructure-page",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/InfrastructurePage.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "infrastructure-page",
+      "identity": "contract"
+    },
+    "related": ["infrastructure-page"]
+  },
+  "props": [
+    {
+      "name": "services",
+      "type": "{ name: string; status: \"operational\" | \"degraded\" | \"outage\" | \"maintenance\"; href?: string; uptime?: string; latency?: number; message?: string }[]",
+      "required": false,
+      "default": [],
+      "description": "The services, as `service-health-card` takes them."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "default": "Infrastructure",
+      "description": "The page's `<h1>`."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One line about it."
+    },
+    {
+      "name": "inShell",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The shell round it has the page's `<main>` already."
+    },
+    {
+      "name": "emptyTitle",
+      "type": "string",
+      "required": false,
+      "default": "No services yet",
+      "description": "What it says when there is nothing in it."
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "default": "What you run shows up here.",
+      "description": "What will show up, or what to do. Empty for none."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is still on its way: its own frame, with lines where the words will be."
+    },
+    {
+      "name": "state",
+      "type": "\"failed\" | \"missing\"",
+      "required": false,
+      "values": ["failed", "missing"],
+      "description": "It can't be had: the request went wrong, or there is no such thing."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "What it is called where it stands, while it loads or where it can't be had."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where trying again leads. To the same page, where it is not given."
+    },
+    {
+      "name": "words",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "Its own words, in the reader's language: `allWell` (\"Everything works\"), `someWrong` (\"{n} of {all} need a look\"), `services` (\"Services\"), `incidents` (\"Incidents\"), `resources` (\"Resources\"), `deployments` (\"Deployments\"), `loading` (\"Loading: {label}\"), `failed` (\"{label} couldn't load\"), `failedMessage` (\"what to do next\"), `retry` (\"Try again\")."
+    }
+  ],
+  "slots": [
+    {
+      "name": "incidents",
+      "description": "What went wrong."
+    },
+    {
+      "name": "resources",
+      "description": "What is used."
+    },
+    {
+      "name": "deployments",
+      "description": "What was put live."
+    },
+    {
+      "name": "default",
+      "description": "More."
+    },
+    {
+      "name": "actions",
+      "description": "What can be done, beside the heading."
+    }
+  ],
+  "behaviour": [
+    "It says first, in one sentence, whether everything works. Where the state of one service is not known it says no such thing.",
+    "While it loads, or where it can't be had, its frame stays and says so, and nothing in it is claimed that nobody knows.",
+    "It carries no class: `styles/pattern/mzizi-developer.css` draws it, over `mzizi-records.css` and `mzizi-parts.css`."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "title": "How everything is doing",
+        "services": [
+          {
+            "name": "Weather API",
+            "status": "operational",
+            "uptime": "99.98%",
+            "latency": 42
+          },
+          {
+            "name": "Maps",
+            "status": "outage",
+            "message": "No answer since 09:14."
+          },
+          {
+            "name": "News",
+            "status": "operational"
+          }
+        ]
+      },
+      "slots": {
+        "incidents": "<p id='i'>Maps: looking into it</p>",
+        "resources": "<p id='r'>40%</p>"
+      }
+    },
+    "well": {
+      "description": "Everything works.",
+      "props": {
+        "services": [
+          {
+            "name": "Weather API",
+            "status": "operational"
+          }
+        ]
+      }
+    },
+    "unknown": {
+      "description": "One of them nobody knows of: nothing is said of all.",
+      "props": {
+        "services": [
+          {
+            "name": "Weather API",
+            "status": "operational"
+          },
+          {
+            "name": "Maps"
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "No services yet.",
+      "props": {}
+    },
+    "language": {
+      "description": "Another language.",
+      "props": {
+        "title": "Masevhisi",
+        "services": [
+          {
+            "name": "Mepu",
+            "status": "operational"
+          }
+        ],
+        "words": {
+          "allWell": "Zvose zvakanaka",
+          "operational": "Iri kushanda"
+        }
+      }
+    },
+    "loading": {
+      "description": "It is on its way.",
+      "props": {
+        "loading": true
+      }
+    },
+    "failed": {
+      "description": "The request for it went wrong.",
+      "props": {
+        "state": "failed",
+        "retryHref": "/here"
+      }
+    },
+    "missing": {
+      "description": "There is no such thing.",
+      "props": {
+        "state": "missing"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["main", "region", "heading", "list"],
+    "keyboard": [],
+    "focus": ["The `--ring` outline on every control."],
+    "aria": [],
+    "wcag": ["1.3.1", "1.4.1"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--font-family-mono",
+      "--foreground",
+      "--fs-body",
+      "--fs-code",
+      "--fs-small",
+      "--input",
+      "--mineral-cobalt-text",
+      "--mineral-malachite-text",
+      "--mineral-tanzanite-text",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--r-md",
+      "--r-sm",
+      "--r-xs",
+      "--radius-unit",
+      "--ring",
+      "--size-field",
+      "--status-danger-container",
+      "--status-danger-on-container",
+      "--status-info-container",
+      "--status-info-on-container",
+      "--status-success-container",
+      "--status-success-on-container",
+      "--status-warning-container",
+      "--status-warning-on-container",
+      "--status-warning-text",
+      "--target-floor"
+    ],
+    "brandOverlay": "`--primary` and `--ring`: its main button and its links. Nothing else.",
+    "statusColours": ["malachite", "gold", "terracotta", "cobalt"]
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything."
+  },
+  "responsive": [
+    "Services stand under each other on a phone, and two or more beside each other where each has room."
+  ],
+  "contract": "contract\n  slot is \"infrastructure-page\"\n  when default shows h1 \"How everything is doing\"\n  when default shows p \"1 of 3 need a look\"\n  when default shows h3 \"Maps\"\n  when default shows h2 \"Incidents\"\n  when well shows p \"Everything works\"\n  when empty shows h1 \"Infrastructure\"\n  when empty shows h3 \"No services yet\"\n  when language shows p \"Zvose zvakanaka\"\nend",
+  "checks": [
+    {
+      "say": "Each service is in the list.",
+      "select": "ul > li > article",
+      "count": 3
+    },
+    {
+      "say": "What is wrong is not said to be well.",
+      "select": "p > [data-tone=\"warning\"]",
+      "count": 1
+    },
+    {
+      "say": "Nothing is said of all where one is not known.",
+      "state": "unknown",
+      "select": "[data-slot=\"infrastructure-now\"]",
+      "absent": true
+    },
+    {
+      "say": "While it loads, a screen reader hears what is coming.",
+      "state": "loading",
+      "select": "[data-slot=\"infrastructure-page\"][aria-busy=\"true\"] > [data-slot=\"said\"]",
+      "count": 1,
+      "text": "Loading: The state of the services"
+    },
+    {
+      "say": "Where it can't be had, it says so in its own frame.",
+      "state": "failed",
+      "select": "[data-slot=\"infrastructure-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1,
+      "text": "The state of the services"
+    },
+    {
+      "say": "Trying again is a link, so it needs no script.",
+      "state": "failed",
+      "select": "a[href=\"/here\"]",
+      "count": 1
+    },
+    {
+      "say": "What is not there is said to be not there.",
+      "state": "missing",
+      "select": "[data-slot=\"infrastructure-page\"] [data-slot=\"section-error-boundary\"]",
+      "count": 1
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name keeps its own parts and props, so it is listed under `related` and not as a build of this contract."
+  ]
+}
