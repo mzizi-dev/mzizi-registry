@@ -41,8 +41,8 @@ interface PlanSummaryProps {
   status: PlanStatus;
   /** A BCP 47 locale for the price and the date. Required: there is no default. */
   locale: string;
-  /** The price: integer minor units and an ISO 4217 code. No default currency. */
-  price?: { amountMinor: number; currency: string } | null;
+  /** The price: integer minor units, and an ISO 4217 code or the country it is priced in. No default currency. */
+  price?: { amountMinor: number; currency?: string; country?: string } | null;
   /** How often it is charged; without it the price is one-off. */
   interval?: PlanInterval;
   /** The date it renews or ends, as an ISO date ("2026-11-24"). */
@@ -141,6 +141,7 @@ function PlanSummary({
               <Money
                 amountMinor={price.amountMinor}
                 currency={price.currency}
+                country={price.country}
                 locale={locale}
                 className="text-h3 font-semibold text-foreground"
               />

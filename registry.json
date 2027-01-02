@@ -3711,7 +3711,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "cart-item",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Cart Item",
       "type": "registry:ui"
     },
@@ -7410,7 +7413,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives"],
       "dependencies": [],
-      "description": "Multi-currency numeric input with currency switcher supporting MXT, ZWL, USD, ZAR, KES, and mobile money codes. Formats values per locale with proper decimal handling. The standard financial input for all payment flows across the ecosystem.",
+      "description": "An amount beside its currency's code, with a switch when the app lists more than one currency. The app passes the currency and the list: there is no default for either.",
       "docs": "Use it for: wallet, bushtrade.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add currency-input",
       "files": [
         {
@@ -9121,7 +9124,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/stepper",
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/badge"
+        "https://api.mzizi.dev/v1/ui/badge",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Escrow Status",
       "type": "registry:ui"
@@ -9223,7 +9227,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Currency pair display with live rate, conversion calculator, and trend indicator. Supports MXT ↔ fiat pairs across 42 African currencies. Used in Wallet swap interface and BushTrade cross-border commerce.",
+      "description": "Currency pair display with the rate, its change and when it was read. The app passes both currencies.",
       "docs": "Use it for: wallet, bushtrade.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add exchange-rate",
       "files": [
         {
@@ -9311,7 +9315,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/currency-input"
+        "https://api.mzizi.dev/v1/ui/currency-input",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Fare Calculator",
       "type": "registry:ui"
@@ -9573,7 +9578,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Transaction cost preview showing estimated gas fee in NHC with fiat equivalent. Highlights that MIT holders have static gas prices per Honeycomb protocol. Used before any on-chain transaction in Wallet.",
+      "description": "What a transaction is expected to cost, in the unit the app names, with its worth in a currency and a note when this person pays a fixed fee. Names no token and defaults no unit.",
       "docs": "Use it for: wallet.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add gas-estimator",
       "files": [
         {
@@ -9592,7 +9597,10 @@
         "variants": ["default"]
       },
       "name": "gas-estimator",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/card"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/card",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Gas Estimator",
       "type": "registry:ui"
     },
@@ -10082,6 +10090,50 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
+      "description": "What is owed, to whom, for what and by when: its number, its state in a word, its dates, who it is from and to, the lines and the total, and what is still to pay. It prints.",
+      "docs": "Use it for: An invoice to pay, print or save.\nIncludes: Integer minor units and an ISO 4217 code, with no default currency or locale, It adds nothing up and knows no tax rule, Prints black on white without its buttons, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A section named by its heading, Each fact and each party is tied to its word in a description list, Its state is a word, not a colour alone.\nInstall: npx @nyuchi/mzizi-cli add invoice",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/invoice.tsx",
+          "target": "components/ui/invoice.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its heading",
+          "Each fact and each party is tied to its word in a description list",
+          "Its state is a word, not a colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/invoice",
+        "features": [
+          "Integer minor units and an ISO 4217 code, with no default currency or locale",
+          "It adds nothing up and knows no tax rule",
+          "Prints black on white without its buttons",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["An invoice to pay, print or save"]
+      },
+      "name": "invoice",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-money",
+        "https://api.mzizi.dev/v1/ui/order-summary",
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
+      ],
+      "title": "Invoice",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives", "brand"],
+      "dependencies": [],
       "description": "Invoice line item with date, amount, status badge, and download.",
       "docs": "Use it for: Billing history in account settings, Invoice line display in admin panel, Payment record with downloadable PDF, Subscription billing cycle history, Refund and credit note display.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add invoice-row",
       "files": [
@@ -10107,7 +10159,10 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "invoice-row",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Invoice Row",
       "type": "registry:ui"
     },
@@ -11883,7 +11938,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Payment method picker for African mobile money services — EcoCash, MTN MoMo, Airtel Money, M-Pesa, and Innbucks. Shows provider logo, phone number input, and USSD code reference. This is HOW Africa pays — the primary payment primitive for the continent.",
+      "description": "A choice of mobile money services as radio buttons, with a phone number field once one is chosen. The app passes the services it offers, in its own order: there is no built-in list and none comes first. For a plain form with no script, use payment-method-picker.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add mobile-money-selector",
       "files": [
         {
@@ -11904,7 +11959,8 @@
       "name": "mobile-money-selector",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/radio-group"
+        "https://api.mzizi.dev/v1/ui/radio-group",
+        "https://api.mzizi.dev/v1/ui/app-empty-state"
       ],
       "title": "Mobile Money Selector",
       "type": "registry:ui"
@@ -12699,8 +12755,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Token balance display card for the Mukoko wallet. Shows primary balance with MIT currency, secondary fiat conversion, and quick action buttons (Send, Receive, Swap). Maps to wallet.balance table. Used at the top of wallet views and in mini wallet widgets.",
-      "docs": "Use it for: Wallet home screen hero, Mini wallet widget, Payment confirmation balance check, Transaction receipt header.\nVariants: full, compact, mini.\nIncludes: MIT currency formatting, Fiat conversion display, Quick action buttons (Send, Receive, Swap), Harness integration, Maps to wallet.balance table.\nAccessibility: aria-live for balance updates, Focus-visible on action buttons, 45px touch targets.\nInstall: npx @nyuchi/mzizi-cli add mzizi-balance-display",
+      "description": "Balance card for the top of a wallet: the balance in the unit the app passes, its worth in another currency, a button to hide it and quick actions (send, receive, swap). No default currency.",
+      "docs": "Use it for: Wallet home screen hero, Mini wallet widget, Payment confirmation balance check, Transaction receipt header.\nVariants: full, compact, mini.\nIncludes: Balance in the unit the app passes, Fiat conversion display, Quick action buttons (Send, Receive, Swap), Harness integration, Maps to wallet.balance table.\nAccessibility: aria-live for balance updates, Focus-visible on action buttons, 45px touch targets.\nInstall: npx @nyuchi/mzizi-cli add mzizi-balance-display",
       "files": [
         {
           "path": "components/registry/n3-brand/mzizi-balance-display.tsx",
@@ -12716,7 +12772,7 @@
         ],
         "collection": "brand",
         "features": [
-          "MIT currency formatting",
+          "Balance in the unit the app passes",
           "Fiat conversion display",
           "Quick action buttons (Send, Receive, Swap)",
           "Harness integration",
@@ -12737,7 +12793,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Balance Display",
       "type": "registry:ui"
@@ -15747,7 +15804,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Job Card",
       "type": "registry:ui"
@@ -15944,7 +16002,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/avatar",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Listing Card",
       "type": "registry:ui"
@@ -16014,7 +16073,10 @@
         "variants": ["default"]
       },
       "name": "mzizi-locale",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-tokens"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Mzizi Locale",
       "type": "registry:lib"
     },
@@ -16683,7 +16745,8 @@
         "https://api.mzizi.dev/v1/ui/mzizi-listing-card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Offer Card",
       "type": "registry:ui"
@@ -17052,7 +17115,8 @@
       "name": "mzizi-payment-mandate-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/utils"
+        "https://api.mzizi.dev/v1/ui/utils",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Payment Mandate Card",
       "type": "registry:ui"
@@ -17061,7 +17125,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "The Mzizi look of the parts of a pay page: what is paid for, how to pay, how the payment is doing and the receipt.",
+      "description": "The Mzizi look of the parts of a pay page (what is paid for, how to pay, how the payment is doing, the receipt) and of a plan (which one, how it is doing, how much is used, the invoice, the saved ways to pay).",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-payment-styles.css",
@@ -17084,7 +17148,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Universal branded payment summary and confirmation card. Shows what is being purchased, price breakdown, payment method, and confirm CTA. Used across all domains with financial transactions: BushTrade (product purchase), Mukoko Events (ticket purchase), Transport (ride booking), Wallet (token transfer), Health (consultation fee), Novels (chapter unlock). Supports multi-currency (ZWL, USD, ZAR, KES) and MIT token payments.",
+      "description": "Payment summary and confirmation card. Shows what is being purchased, price breakdown, payment method, and confirm CTA. The app passes the currency: there is no default.",
       "docs": "Use it for: novels, events, wallet, transport, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes, I18N via Intl formatters.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute, aria-label for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-payment-summary",
       "files": [
         {
@@ -17117,7 +17181,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Payment Summary",
       "type": "registry:ui"
@@ -17630,7 +17695,7 @@
         "variants": ["default", "compact", "grid", "list-row"]
       },
       "name": "mzizi-product-card",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Mzizi Product Card",
       "type": "registry:ui"
     },
@@ -18576,7 +18641,8 @@
         "https://api.mzizi.dev/v1/ui/route-card",
         "https://api.mzizi.dev/v1/ui/stop-card",
         "https://api.mzizi.dev/v1/ui/itinerary-timeline",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Route Planner",
       "type": "registry:ui"
@@ -18735,6 +18801,81 @@
       ],
       "title": "Mzizi Search View",
       "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["brand"],
+      "dependencies": [],
+      "description": "A hall with its stage, its aisles and its ways out, where a person picks the seats they want: free, held, taken, for a wheelchair, and what they come to.",
+      "docs": "Use it for: Numbered seats for an event, a theatre or a cinema, The plan of a hall for the people who run it, A bus or a boat with its seats in rows.\nIncludes: The app gives the hall once, as rows such as 1-4, and who has which seat, Two areas or more, aisles, doors, a stage and prices by row or area, A wide hall scrolls in its own frame on a phone, and one press shows all of it, What was picked and what it comes to, in the currency of the country, Loading, empty, failed and sold out versions, and a hall that is wrong never takes the page down, Holding and selling a seat is the app's: the part asks nothing of a server, One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is.\nAccessibility: Each seat is a checkbox that says its row, number, state and price, The arrow keys go from seat to seat, and Space picks one, Free, yours, held and taken are told apart by shape and not only by color, 45px to press on a touch screen, Works as a plain form with no script.\nInstall: npx @nyuchi/mzizi-cli add mzizi-seating-plan",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/mzizi-seating-plan.astro",
+          "target": "components/mzizi/mzizi-seating-plan.astro",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "Each seat is a checkbox that says its row, number, state and price",
+          "The arrow keys go from seat to seat, and Space picks one",
+          "Free, yours, held and taken are told apart by shape and not only by color",
+          "45px to press on a touch screen",
+          "Works as a plain form with no script"
+        ],
+        "collection": "brand",
+        "contract": "ui/seating-plan",
+        "features": [
+          "The app gives the hall once, as rows such as 1-4, and who has which seat",
+          "Two areas or more, aisles, doors, a stage and prices by row or area",
+          "A wide hall scrolls in its own frame on a phone, and one press shows all of it",
+          "What was picked and what it comes to, in the currency of the country",
+          "Loading, empty, failed and sold out versions, and a hall that is wrong never takes the page down",
+          "Holding and selling a seat is the app's: the part asks nothing of a server",
+          "One build in Rust (mzizi-roots), which an Astro page or a React server page uses as it is"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "rs"],
+        "useCases": [
+          "Numbered seats for an event, a theatre or a cinema",
+          "The plan of a hall for the people who run it",
+          "A bus or a boat with its seats in rows"
+        ]
+      },
+      "name": "mzizi-seating-plan",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-parts-server",
+        "https://api.mzizi.dev/v1/ui/mzizi-core",
+        "https://api.mzizi.dev/v1/ui/seating-parts",
+        "https://api.mzizi.dev/v1/ui/section-error-boundary",
+        "https://api.mzizi.dev/v1/ui/mzizi-seating-styles"
+      ],
+      "title": "Mzizi Seating Plan",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["styling-libs", "tokens"],
+      "dependencies": [],
+      "description": "The Mzizi look of a seating plan: the hall, its stage, its aisles and its ways out, and the seats a person can pick.",
+      "files": [
+        {
+          "path": "components/registry/n1-tokens/mzizi-seating-styles.css",
+          "target": "styles/mzizi/mzizi-seating.css",
+          "type": "registry:file"
+        }
+      ],
+      "meta": {
+        "collection": "styling-libs",
+        "owner": "mzizi"
+      },
+      "name": "mzizi-seating-styles",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-tokens-styles"
+      ],
+      "title": "Mzizi Seating Styles",
+      "type": "registry:file"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -19769,7 +19910,8 @@
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-verified-badge",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Ticket Card",
       "type": "registry:ui"
@@ -19980,10 +20122,10 @@
           "mineral-malachite-on-container": "#a7ffeb",
           "mineral-sodalite": "#3d5afe",
           "mineral-sodalite-container": "#0d1442",
-          "mineral-sodalite-on-container": "#c5cae9",
+          "mineral-sodalite-on-container": "#c7ccea",
           "mineral-tanzanite": "#b388ff",
           "mineral-tanzanite-container": "#1a0033",
-          "mineral-tanzanite-on-container": "#e1bee7",
+          "mineral-tanzanite-on-container": "#e3c2e8",
           "mineral-terracotta": "#e1b07e",
           "mineral-terracotta-container": "#3e2817",
           "mineral-terracotta-on-container": "#f5e6d3",
@@ -20491,7 +20633,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["brand"],
       "dependencies": [],
-      "description": "Transaction history row for the Mukoko wallet. Displays transaction type (send/receive/purchase/reward), amount with MIT currency formatting, counterparty, status, and timestamp. Maps to wallet.transaction table. Used in wallet history, payment confirmations, and financial reporting.",
+      "description": "One transaction in a list: its type (send, receive, purchase, reward, swap), the amount in the unit the app passes, who it was with, its status and when. No default currency.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default.\nIncludes: Harness integration (log, motion, LiveRegion), animStyle with prefersReduced motion check, Mineral-colored accent via brand override, data-slot + data-portal DOM attributes.\nAccessibility: Focus-visible ring on interactive elements, 45px minimum touch targets, ARIA role attribute.\nInstall: npx @nyuchi/mzizi-cli add mzizi-transaction-row",
       "files": [
         {
@@ -20522,7 +20664,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Mzizi Transaction Row",
       "type": "registry:ui"
@@ -21030,7 +21173,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["safety"],
       "dependencies": [],
-      "description": "Web3 wallet connection gate. Verifies wallet is connected and optionally checks token balance (MIT soulbound, MXT transferable, NST storage, NHC utility). Shows branded connect CTA with mineral-colored wallet icon when not connected. Supports Cosmos SDK (Nyuchi Network), Polygon, and Ethereum wallets.",
+      "description": "Shows its children once a wallet is connected and, when the app asks for one, holds enough of a token. The app names the token and the networks in its own words. Otherwise it says what is missing and offers to connect.",
       "docs": "Use it for: Access control, Security gate, Verification check.\nVariants: allowed, blocked, loading.\nIncludes: Y-axis safety spine, Renders children when check passes, Branded explanation when blocked, Web3 integration.\nAccessibility: Screen reader announces gate state, Focus management on state change.\nInstall: npx @nyuchi/mzizi-cli add mzizi-wallet-gate",
       "files": [
         {
@@ -21807,6 +21950,7 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/app-money",
         "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/money",
         "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
       ],
       "title": "Order Summary",
@@ -21958,8 +22102,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Payment method display with card brand and last four digits.",
-      "docs": "Use it for: Saved cards in checkout flow, Payment method management in account, Default payment selection, Mobile money display (EcoCash, OneMoney), Wallet balance with alternative payment options.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add payment-method-card",
+      "description": "A way to pay that a person has saved: its name, enough of its number to know it by, what is wrong with it if anything, and whether it is the one used first. It names no provider and has no place for a whole card or account number.",
+      "docs": "Use it for: The ways to pay an account has saved, Choosing the one used first.\nIncludes: No provider named, and no place for a whole card or account number, The older brand and lastFour props still work and are deprecated, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A group named by the method and the end of its number, What is wrong is in words, not in colour alone.\nInstall: npx @nyuchi/mzizi-cli add payment-method-card",
       "files": [
         {
           "path": "components/registry/n3-brand/payment-method-card.tsx",
@@ -21968,22 +22112,35 @@
         }
       ],
       "meta": {
-        "a11y": ["ARIA attributes", "Keyboard accessible"],
-        "collection": "primitives",
-        "features": ["cn() for className composition", "data-slot attribute"],
-        "hasDemo": true,
-        "owner": "mzizi",
-        "useCases": [
-          "Saved cards in checkout flow",
-          "Payment method management in account",
-          "Default payment selection",
-          "Mobile money display (EcoCash, OneMoney)",
-          "Wallet balance with alternative payment options"
+        "a11y": [
+          "A group named by the method and the end of its number",
+          "What is wrong is in words, not in colour alone"
         ],
-        "variants": ["default", "sm", "lg"]
+        "collection": "primitives",
+        "contract": "ui/payment-method-card",
+        "features": [
+          "No provider named, and no place for a whole card or account number",
+          "The older brand and lastFour props still work and are deprecated",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "The ways to pay an account has saved",
+          "Choosing the one used first"
+        ]
       },
       "name": "payment-method-card",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-icons"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/markdown-parse",
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/site-icons",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
+      ],
       "title": "Payment Method Card",
       "type": "registry:ui"
     },
@@ -22038,7 +22195,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Payment page composition. Amount input, recipient selection, payment method, confirmation. Supports fiat (EcoCash, bank), crypto (MXT, NHC), and cross-border via Mukoko Events. Competitors: M-Pesa, Revolut.",
+      "description": "Payment page composition: steps for the amount, who it goes to, how to pay and a check, then the processing and paid screens. The app passes the currency and the ways to pay: it names no provider and defaults no currency.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add payment-page",
       "files": [
         {
@@ -22069,7 +22226,8 @@
       "name": "payment-page",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/mzizi-icons",
-        "https://api.mzizi.dev/v1/ui/mzizi-harness"
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Payment Page",
       "type": "registry:ui"
@@ -22078,8 +22236,8 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["lib", "brand"],
       "dependencies": [],
-      "description": "What the payment parts share: the shape of an order's line and of a way to pay, and the six states of a payment with the picture and the words of each. A word that is no state is \"unconfirmed\", never \"failed\". It names no provider.",
-      "docs": "Use it for: Saying how a payment is doing, the same way in every app.\nIncludes: Six states: waiting, paid, failed, cancelled, expired, unconfirmed, Framework-free, so Astro, React and servers share it.\nAccessibility: Every state has words as well as a picture.\nInstall: npx @nyuchi/mzizi-cli add payment-parts",
+      "description": "What the payment and plan parts share: the shape of an order's line, a way to pay, a plan and an invoice's parties, and the states of a payment, a subscription, an invoice and a limit with the picture and the words of each. A word that is no state is never \"failed\" and never \"ended\". It names no provider.",
+      "docs": "Use it for: Saying how a payment or a plan is doing, the same way in every app.\nIncludes: Six states of a payment, seven of a subscription, five of an invoice, four of a limit, Framework-free, so Astro, React and servers share it.\nAccessibility: Every state has words as well as a picture.\nInstall: npx @nyuchi/mzizi-cli add payment-parts",
       "files": [
         {
           "path": "components/registry/n3-brand/payment-parts.ts",
@@ -22091,13 +22249,15 @@
         "a11y": ["Every state has words as well as a picture"],
         "collection": "lib",
         "features": [
-          "Six states: waiting, paid, failed, cancelled, expired, unconfirmed",
+          "Six states of a payment, seven of a subscription, five of an invoice, four of a limit",
           "Framework-free, so Astro, React and servers share it"
         ],
         "hasDemo": false,
         "owner": "mzizi",
         "targets": ["astro", "tsx"],
-        "useCases": ["Saying how a payment is doing, the same way in every app"]
+        "useCases": [
+          "Saying how a payment or a plan is doing, the same way in every app"
+        ]
       },
       "name": "payment-parts",
       "registryDependencies": ["https://api.mzizi.dev/v1/ui/site-icons"],
@@ -22285,7 +22445,7 @@
       "categories": ["primitives"],
       "dependencies": [],
       "description": "Phone number input with country code selector, African countries prioritized.",
-      "docs": "Use it for: Registration forms with African country codes, Mobile money setup (EcoCash, OneMoney), SMS verification workflows, WhatsApp business contact entry, Emergency contact information.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add phone-input",
+      "docs": "Use it for: Registration forms with African country codes, Mobile money setup, SMS verification workflows, WhatsApp business contact entry, Emergency contact information.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add phone-input",
       "files": [
         {
           "path": "components/registry/n2-primitives/phone-input.tsx",
@@ -22301,7 +22461,7 @@
         "owner": "mzizi",
         "useCases": [
           "Registration forms with African country codes",
-          "Mobile money setup (EcoCash, OneMoney)",
+          "Mobile money setup",
           "SMS verification workflows",
           "WhatsApp business contact entry",
           "Emergency contact information"
@@ -22346,6 +22506,50 @@
         "https://api.mzizi.dev/v1/ui/mzizi-icons"
       ],
       "title": "Pinned Message",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives", "brand"],
+      "dependencies": [],
+      "description": "Which plan a person wants: each with its name, who it is for, its price and what it includes, as radio buttons in the app's own form. A plain form control with no script. It chooses and pushes no plan, and has no default currency.",
+      "docs": "Use it for: Choosing a plan, Changing a plan.\nIncludes: A plain form control with no script, Integer minor units and an ISO 4217 code, with no default currency or locale, None is chosen or pushed unless the app says so, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A fieldset named by its question, What a plan includes describes its radio button, The arrow keys move between plans.\nInstall: npx @nyuchi/mzizi-cli add plan-picker",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/plan-picker.tsx",
+          "target": "components/ui/plan-picker.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A fieldset named by its question",
+          "What a plan includes describes its radio button",
+          "The arrow keys move between plans"
+        ],
+        "collection": "primitives",
+        "contract": "ui/plan-picker",
+        "features": [
+          "A plain form control with no script",
+          "Integer minor units and an ISO 4217 code, with no default currency or locale",
+          "None is chosen or pushed unless the app says so",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["Choosing a plan", "Changing a plan"]
+      },
+      "name": "plan-picker",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/app-money",
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
+      ],
+      "title": "Plan Picker",
       "type": "registry:ui"
     },
     {
@@ -22562,7 +22766,7 @@
         "variants": ["default"]
       },
       "name": "price-display",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Price Display",
       "type": "registry:ui"
     },
@@ -23905,7 +24109,8 @@
       "name": "revenue-dashboard-widget",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/chart"
+        "https://api.mzizi.dev/v1/ui/chart",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Revenue Dashboard Widget",
       "type": "registry:ui"
@@ -24038,7 +24243,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/badge",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Route Card",
       "type": "registry:ui"
@@ -24300,6 +24506,43 @@
       ],
       "title": "Search Results",
       "type": "registry:block"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["lib", "brand"],
+      "dependencies": [],
+      "description": "The shape of what a seating plan takes, and the script that moves from seat to seat with the arrow keys and shows a wide hall whole.",
+      "docs": "Use it for: Passing a hall to a seating plan, The script of a page with a seating plan.\nIncludes: The shape of a hall, its rows, its doors and its prices, setupSeating adds the arrow keys and the whole hall at once to a server-drawn page, Framework-free.\nAccessibility: One stop for Tab, and the arrow keys from there, A seat that is reached is scrolled into view.\nInstall: npx @nyuchi/mzizi-cli add seating-parts",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/seating-parts.ts",
+          "target": "lib/seating-parts.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "One stop for Tab, and the arrow keys from there",
+          "A seat that is reached is scrolled into view"
+        ],
+        "collection": "lib",
+        "features": [
+          "The shape of a hall, its rows, its doors and its prices",
+          "setupSeating adds the arrow keys and the whole hall at once to a server-drawn page",
+          "Framework-free"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": [
+          "Passing a hall to a seating plan",
+          "The script of a page with a seating plan"
+        ]
+      },
+      "name": "seating-parts",
+      "registryDependencies": [],
+      "title": "Seating Parts",
+      "type": "registry:lib"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -27260,9 +27503,52 @@
         "https://api.mzizi.dev/v1/ui/button",
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/mzizi-harness",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Subscription Gate",
+      "type": "registry:ui"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives", "brand"],
+      "dependencies": [],
+      "description": "How a person's plan is doing, in words and a picture: on trial, active, a payment due, on hold, cancelled, ended, or not checked, which is never shown as ended. With the date that matters next.",
+      "docs": "Use it for: An account's billing page, A page a plan opens.\nIncludes: Seven states, and a word that is no state is never shown as ended, The date is given by the app, so no time zone is guessed, No provider named, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: A section named by its heading, The state is in words, not in colour alone.\nInstall: npx @nyuchi/mzizi-cli add subscription-status",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/subscription-status.tsx",
+          "target": "components/ui/subscription-status.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "A section named by its heading",
+          "The state is in words, not in colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/subscription-status",
+        "features": [
+          "Seven states, and a word that is no state is never shown as ended",
+          "The date is given by the app, so no time zone is guessed",
+          "No provider named",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["An account's billing page", "A page a plan opens"]
+      },
+      "name": "subscription-status",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/site-icon",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
+      ],
+      "title": "Subscription Status",
       "type": "registry:ui"
     },
     {
@@ -28093,7 +28379,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Multi-token balance overview showing all four Mukoko tokens (MIT, MXT, NST, NHC) with individual balances, fiat equivalents, and combined portfolio value. Maps to wallet.balance and wallet.mit_token tables.",
+      "description": "Several balances in one card, each with its symbol, name and worth in a currency, and their total. The app passes the symbols, their minerals and the currency.",
       "docs": "Use it for: wallet.\nVariants: default, sm, lg.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add token-balance-card",
       "files": [
         {
@@ -28114,7 +28400,8 @@
       "name": "token-balance-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/separator"
+        "https://api.mzizi.dev/v1/ui/separator",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Token Balance Card",
       "type": "registry:ui"
@@ -28142,7 +28429,7 @@
         "variants": ["default", "sm", "lg"]
       },
       "name": "token-row",
-      "registryDependencies": [],
+      "registryDependencies": ["https://api.mzizi.dev/v1/ui/money"],
       "title": "Token Row",
       "type": "registry:ui"
     },
@@ -28294,7 +28581,8 @@
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
         "https://api.mzizi.dev/v1/ui/separator",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Transaction Receipt",
       "type": "registry:ui"
@@ -28520,6 +28808,47 @@
       ],
       "title": "UI Variants",
       "type": "registry:lib"
+    },
+    {
+      "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
+      "categories": ["primitives", "brand"],
+      "dependencies": [],
+      "description": "How much of something a plan includes has been used, in the app's words and the browser's own <meter>. A limit that is close, reached or passed is said in words. With no limit there is no bar.",
+      "docs": "Use it for: What is left of a plan: members, messages, storage.\nIncludes: Any unit: the app writes the words, The browser's own meter, with no script, No limit, no bar, Every word can be passed in, for any language, The same component in Rust (mzizi-roots), Astro and React, It carries no class: styles/pattern/mzizi-payment.css draws it.\nAccessibility: The meter is named by its label and read as the app's words, A limit that is close, reached or passed is in words, not in colour alone.\nInstall: npx @nyuchi/mzizi-cli add usage-meter",
+      "files": [
+        {
+          "path": "components/registry/n3-brand/usage-meter.tsx",
+          "target": "components/ui/usage-meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "a11y": [
+          "The meter is named by its label and read as the app's words",
+          "A limit that is close, reached or passed is in words, not in colour alone"
+        ],
+        "collection": "primitives",
+        "contract": "ui/usage-meter",
+        "features": [
+          "Any unit: the app writes the words",
+          "The browser's own meter, with no script",
+          "No limit, no bar",
+          "Every word can be passed in, for any language",
+          "The same component in Rust (mzizi-roots), Astro and React",
+          "It carries no class: styles/pattern/mzizi-payment.css draws it"
+        ],
+        "hasDemo": false,
+        "owner": "mzizi",
+        "targets": ["astro", "tsx"],
+        "useCases": ["What is left of a plan: members, messages, storage"]
+      },
+      "name": "usage-meter",
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/payment-parts",
+        "https://api.mzizi.dev/v1/ui/mzizi-payment-styles"
+      ],
+      "title": "Usage Meter",
+      "type": "registry:ui"
     },
     {
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
@@ -28821,7 +29150,8 @@
         "https://api.mzizi.dev/v1/ui/badge",
         "https://api.mzizi.dev/v1/ui/rating",
         "https://api.mzizi.dev/v1/ui/button",
-        "https://api.mzizi.dev/v1/ui/mzizi-icons"
+        "https://api.mzizi.dev/v1/ui/mzizi-icons",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Vehicle Card",
       "type": "registry:ui"
@@ -29086,7 +29416,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["primitives", "brand"],
       "dependencies": [],
-      "description": "Visual card representation for digital wallet display. Shows token type (MIT/MXT/NST/NHC), balance, and card design with mineral gradient. Swipeable between multiple token cards. Maps to wallet.balance table.",
+      "description": "A balance drawn as a card in one mineral: its symbol, name, amount and worth in a currency. The app passes all of them.",
       "docs": "Use it for: wallet.\nVariants: default.\nIncludes: cn() for className composition, data-slot attribute.\nAccessibility: ARIA attributes, Keyboard accessible.\nInstall: npx @nyuchi/mzizi-cli add wallet-card",
       "files": [
         {
@@ -29107,7 +29437,8 @@
       "name": "wallet-card",
       "registryDependencies": [
         "https://api.mzizi.dev/v1/ui/card",
-        "https://api.mzizi.dev/v1/ui/carousel"
+        "https://api.mzizi.dev/v1/ui/carousel",
+        "https://api.mzizi.dev/v1/ui/money"
       ],
       "title": "Wallet Card",
       "type": "registry:ui"
@@ -29146,7 +29477,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["pages"],
       "dependencies": [],
-      "description": "Wallet page composition. Balance display, quick actions (send/receive/scan), recent transactions, and token portfolio. Competitors: M-Pesa, Revolut, Cash App. Supports MXT, MIT, NST, NHC tokens alongside fiat currencies.",
+      "description": "Wallet page composition: balance, quick actions and the balances a person holds, each worth shown in the currency the app passes.",
       "docs": "Use it for: events, wallet, bushtrade.\nVariants: default, loading.\nIncludes: X-axis page composition, Pure composition — no inline UI, Semantic CSS vars only, Children/slots for content.\nAccessibility: role=main, aria-label, Loading state with skeleton, Focus management.\nInstall: npx @nyuchi/mzizi-cli add wallet-page",
       "files": [
         {
@@ -29175,7 +29506,10 @@
         "variants": ["default", "loading"]
       },
       "name": "wallet-page",
-      "registryDependencies": ["https://api.mzizi.dev/v1/ui/mzizi-harness"],
+      "registryDependencies": [
+        "https://api.mzizi.dev/v1/ui/mzizi-harness",
+        "https://api.mzizi.dev/v1/ui/money"
+      ],
       "title": "Wallet Page",
       "type": "registry:ui"
     },

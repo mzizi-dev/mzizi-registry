@@ -1,10 +1,12 @@
 /* ════════════════════════════════════════════════════════════════════════════
- * mzizi-payment.css: the Mzizi look of the parts of a pay page: what is paid
- * for, how to pay, how the payment is doing and the receipt.
+ * mzizi-payment.css: the Mzizi look of the parts of a pay page (what is paid
+ * for, how to pay, how the payment is doing, the receipt) and of a plan (which
+ * one, how it is doing, how much is used, the invoice, the saved ways to pay).
  *
  * It targets the attributes that order-summary, payment-method-picker,
- * payment-status and payment-receipt emit, in Rust, Astro and React alike, and
- * reads values only from tokens.css. Load it once in the app's global
+ * payment-status, payment-receipt, payment-method-card, plan-picker,
+ * subscription-status, usage-meter and invoice emit, in Rust, Astro and React
+ * alike, and reads values only from tokens.css. Load it once in the app's global
  * stylesheet. Those components carry no class of their own, so without this
  * sheet they are plain, and still work. Nothing moves and nothing is loaded.
  *
@@ -12,7 +14,7 @@
  * token file adds the ones it lacks; without an input fill it uses the card's):
  *   --border --border-control --card --destructive-text --elevation-soft --foreground
  *   --fs-body --fs-body-lg --fs-small --input --muted --muted-foreground
- *   --primary --radius-unit --ring --secondary --space-card
+ *   --primary --primary-foreground --radius-unit --ring --secondary --space-card
  *   --space-control-gap --space-field-x --space-label-gap
  *   --status-danger-container --status-danger-on-container
  *   --status-info-container --status-info-on-container
@@ -24,7 +26,9 @@
 
 section[data-slot="order-summary"],
 [data-slot="payment-status"],
-[data-slot="payment-receipt"] {
+[data-slot="payment-receipt"],
+[data-slot="subscription-status"],
+[data-slot="invoice"] {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
@@ -40,7 +44,7 @@ section[data-slot="order-summary"],
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-:is([data-slot="payment-status"], [data-slot="payment-receipt"]) section[data-slot="order-summary"] {
+:is([data-slot="payment-status"], [data-slot="payment-receipt"], [data-slot="invoice"]) section[data-slot="order-summary"] {
   padding: 0; /* mzizi-spacing-exempt: the card round it carries the inset */
   border: 0;
   border-radius: 0;
@@ -48,7 +52,9 @@ section[data-slot="order-summary"],
 }
 [data-slot="order-summary-title"],
 [data-slot="payment-receipt-title"],
-[data-slot="payment-status-title"] {
+[data-slot="payment-status-title"],
+[data-slot="subscription-status-title"],
+[data-slot="invoice-title"] {
   margin: 0;
   font-family: inherit;
   font-size: var(--fs-body-lg);
@@ -59,7 +65,8 @@ section[data-slot="order-summary"],
 /* ── What is paid for ─────────────────────────────────────────────────────── */
 
 [data-slot="order-summary-lines"],
-[data-slot="payment-receipt-facts"] {
+[data-slot="payment-receipt-facts"],
+[data-slot="invoice-facts"] {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
@@ -68,7 +75,9 @@ section[data-slot="order-summary"],
 /* A long word wraps on its own side; the amount goes under it when both do not fit. */
 [data-slot="order-summary-line"],
 [data-slot="order-summary-total"],
-[data-slot="payment-receipt-fact"] {
+[data-slot="payment-receipt-fact"],
+[data-slot="invoice-fact"],
+[data-slot="invoice-owed-row"] {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -77,7 +86,8 @@ section[data-slot="order-summary"],
   & > dd { margin: 0; margin-inline-start: auto; text-align: end; }
 }
 [data-slot="order-summary-line"] > dd,
-[data-slot="order-summary-total"] > dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+[data-slot="order-summary-total"] > dd,
+[data-slot="invoice-owed-row"] > dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
 [data-slot="order-summary-label"],
 [data-slot="order-summary-detail"] { display: block; }
 [data-slot="order-summary-detail"] { color: var(--muted-foreground); font-size: var(--fs-small); }
@@ -142,7 +152,9 @@ section[data-slot="order-summary"],
 }
 [data-slot="payment-method-text"] { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 [data-slot="payment-method-label"],
-[data-slot="payment-method-note"] { display: block; }
+[data-slot="payment-method-detail"],
+[data-slot="payment-method-note"],
+[data-slot="payment-method-problem"] { display: block; }
 [data-slot="payment-method-label"] { font-weight: 500; }
 [data-slot="payment-method-note"],
 [data-slot="payment-phone-hint"] { color: var(--muted-foreground); font-size: var(--fs-small); }
@@ -209,18 +221,251 @@ section[data-slot="order-summary"],
 [data-slot="payment-status-message"] { max-width: 28rem; margin: 0; }
 [data-slot="payment-status-details"] { min-width: 0; padding-block-start: 0.875rem; border-block-start: 1px solid var(--border); }
 [data-slot="payment-status-actions"],
-[data-slot="payment-receipt-actions"] { display: flex; flex-wrap: wrap; gap: var(--space-control-gap); }
+[data-slot="payment-receipt-actions"],
+[data-slot="payment-method-actions"],
+[data-slot="subscription-status-actions"],
+[data-slot="usage-meter-actions"],
+[data-slot="invoice-actions"] { display: flex; flex-wrap: wrap; gap: var(--space-control-gap); }
 [data-slot="payment-status-actions"] { justify-content: center; }
 
 /* ── The receipt ──────────────────────────────────────────────────────────── */
 
-[data-slot="payment-receipt-fact"] > dt { color: var(--muted-foreground); }
-[data-slot="payment-receipt-reference"] { font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
-[data-slot="payment-receipt"] > section[data-slot="order-summary"] { padding-block-start: 0.875rem; border-block-start: 1px solid var(--border); }
+[data-slot="payment-receipt-fact"] > dt,
+[data-slot="invoice-fact"] > dt { color: var(--muted-foreground); }
+[data-slot="payment-receipt-reference"],
+[data-slot="invoice-number"] { font-weight: 600; font-variant-numeric: tabular-nums; user-select: all; }
+:is([data-slot="payment-receipt"], [data-slot="invoice"]) > section[data-slot="order-summary"] { padding-block-start: 0.875rem; border-block-start: 1px solid var(--border); }
+
+/* ── A word that marks one thing: the one used first, your plan, where an invoice stands ── */
+
+[data-slot="payment-tag"] {
+  display: inline-block;
+  padding: 0.1875rem 0.5625rem; /* mzizi-spacing-exempt: a word in a pill, one line high */
+  border-radius: 999px;
+  background-color: var(--muted);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* ── A saved way to pay ───────────────────────────────────────────────────── */
+
+[data-slot="payment-method-card"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5625rem 0.75rem;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  & > [data-slot="payment-method-text"] { flex: 1 1 9rem; }
+  & > [data-slot="payment-tag"] { background-color: var(--primary); color: var(--primary-foreground); }
+}
+[data-slot="payment-method-detail"] { font-variant-numeric: tabular-nums; }
+[data-slot="payment-method-problem"] { color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
+
+/* ── Which plan ───────────────────────────────────────────────────────────── */
+
+[data-slot="plan-picker"] {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a group with no edge; each plan carries its own inset */
+  border: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  & > [data-slot="payment-error"] { margin-block-end: 0.5625rem; }
+}
+[data-slot="plan-picker-legend"] {
+  margin-block-end: 0.5625rem;
+  padding: 0; /* mzizi-spacing-exempt: words with no edge */
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+}
+[data-slot="plan-picker-list"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.75rem), 1fr));
+  gap: 0.75rem;
+}
+[data-slot="plan-option"] {
+  box-sizing: border-box;
+  min-width: 0;
+  border: 1px solid var(--border-control);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  overflow-wrap: anywhere;
+  &:has(:checked) { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+}
+[data-slot="plan-option-choice"] {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  min-height: 3.5rem;
+  padding: 0.875rem;
+  cursor: pointer;
+  & > input {
+    flex-shrink: 0;
+    width: 1.3125rem;
+    height: 1.3125rem;
+    margin: 0.1875rem 0 0;
+    accent-color: var(--primary);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  }
+}
+[data-slot="plan-option-text"] {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1875rem 0.5625rem; /* mzizi-spacing-exempt: the words of one plan */
+  min-width: 0;
+}
+[data-slot="plan-option-label"] { font-weight: 600; }
+[data-slot="plan-option-note"] { flex-basis: 100%; color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="plan-option-price"] {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.3125rem; /* mzizi-spacing-exempt: a price and "per month" read as one phrase */
+  font-size: var(--fs-body-lg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+[data-slot="plan-option-per"] { color: var(--muted-foreground); font-size: var(--fs-small); font-weight: 400; }
+[data-slot="plan-option-features"] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  margin: 0;
+  padding: 0 0.875rem 0.875rem; /* mzizi-spacing-exempt: the plan above it carries the inset at the top */
+  list-style: none;
+  & > li { display: flex; align-items: flex-start; gap: 0.75rem; }
+  & svg { flex-shrink: 0; width: 1.3125rem; height: 1.3125rem; margin-block-start: 0.1875rem; color: var(--muted-foreground); }
+}
+
+/* ── How the plan is doing ────────────────────────────────────────────────── */
+
+[data-slot="subscription-status"] { flex-flow: row wrap; align-items: flex-start; }
+[data-slot="subscription-status-mark"] {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 999px;
+  background-color: var(--muted);
+  color: var(--foreground);
+  & > svg { display: block; width: 1.3125rem; height: 1.3125rem; }
+  [data-state="trial"] > & { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  [data-state="active"] > & { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  [data-state="past_due"] > & { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+  [data-state="unconfirmed"] > & { background-color: var(--status-warning-container); color: var(--status-warning-on-container); }
+}
+[data-slot="subscription-status-words"] {
+  display: flex;
+  flex: 1 1 13.125rem;
+  flex-direction: column;
+  gap: 0.1875rem; /* mzizi-spacing-exempt: a heading and its own sentence */
+  min-width: 0;
+}
+[data-slot="subscription-status-message"],
+[data-slot="subscription-status-date"] { margin: 0; }
+[data-slot="subscription-status-date"] { color: var(--muted-foreground); }
+[data-slot="subscription-status-actions"] { align-self: center; }
+
+/* ── How much is used ─────────────────────────────────────────────────────── */
+
+[data-slot="usage-meter"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-label-gap);
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+[data-slot="usage-meter-head"] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1875rem 0.875rem; /* mzizi-spacing-exempt: a word and its own amount, one line in two halves */
+}
+[data-slot="usage-meter-label"] { font-weight: 500; }
+[data-slot="usage-meter-text"] { font-variant-numeric: tabular-nums; }
+/* The browser's own bar. Chrome and Safari draw it with one set of names and Firefox with another. */
+[data-slot="usage-meter-bar"] {
+  color: var(--primary);
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 0.5625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--muted);
+  overflow: hidden;
+  [data-state="full"] > &,
+  [data-state="over"] > & { color: var(--destructive-text); }
+}
+[data-slot="usage-meter-bar"]::-webkit-meter-inner-element { display: block; height: 100%; }
+[data-slot="usage-meter-bar"]::-webkit-meter-bar { height: 100%; border: 0; border-radius: 999px; background: var(--muted); }
+[data-slot="usage-meter-bar"]::-webkit-meter-optimum-value { border-radius: 999px; background: currentColor; }
+[data-slot="usage-meter-bar"]::-moz-meter-bar { border-radius: 999px; background: currentColor; }
+[data-slot="usage-meter-state"],
+[data-slot="usage-meter-note"] { margin: 0; font-size: var(--fs-small); }
+[data-slot="usage-meter-state"] {
+  font-weight: 500;
+  :is([data-state="full"], [data-state="over"]) > & { color: var(--destructive-text); }
+}
+[data-slot="usage-meter-note"] { color: var(--muted-foreground); }
+
+/* ── The invoice ──────────────────────────────────────────────────────────── */
+
+[data-slot="invoice-head"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5625rem;
+  [data-state="open"] > & > [data-slot="payment-tag"] { background-color: var(--status-info-container); color: var(--status-info-on-container); }
+  [data-state="paid"] > & > [data-slot="payment-tag"] { background-color: var(--status-success-container); color: var(--status-success-on-container); }
+  [data-state="overdue"] > & > [data-slot="payment-tag"] { background-color: var(--status-danger-container); color: var(--status-danger-on-container); }
+}
+[data-slot="invoice-parties"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--border);
+}
+[data-slot="invoice-party"] {
+  min-width: 0;
+  & > dt { color: var(--muted-foreground); }
+  & > dd { margin: 0; }
+}
+[data-slot="invoice-party-name"],
+[data-slot="invoice-party-line"] { display: block; }
+[data-slot="invoice-party-name"] { font-weight: 600; }
+[data-slot="invoice-owed"] { margin: 0; font-size: var(--fs-body-lg); font-weight: 600; }
+[data-slot="invoice-note"] { margin: 0; }
 
 /* On paper: black on white, kept on one page where it fits, and nothing to press. The app hides the rest of its own page. */
 @media print {
-  [data-slot="payment-receipt"] {
+  :is([data-slot="payment-receipt"], [data-slot="invoice"]) {
     padding: 0; /* mzizi-spacing-exempt: the paper has its own margin */
     border: 0;
     background: none;
@@ -228,6 +473,7 @@ section[data-slot="order-summary"],
     color-scheme: light;
     break-inside: avoid;
     & :is(dt, dd, span, time, data) { color: inherit; }
+    & [data-slot="payment-tag"] { padding: 0; background: none; } /* mzizi-spacing-exempt: a plain word on paper */
   }
-  [data-slot="payment-receipt-actions"] { display: none; }
+  :is([data-slot="payment-receipt-actions"], [data-slot="invoice-actions"]) { display: none; }
 }

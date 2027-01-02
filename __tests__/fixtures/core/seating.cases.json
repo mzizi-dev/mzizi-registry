@@ -1,0 +1,596 @@
+{
+  "$comment": "What the Rust core answers for a seating plan (mzizi-rs/crates/mzizi-core/src/seating/mod.rs). Rust and Node are held to it. Written by UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "nothing is picked at the start",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        }
+      },
+      "output": {
+        "view": {
+          "picked": [],
+          "names": "No seats picked yet",
+          "sum": "",
+          "note": "",
+          "canClear": false,
+          "send": "Continue",
+          "canSend": false
+        },
+        "state": { "picked": [], "totalMinor": null },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a seat is picked, and said with what it comes to",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "action": { "do": "press", "value": "A-1" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1"],
+          "names": "A1",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1"], "totalMinor": 1500 },
+        "event": "changed",
+        "say": "Row A, seat 1 picked. 1 seat, $15.00"
+      }
+    },
+    {
+      "say": "seats stand in the order of the hall, not of the presses",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["B-2"] },
+        "action": { "do": "press", "value": "A-2" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-2", "B-2"],
+          "names": "A2, B2",
+          "sum": "2 seats, $25.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-2", "B-2"], "totalMinor": 2500 },
+        "event": "changed",
+        "say": "Row A, seat 2 picked. 2 seats, $25.00"
+      }
+    },
+    {
+      "say": "a second press lets a seat go",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1", "A-2"] },
+        "action": { "do": "press", "value": "A-1" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-2"],
+          "names": "A2",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-2"], "totalMinor": 1500 },
+        "event": "changed",
+        "say": "Row A, seat 1 let go. 1 seat, $15.00"
+      }
+    },
+    {
+      "say": "a seat somebody has is not picked",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1"] },
+        "action": { "do": "press", "value": "A-3" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1"],
+          "names": "A1",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1"], "totalMinor": 1500 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a seat somebody is buying is not picked",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1"] },
+        "action": { "do": "press", "value": "B-1" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1"],
+          "names": "A1",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1"], "totalMinor": 1500 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "no more than the app allows",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1", "A-2", "A-4"] },
+        "action": { "do": "press", "value": "B-2" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1", "A-2", "A-4"],
+          "names": "A1, A2, A4",
+          "sum": "3 seats, $45.00",
+          "note": "You can pick 3 at most. Let one go to pick another.",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1", "A-2", "A-4"], "totalMinor": 4500 },
+        "event": null,
+        "say": "You can pick 3 at most. Let one go to pick another."
+      }
+    },
+    {
+      "say": "all of them are let go",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1", "A-2"] },
+        "action": { "do": "clear" }
+      },
+      "output": {
+        "view": {
+          "picked": [],
+          "names": "No seats picked yet",
+          "sum": "",
+          "note": "",
+          "canClear": false,
+          "send": "Continue",
+          "canSend": false
+        },
+        "state": { "picked": [], "totalMinor": null },
+        "event": "changed",
+        "say": "No seats picked yet"
+      }
+    },
+    {
+      "say": "what was picked is sent",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1", "B-2"] },
+        "action": { "do": "send" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1", "B-2"],
+          "names": "A1, B2",
+          "sum": "2 seats, $25.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1", "B-2"], "totalMinor": 2500 },
+        "event": "send",
+        "say": null
+      }
+    },
+    {
+      "say": "nothing is not sent",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "action": { "do": "send" }
+      },
+      "output": {
+        "view": {
+          "picked": [],
+          "names": "No seats picked yet",
+          "sum": "",
+          "note": "",
+          "canClear": false,
+          "send": "Continue",
+          "canSend": false
+        },
+        "state": { "picked": [], "totalMinor": null },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "nothing changes while it is on its way",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3,
+          "sending": true
+        },
+        "state": { "picked": ["A-1"] },
+        "action": { "do": "press", "value": "A-2" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1"],
+          "names": "A1",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": false,
+          "send": "Sending",
+          "canSend": false
+        },
+        "state": { "picked": ["A-1"], "totalMinor": 1500 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a picked seat that is taken since is let go",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "USD",
+          "locale": "en-US",
+          "taken": ["A-1", "A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1", "A-2"] }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-2"],
+          "names": "A2",
+          "sum": "1 seat, $15.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-2"], "totalMinor": 1500 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a hall with no prices says only how many",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [{ "rows": [{ "label": "A", "seats": ["1-4"] }] }]
+          }
+        },
+        "action": { "do": "press", "value": "A-2" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-2"],
+          "names": "A2",
+          "sum": "1 seat",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-2"], "totalMinor": null },
+        "event": "changed",
+        "say": "Row A, seat 2 picked. 1 seat"
+      }
+    },
+    {
+      "say": "an amount keeps its own currency",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [
+              {
+                "rows": [
+                  { "label": "A", "seats": ["1-2", "3-6"], "band": "front" },
+                  { "label": "B", "seats": ["1-2", "3-6"], "band": "back" }
+                ]
+              }
+            ]
+          },
+          "bands": [
+            { "id": "front", "priceMinor": 1500 },
+            { "id": "back", "priceMinor": 1000 }
+          ],
+          "currency": "EUR",
+          "locale": "de-DE",
+          "taken": ["A-3"],
+          "held": ["B-1"],
+          "max": 3
+        },
+        "state": { "picked": ["A-1"] },
+        "action": { "do": "press", "value": "A-2" }
+      },
+      "output": {
+        "view": {
+          "picked": ["A-1", "A-2"],
+          "names": "A1, A2",
+          "sum": "2 seats, EUR 30.00",
+          "note": "",
+          "canClear": true,
+          "send": "Continue",
+          "canSend": true
+        },
+        "state": { "picked": ["A-1", "A-2"], "totalMinor": 3000 },
+        "event": "changed",
+        "say": "Row A, seat 2 picked. 2 seats, EUR 30.00"
+      }
+    },
+    {
+      "say": "a hall is checked when it is drawn, not again at each press",
+      "input": {
+        "props": {
+          "hall": {
+            "areas": [{ "rows": [{ "label": "A", "seats": ["1-2", "2-3"] }] }]
+          }
+        }
+      },
+      "output": {
+        "view": {
+          "picked": [],
+          "names": "No seats picked yet",
+          "sum": "",
+          "note": "",
+          "canClear": false,
+          "send": "Continue",
+          "canSend": false
+        },
+        "state": { "picked": [], "totalMinor": null },
+        "event": null,
+        "say": null
+      }
+    }
+  ]
+}

@@ -21,16 +21,17 @@ use crate::components::{
     dialog, discover_card, discover_category_chip, discover_category_chips,
     discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
     discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, empty,
-    empty_state, error_page, filter_bar, footer, group_card, header, input, label, lazy_section,
-    leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
-    mzizi_calendar, notification_item, order_summary, pagination, payment_method_picker,
-    payment_receipt, payment_status, place_card, popover, profile_card, profile_page_layout,
-    profile_parts, profile_tabs, programme_item, progress, qr_code, radio_group, rating,
-    registration_card, review_card, rsvp_button, safe_area_frame, search_view, select, separator,
-    settings_group, settings_layout, settings_row, sheet, side_nav, site_mineral_strip, skeleton,
-    sonner, spinner, state_message, stats_card, status_badge, switch, tab_nav, table, tabs,
-    textarea, theme_toggle, ticket_card, timeline, timeline_scrubber, toggle, toggle_group,
-    tooltip, update_prompt, verified_badge,
+    empty_state, error_page, filter_bar, footer, group_card, header, input, invoice, label,
+    lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
+    mzizi_calendar, notification_item, order_summary, pagination, payment_method_card,
+    payment_method_picker, payment_receipt, payment_status, place_card, plan_picker, popover,
+    profile_card, profile_page_layout, profile_parts, profile_tabs, programme_item, progress,
+    qr_code, radio_group, rating, registration_card, review_card, rsvp_button, safe_area_frame,
+    search_view, seating_plan, select, separator, settings_group, settings_layout, settings_row,
+    sheet, side_nav, site_mineral_strip, skeleton, sonner, spinner, state_message, stats_card,
+    status_badge, subscription_status, switch, tab_nav, table, tabs, textarea, theme_toggle,
+    ticket_card, timeline, timeline_scrubber, toggle, toggle_group, tooltip, update_prompt,
+    usage_meter, verified_badge,
 };
 use crate::node::{MAX_DEPTH, Node, is_drawn, is_plain_name, render_to_string, safe_css};
 
@@ -147,8 +148,9 @@ impl Given<'_> {
     ///
     /// It is missing, or not an ISO 4217 code.
     pub fn currency(&self) -> Result<Currency, Error> {
-        price::currency(self.props)?
-            .ok_or_else(|| Error::new("currency is missing. There is no default."))
+        price::currency(self.props)?.ok_or_else(|| {
+            Error::new("currency is missing. Pass it, or the country; there is no default.")
+        })
     }
 
     /// The level of the part's heading, or `own` where it is not given.
@@ -336,6 +338,19 @@ pub fn need(of: &Json, name: &str) -> Result<String, Error> {
 /// How a part reads its props and draws itself.
 type Part = fn(Given<'_>) -> Result<Node, Error>;
 
+/// The parts that show or take money: a price with no currency of its own takes its country's.
+const PRICED: &[&str] = &[
+    "invoice",
+    "mzizi-listing-card",
+    "mzizi-registration-card",
+    "mzizi-rsvp-button",
+    "mzizi-seating-plan",
+    "mzizi-ticket-card",
+    "order-summary",
+    "payment-receipt",
+    "plan-picker",
+];
+
 /// Every part a host can ask for, by its registry name.
 pub const PARTS: &[(&str, Part)] = &[
     ("app-account-panel", |g| {
@@ -424,6 +439,7 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(filter_bar::node(&filter_bar::read(g)?))
     }),
     ("input", |g| Ok(input::node(&input::read(g)?))),
+    ("invoice", |g| Ok(invoice::node(&invoice::read(g)?))),
     ("label", |g| Ok(label::node(&label::read(g)?))),
     ("lazy-section", |g| {
         Ok(lazy_section::node(&lazy_section::read(g)?))
@@ -522,6 +538,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-search-view", |g| {
         Ok(search_view::node(&search_view::read(g)?))
     }),
+    ("mzizi-seating-plan", |g| {
+        Ok(seating_plan::node(&seating_plan::read(g)?))
+    }),
     ("mzizi-settings-group", |g| {
         Ok(settings_group::node(&settings_group::read(g)?))
     }),
@@ -546,6 +565,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("order-summary", |g| {
         Ok(order_summary::node(&order_summary::read(g)?))
     }),
+    ("payment-method-card", |g| {
+        Ok(payment_method_card::node(&payment_method_card::read(g)?))
+    }),
     ("payment-method-picker", |g| {
         Ok(payment_method_picker::node(&payment_method_picker::read(
             g,
@@ -556,6 +578,9 @@ pub const PARTS: &[(&str, Part)] = &[
     }),
     ("payment-status", |g| {
         Ok(payment_status::node(&payment_status::read(g)?))
+    }),
+    ("plan-picker", |g| {
+        Ok(plan_picker::node(&plan_picker::read(g)?))
     }),
     ("popover", |g| Ok(popover::node(&popover::read(g)?))),
     ("progress", |g| Ok(progress::node(&progress::read(g)?))),
@@ -585,6 +610,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("status-badge", |g| {
         Ok(status_badge::node(&status_badge::read(g)?))
     }),
+    ("subscription-status", |g| {
+        Ok(subscription_status::node(&subscription_status::read(g)?))
+    }),
     ("switch", |g| Ok(switch::node(&switch::read(g)?))),
     ("table", |g| Ok(table::node(&table::read(g)?))),
     ("tabs", |g| Ok(tabs::node(&tabs::read(g)?))),
@@ -597,6 +625,9 @@ pub const PARTS: &[(&str, Part)] = &[
         Ok(toggle_group::node(&toggle_group::read(g)?))
     }),
     ("tooltip", |g| Ok(tooltip::node(&tooltip::read(g)?))),
+    ("usage-meter", |g| {
+        Ok(usage_meter::node(&usage_meter::read(g)?))
+    }),
 ];
 
 /// One part, drawn. See the module.
@@ -605,12 +636,17 @@ pub fn draw(part: &str, input: &str) -> String {
     let answer = json::parse(input)
         .map_err(|e| Error::new(format!("the input is not JSON: {e}")))
         .and_then(|input| {
-            let (_, part) = PARTS
+            let (name, part) = PARTS
                 .iter()
                 .find(|(name, _)| *name == part)
                 .ok_or_else(|| Error::new(format!("no part is called \"{part}\"")))?;
+            let props = input.get("props");
+            let priced = PRICED
+                .contains(name)
+                .then(|| price::in_country(props, input.get("country").text()))
+                .transpose()?;
             let node = part(Given {
-                props: input.get("props"),
+                props: priced.as_ref().unwrap_or(props),
                 slots: input.get("slots"),
             })?;
             Ok(if input.get("as").text() == Some("tree") {

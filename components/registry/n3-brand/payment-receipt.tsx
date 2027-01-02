@@ -29,9 +29,11 @@ interface PaymentReceiptProps {
   lines: OrderLine[]
   /** What was paid, in the currency's minor unit, as an integer. */
   totalMinor: number
-  /** An ISO 4217 code. Required: there is no default. */
-  currency: string
-  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Required: there is no default. */
+  /** An ISO 4217 code. Or pass `country`: there is no default. */
+  currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
+  /** A BCP 47 locale ("en-ZW", "sn-ZW"). Or pass `country`: there is no default. */
   locale: string
   /** More facts, in order, such as who was paid and how. */
   details?: { label: string; value: string }[]
@@ -55,6 +57,7 @@ function PaymentReceipt({
   lines,
   totalMinor,
   currency,
+  country,
   locale,
   details = [],
   linesTitle,
@@ -95,7 +98,7 @@ function PaymentReceipt({
         title={linesTitle}
         lines={lines}
         totalMinor={totalMinor}
-        currency={currency}
+        currency={currency} country={country}
         locale={locale}
         totalLabel={totalLabel}
         id={`${id}-lines`}

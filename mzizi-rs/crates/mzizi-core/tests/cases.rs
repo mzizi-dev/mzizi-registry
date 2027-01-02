@@ -116,3 +116,8 @@ fn apps() {
 fn words() {
     held("words", 10);
 }
+
+#[test]
+fn seating() {
+    held("seating", 15);
+}

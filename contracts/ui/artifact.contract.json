@@ -172,7 +172,7 @@
   "slots": [
     {
       "name": "default",
-      "description": "What the app draws itself, in place of what the part would."
+      "description": "What the app draws itself, in place of what the part would: a seating plan from `ui/seating-plan`, for one."
     }
   ],
   "behaviour": [

@@ -587,6 +587,7 @@
         "escrow-status",
         "exchange-rate",
         "gas-estimator",
+        "invoice",
         "invoice-row",
         "marketplace-page",
         "mobile-money-selector",
@@ -613,16 +614,19 @@
         "payment-receipt",
         "payment-status",
         "payments",
+        "plan-picker",
         "price-display",
         "pricing-card",
         "revenue-dashboard-widget",
         "send-money-flow",
         "split-bill",
         "subscription-card",
+        "subscription-status",
         "token-balance-card",
         "token-row",
         "transaction-history-page",
         "transaction-receipt",
+        "usage-meter",
         "wallet-card",
         "wallet-connect-button",
         "wallet-page"
@@ -647,8 +651,10 @@
         "mzizi-programme-item",
         "mzizi-registration-card",
         "mzizi-rsvp-button",
+        "mzizi-seating-plan",
         "mzizi-ticket-card",
         "registration-parts",
+        "seating-parts",
         "time-slot-picker"
       ]
     },
@@ -854,6 +860,7 @@
         "mzizi-platform",
         "mzizi-profile-styles",
         "mzizi-reading-page-styles",
+        "mzizi-seating-styles",
         "mzizi-shell-styles",
         "mzizi-sidebar-styles",
         "mzizi-status-styles",
@@ -995,10 +1002,5 @@
       ]
     }
   ],
-  "upcoming": {
-    "invoice": "commerce",
-    "plan-picker": "commerce",
-    "subscription-status": "commerce",
-    "usage-meter": "commerce"
-  }
+  "upcoming": {}
 }

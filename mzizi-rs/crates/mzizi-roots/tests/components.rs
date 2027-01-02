@@ -503,10 +503,16 @@ fn money_cases() -> Vec<Case> {
         .iter()
         .map(|(state, body)| {
             let p = &body["props"];
-            let currency = money::Currency::parse(p["currency"].as_str().unwrap()).unwrap();
+            // A Rust app says the country itself: `app_money` takes a currency and a locale.
+            let country = p["country"].as_str().unwrap_or_default();
+            let currency = p["currency"]
+                .as_str()
+                .and_then(money::Currency::parse)
+                .or_else(|| money::Currency::of_country(country))
+                .unwrap();
             let html = app_money::render(&app_money::RenderProps {
                 money: money::Money::new(p["amountMinor"].as_i64().unwrap(), currency),
-                locale: p["locale"].as_str().unwrap().to_owned(),
+                locale: money::locale_in(p["locale"].as_str().unwrap(), country),
                 display: match p["display"].as_str() {
                     Some("code") => money::CurrencyDisplay::Code,
                     _ => money::CurrencyDisplay::Symbol,
@@ -581,7 +587,7 @@ fn event_cases() -> Vec<Case> {
         }
         // Another state's choice that would leave the texts out: what is over, and HTML with tags in it.
         let choice = match *registry {
-            "device-code" | "mzizi-artifact" => "status",
+            "device-code" | "mzizi-artifact" | "mzizi-seating-plan" => "status",
             "markdown-renderer" => "from",
             _ => "",
         };
@@ -961,6 +967,41 @@ fn every_icon_is_found_by_name_and_an_unknown_one_renders_nothing() {
         ..site_icon::RenderProps::default()
     };
     assert_eq!(site_icon::render(&unknown), "");
+}
+
+#[test]
+fn a_plan_nobody_could_check_is_never_ended() {
+    use mzizi_roots::components::subscription_status::{RenderProps, SubscriptionState, render};
+    for word in ["", "incomplete", "EXPIRED", "none"] {
+        assert_eq!(
+            SubscriptionState::from_slug(word),
+            SubscriptionState::Unconfirmed
+        );
+    }
+    for state in SubscriptionState::ALL {
+        assert_eq!(SubscriptionState::from_slug(state.slug()), state);
+        assert!(site_icons::icon_path(state.icon()).is_some(), "{state:?}");
+    }
+    let html = render(&RenderProps::new(SubscriptionState::Unconfirmed));
+    assert!(!html.to_lowercase().contains("ended"), "{html}");
+}
+
+#[test]
+fn a_limit_is_near_from_four_fifths_of_it() {
+    use mzizi_roots::components::usage_meter::UsageState;
+    for (value, max, state) in [
+        (7.0, Some(10.0), UsageState::Ok),
+        (8.0, Some(10.0), UsageState::Near),
+        (10.0, Some(10.0), UsageState::Full),
+        (11.0, Some(10.0), UsageState::Over),
+        (0.0, Some(0.0), UsageState::Full),
+        (1.0, Some(0.0), UsageState::Over),
+        (9.0, None, UsageState::Ok),
+        (9.0, Some(f64::NAN), UsageState::Ok),
+        (9.0, Some(-1.0), UsageState::Ok),
+    ] {
+        assert_eq!(UsageState::of(value, max), state, "{value} of {max:?}");
+    }
 }
 
 #[test]

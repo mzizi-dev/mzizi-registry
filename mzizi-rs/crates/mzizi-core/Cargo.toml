@@ -17,7 +17,7 @@ workspace = true
 [features]
 # One feature for each family (lib/component-families.json), so an app carries the rules of the
 # families it uses and no others.
-default = ["account", "data", "events", "feedback", "forms", "layout", "navigation", "resilience"]
+default = ["account", "data", "events", "feedback", "forms", "layout", "navigation", "resilience", "seating"]
 # A person's name, who can see it, how far it is verified, and the theme. What they care about,
 # their devices and addresses, and a sign-in handed to an account site.
 account = []
@@ -35,6 +35,8 @@ layout = []
 navigation = []
 # What a page says when it cannot be shown, and when the connection drops.
 resilience = []
+# Which seats can be had and which are picked: the seating plan. A page with no plan carries none of it.
+seating = []
 
 [dev-dependencies]
 # Holds the JSON here to one everybody uses.

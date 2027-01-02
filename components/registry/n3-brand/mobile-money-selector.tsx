@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { EmptyState } from "@/components/ui/app-empty-state"
 import { cn } from "@/lib/utils"
 
 interface MobileMoneyProvider {
@@ -8,55 +9,42 @@ interface MobileMoneyProvider {
   name: string
   shortName: string
   color: string
-  countries: string[]
+  countries?: string[]
   ussdCode?: string
 }
 
 interface MobileMoneySelectorsProps extends Omit<React.ComponentProps<"div">, "onSelect"> {
-  providers?: MobileMoneyProvider[]
+  /** The services the app offers, in the order it wants. Required: there is no default list. */
+  providers: MobileMoneyProvider[]
   selected?: string
   onSelect?: (providerId: string) => void
   phoneNumber?: string
   onPhoneChange?: (phone: string) => void
+  /** How a number is written where the app is used. */
+  phonePlaceholder?: string
+  /** What it says when `providers` is empty. */
+  emptyTitle?: string
+  emptyMessage?: string
 }
 
-const defaultProviders: MobileMoneyProvider[] = [
-  {
-    id: "ecocash",
-    name: "EcoCash",
-    shortName: "EC",
-    color: "#00A651",
-    countries: ["ZW"],
-    ussdCode: "*151#",
-  },
-  {
-    id: "mtn-momo",
-    name: "MTN MoMo",
-    shortName: "MM",
-    color: "#FFCC00",
-    countries: ["GH", "UG", "CM", "RW"],
-    ussdCode: "*170#",
-  },
-  { id: "mpesa", name: "M-Pesa", shortName: "MP", color: "#4CAF50", countries: ["KE", "TZ", "MZ"] },
-  {
-    id: "airtel",
-    name: "Airtel Money",
-    shortName: "AM",
-    color: "#ED1C24",
-    countries: ["KE", "UG", "TZ", "NG"],
-  },
-  { id: "innbucks", name: "InnBucks", shortName: "IB", color: "#0066CC", countries: ["ZW"] },
-]
-
 function MobileMoneySelector({
-  providers = defaultProviders,
+  providers,
   selected,
   onSelect,
   phoneNumber,
   onPhoneChange,
+  phonePlaceholder,
+  emptyTitle = "No mobile money here yet",
+  emptyMessage = "The mobile money services you can pay with show up here.",
   className,
   ...props
 }: MobileMoneySelectorsProps) {
+  if (providers.length === 0)
+    return (
+      <div data-slot="mobile-money-selector" data-portal="https://mzizi.dev/components/mobile-money-selector" className={className} {...props}>
+        <EmptyState look="plain" icon="wallet" level={3} title={emptyTitle} message={emptyMessage} />
+      </div>
+    )
   return (
     <div
       data-slot="mobile-money-selector"
@@ -104,7 +92,7 @@ function MobileMoneySelector({
             type="tel"
             value={phoneNumber || ""}
             onChange={(e) => onPhoneChange(e.target.value)}
-            placeholder="07X XXX XXXX"
+            placeholder={phonePlaceholder}
             className="mt-1 h-12 w-full rounded-full border border-border-control bg-input/30 px-4 text-sm outline-none focus:border-ring focus:ring-[3px] focus:ring-ring/50"
           />
         </div>
@@ -114,4 +102,4 @@ function MobileMoneySelector({
 }
 
 export { MobileMoneySelector }
-export type { MobileMoneySelectorsProps }
+export type { MobileMoneyProvider, MobileMoneySelectorsProps }

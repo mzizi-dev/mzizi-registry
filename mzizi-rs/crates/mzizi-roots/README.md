@@ -60,8 +60,9 @@ mzizi-roots = { version = "0.29", default-features = false, features = ["brand"]
   mzizi-create-listing (`create_listing`), mzizi-empty-state (`empty_state`), mzizi-map-sheet
   (`map_sheet`), mzizi-notification-item (`notification_item`), mzizi-registration-card
   (`registration_card`), mzizi-timeline-scrubber (`timeline_scrubber`), mzizi-update-prompt
-  (`update_prompt`), order-summary, payment-method-picker, payment-receipt, payment-status,
-  progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
+  (`update_prompt`), order-summary, invoice, payment-method-card,
+  payment-method-picker, payment-receipt, payment-status, plan-picker, subscription-status,
+  usage-meter, progress, radio-group, rating, safe-area-frame, select, separator, site-icon (Mzizi's own icon
   set), skeleton, sonner, spinner, status-badge, switch, textarea, theme-toggle, toggle and
   toggle-group. Also app-bar-chart (`bar_chart`), qr-code, stats-card, table and, without their
   `mzizi-`, avatar-stack, content-composer, group-card, leaderboard-row, listing-card, meta-tile, place-card, programme-item, review-card,
@@ -229,6 +230,10 @@ The ticket card of an event (`registration_card`) is drawn by `styles/pattern/mz
 chosen, how many, what it comes to) are in `mzizi-core`, which the page uses too. Pass `core_src`, the
 address of `mzizi-core-events.wasm`, and run `setupCore` from the registry's `mzizi-core` for a card that answers without
 going back to the server.
+
+A seating plan (`seating_plan`) is drawn by `styles/pattern/mzizi-seating.css`, with the rules in `mzizi-core-seating.wasm`.
+It is a form of checkboxes, so it works with no script. Run `setupCore` and `setupSeating` (`seating-parts`) for the total,
+the arrow keys and the whole hall at once.
 
 ## For a host that is not Rust
 

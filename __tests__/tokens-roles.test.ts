@@ -229,19 +229,16 @@ describe("the contrast gate on the Mzizi pack", () => {
       .flatMap((r) => Object.keys(r.derived).map((m) => `${r.role.name}:${m}`))
       .sort()
     expect(derived).toEqual([
-      // Licensed and community take the same families as premium (tanzanite) and danger
-      // (terracotta), so they need the same two walks (#543). Sodalite's dark base and its
-      // on-container ink, and copper's light text, are walked for the new assurance and
-      // attestation roles; the legacy `--tier-*` names alias these and derive nothing.
-      "assurance-documented-on-container:dark",
+      // Community takes the same family as danger (terracotta), so it needs the same walk (#543).
+      // Sodalite's dark base and copper's light text are walked for the assurance and
+      // attestation roles; the legacy `--tier-*` names alias these and derive nothing. The
+      // on-container inks of tanzanite and sodalite hold the bar in the palette (#312).
       "assurance-documented:dark",
-      "assurance-licensed-on-container:dark",
       "border-control:dark",
       "border-control:light",
       "destructive-text:dark",
       "destructive-text:light",
       "destructive:dark",
-      "status-premium-on-container:dark",
     ])
   })
 

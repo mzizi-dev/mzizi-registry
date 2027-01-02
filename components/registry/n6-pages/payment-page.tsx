@@ -1,5 +1,6 @@
 "use client"
 import * as React from "react"
+import { requireCurrency } from "@/lib/money"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
 import { Check } from "@/lib/icons"
@@ -10,7 +11,10 @@ interface PaymentPageProps {
   step?: PaymentStep
   recipient?: { name: string; avatar?: string; address?: string }
   amount?: number
+  /** The currency's code. With `amount`, pass this or `country`: there is no default. */
   currency?: string
+  /** The country the amount is priced in, as two letters ("ZW"), where it has no currency of its own. Not the reader's. */
+  country?: string
   children?: React.ReactNode
   loading?: boolean
   className?: string
@@ -22,7 +26,8 @@ export function PaymentPage({
   step = "amount",
   recipient,
   amount,
-  currency = "USD",
+  currency,
+  country,
   children,
   loading = false,
   className,
@@ -53,6 +58,14 @@ export function PaymentPage({
         <div className="h-14 rounded-full bg-muted" />
       </main>
     )
+
+  // Read at every step, so a missing currency shows at once and not when the person has paid.
+  const paid = amount
+    ? new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: requireCurrency(currency, "payment-page", "currency", country),
+      }).format(amount)
+    : null
 
   return (
     <main
@@ -91,9 +104,9 @@ export function PaymentPage({
             <Check size={32} color="var(--status-success)" />
           </div>
           <p className="text-lg font-semibold">Payment Sent</p>
-          {amount && (
+          {paid && (
             <p className="text-2xl font-bold">
-              {new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount)}
+              {paid}
             </p>
           )}
           {recipient && <p className="text-sm text-muted-foreground">to {recipient.name}</p>}

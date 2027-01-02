@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/plan-summary",
   "title": "PlanSummary",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 3,
   "kind": "pattern",
   "summary": "The plan an account is on: its name, its price per interval, its status in words and a status pill, the date it renews or ends, what it includes, and its actions. Provider-neutral: no provider, no payment method, no default currency or locale.",
@@ -42,9 +42,9 @@
     },
     {
       "name": "price",
-      "type": "{ amountMinor: number; currency: string } | null",
+      "type": "{ amountMinor: number; currency?: string; country?: string } | null",
       "required": false,
-      "description": "The price as Money: integer minor units and an ISO 4217 code. No default currency; without it no price is shown."
+      "description": "The price as Money: integer minor units, and an ISO 4217 code or the country it is priced in. No default currency; without a price none is shown."
     },
     {
       "name": "interval",

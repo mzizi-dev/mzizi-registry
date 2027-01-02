@@ -37,8 +37,8 @@ interface Props {
   status: PlanStatus;
   /** A BCP 47 locale for the price and the date. Required: there is no default. */
   locale: string;
-  /** The price: integer minor units and an ISO 4217 code. No default currency. */
-  price?: { amountMinor: number; currency: string } | null;
+  /** The price: integer minor units, and an ISO 4217 code or the country it is priced in. No default currency. */
+  price?: { amountMinor: number; currency?: string; country?: string } | null;
   /** How often it is charged; without it the price is one-off. */
   interval?: PlanInterval;
   /** The date it renews or ends, as an ISO date ("2026-11-24"). */
@@ -92,7 +92,7 @@ const none = status === "none";
       {
         !none && price && (
           <p data-slot="plan-price" class="mt-1 flex flex-wrap items-baseline gap-x-2">
-            <Money amountMinor={price.amountMinor} currency={price.currency} locale={locale} class="text-h3 font-semibold text-foreground" />
+            <Money amountMinor={price.amountMinor} currency={price.currency} country={price.country} locale={locale} class="text-h3 font-semibold text-foreground" />
             {interval && <span class="text-body-sm text-muted-foreground">{copy.per?.[interval] ?? PER[interval]}</span>}
           </p>
         )

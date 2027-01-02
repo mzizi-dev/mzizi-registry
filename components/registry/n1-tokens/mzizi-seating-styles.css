@@ -1,0 +1,356 @@
+/* GENERATED from styles/pattern/mzizi-seating.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-seating.css: the Mzizi look of a seating plan: the hall, its stage, its aisles
+ * and its ways out, and the seats a person can pick.
+ *
+ * It targets what `mzizi-seating-plan.rs` emits, and reads values only from tokens.css.
+ * Load it once in the app's global stylesheet, after mzizi-parts.css, mzizi-theme.css
+ * (its buttons), mzizi-page.css (empty and failed) and mzizi-feedback.css. Nothing in it moves.
+ *
+ * A seat is as large as the hall allows, and never under the floor of what can be
+ * pressed (`--target-floor`): a hall that is wider than the page scrolls in its own
+ * frame, and never the page. `data-wide` says how many seats wide the hall is.
+ *
+ * No seat is told from another by its colour alone: a free one is an outline, one that
+ * is picked has a tick, one that is held a broken outline and stripes, and one that is
+ * taken is filled.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --border --border-control --card --destructive-text --elevation-soft --foreground
+ *   --fs-body --fs-body-lg --fs-small --muted --muted-foreground --primary
+ *   --primary-foreground --radius-unit --ring --space-card --space-control-between
+ *   --status-success-text --target-floor
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+[data-slot="mzizi-seating-plan"] {
+  --edge: var(--space-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.0625rem;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: var(--edge);
+  border-radius: calc(var(--radius-unit) * 3);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & p { margin: 0; }
+  /* In the artifact viewer it is on a surface already, so it has no second edge. */
+  [data-slot="artifact-body"] & { --edge: 0px; border-radius: 0; box-shadow: none; }
+  /* What needs the script is not there until it is. */
+  & [hidden] { display: none; }
+}
+/* Until the script is here the hall stands as it will, and there is room for what it shows, so nothing on the page moves when it comes. */
+@media (scripting: enabled) {
+  :is([data-slot="seating-picked"], [data-slot="seating-actions"] > [data-live])[hidden] { display: block; visibility: hidden; }
+  [data-slot="mzizi-seating-plan"]:not([data-ready]) {
+    & [data-whole][hidden] { display: inline-flex; visibility: hidden; }
+    &:not(:has(input:checked)) [data-slot="seating-hall"][data-wide] { --seat: min(var(--fit), 2.625rem); min-width: 0; & [data-slot="seat"] { overflow: clip; } }
+  }
+}
+[data-slot="seating-head"] { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.4375rem 0.875rem; & > button { flex-shrink: 0; } }
+[data-slot="seating-words"] { display: flex; flex-direction: column; gap: 0.1875rem; flex: 1 1 10.5rem; /* mzizi-spacing-exempt: lines of one heading */ min-width: 0; }
+[data-slot="seating-title"] { margin: 0; font-family: inherit; font-size: var(--fs-body-lg); font-weight: 600; line-height: 1.5; }
+:is([data-slot="seating-helper"], [data-slot="seating-left"]) { color: var(--muted-foreground); font-size: var(--fs-small); }
+[data-slot="seating-error"] { color: var(--destructive-text); font-size: var(--fs-small); font-weight: 500; }
+/* For a screen reader: the eye has the same from the drawing. */
+:is([data-slot="seating-legend"], [data-slot="seating-said"], [data-slot="seating-told"], [data-slot="seating-title"][data-hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: nothing is drawn */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── What each seat means ─────────────────────────────────────────────────── */
+
+[data-slot="seating-key"] {
+  --seat: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem 1.0625rem;
+  margin: 0;
+  padding: 0; /* mzizi-spacing-exempt: a row of words with no edge */
+  list-style: none;
+  font-size: var(--fs-small);
+  & > li { display: flex; align-items: center; gap: 0.4375rem; }
+  & [data-slot="seat"]::after { content: none; }
+}
+
+[data-slot="seating-key-name"] { display: block; &::first-letter { text-transform: uppercase; } }
+
+/* ── A seat ───────────────────────────────────────────────────────────────── */
+
+/* All of it can be pressed, up to the next one: what is drawn is a little smaller. */
+[data-slot="seat"] {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--seat);
+  height: var(--seat);
+  vertical-align: top;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  line-height: 1; /* mzizi-spacing-exempt: one number in a seat */
+  & > * { grid-area: 1 / 1; }
+  & > :is(input, i) {
+    appearance: none;
+    box-sizing: border-box;
+    width: calc(100% - 0.25rem);
+    height: calc(100% - 0.375rem);
+    margin: 0;
+    border: 1px solid var(--border-control);
+    border-radius: calc(var(--seat) * 0.22);
+    background-color: var(--card);
+  }
+  & > span { display: inline-flex; align-items: center; /* mzizi-spacing-exempt: a sign and its number */ gap: 0.1875rem; pointer-events: none; }
+  & svg { display: block; width: 1.25em; height: 1.25em; }
+  /* The back of the chair. */
+  &::after {
+    content: "";
+    grid-area: 1 / 1;
+    align-self: end;
+    width: 60%;
+    border-block-end: 1px solid var(--border-control);
+  }
+  &[data-wheelchair] { width: calc(var(--seat) * 2); &::after { content: none; } }
+  &:has(> input:enabled) { cursor: pointer; }
+  @media (hover: hover) { &:hover > input:enabled:not(:checked) { background-color: color-mix(in oklab, var(--primary) 14%, var(--card)); border-color: var(--primary); } }
+  /* Never under what was picked, which stays in sight below. */
+  & > input { scroll-margin-block: 1.0625rem 9rem; }
+  & > input:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  /* The ring is over the seat beside it. */
+  &:has(> input:focus-visible) { position: relative; z-index: 1; }
+}
+[data-slot="seat"][data-state="taken"] {
+  color: var(--card);
+  & > :is(input, i) { border-color: transparent; background-color: color-mix(in oklab, var(--foreground) 70%, var(--card)); }
+  @media (forced-colors: active) { color: GrayText; & > :is(input, i) { border: 3px double GrayText; } }
+}
+[data-slot="seat"][data-state="held"] {
+  color: var(--muted-foreground);
+  & > :is(input, i) {
+    border-style: dashed;
+    background-image: repeating-linear-gradient(135deg, transparent 0 0.25rem, color-mix(in oklab, var(--foreground) 14%, transparent) 0.25rem 0.375rem);
+  }
+}
+[data-slot="seat"]:is(:has(> input:checked), [data-picked]) {
+  color: var(--primary-foreground);
+  font-weight: 600;
+  & > :is(input, i) { border-color: var(--primary); background-color: var(--primary); }
+  /* A tick beside the number, so it is told by more than its colour. */
+  & > span { flex-direction: column; gap: 0.125rem; /* mzizi-spacing-exempt: a tick under its number */ }
+  & > span::after { content: ""; width: 0.25em; height: 0.5em; border: solid currentcolor; border-width: 0 0.125rem 0.125rem 0; rotate: 42deg; }
+  @media (forced-colors: active) { & > :is(input, i) { outline: 3px solid Highlight; } color: CanvasText; }
+}
+[data-slot="seat-gap"] { display: inline-block; width: var(--seat); height: var(--seat); vertical-align: top; }
+
+/* ── The hall ─────────────────────────────────────────────────────────────── */
+
+[data-slot="seating-seats"] { min-width: 0; margin: 0; padding: 0; /* mzizi-spacing-exempt: a group with no edge */ border: 0; }
+[data-slot="seating-keys"] { padding-block-end: 0.4375rem; color: var(--muted-foreground); font-size: var(--fs-small);
+  @media (scripting: enabled) { &[hidden] { display: block; visibility: hidden; } }
+  @media (pointer: coarse) { &, &[hidden] { display: none; } }
+  [data-all] &, [data-all] &[hidden] { display: none; }
+}
+[data-slot="seating-closer"] { color: var(--muted-foreground); font-size: var(--fs-small); 
+  [data-slot="mzizi-seating-plan"]:not([data-all]) > & { display: none; }
+  @media (scripting: enabled) and (pointer: coarse) { [data-slot="mzizi-seating-plan"]:not([data-all], [data-ready], :has(input:checked)) > & { display: block; visibility: hidden; } }
+}
+[data-slot="seating-frame"] {
+  container: seating / inline-size;
+  /* The hall goes to the edge of the card, so a phone gives it all it has. */
+  margin-inline: calc(var(--edge) * -1);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  &:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+}
+[data-slot="seating-hall"] {
+  /* The line of the walls, and the room outside them for an arrow. */
+  --wall: color-mix(in oklab, var(--foreground) 45%, var(--card));
+  --out: 1.0625rem;
+  --fit: calc((100cqi - var(--out) * 2 - 2px) / var(--wide));
+  --seat: clamp(max(var(--target-floor), 1.875rem), var(--fit), max(var(--target-floor), 2.625rem));
+  box-sizing: border-box;
+  width: max-content;
+  min-width: calc(var(--seat) * 6);
+  margin-inline: auto;
+  padding: 1px var(--out) 0.4375rem; /* mzizi-spacing-exempt: the room outside the walls, for the arrows */
+  font-size: clamp(0.75rem, calc(var(--seat) * 0.38), 1rem);
+  overflow-wrap: normal;
+  /* mzizi-seating.css says each width there can be: one on the element would be an inline style. */
+  &[data-wide="7"] { --wide: 7; } &[data-wide="8"] { --wide: 8; } &[data-wide="9"] { --wide: 9; }
+  &[data-wide="10"] { --wide: 10; } &[data-wide="11"] { --wide: 11; } &[data-wide="12"] { --wide: 12; }
+  &[data-wide="13"] { --wide: 13; } &[data-wide="14"] { --wide: 14; } &[data-wide="16"] { --wide: 16; }
+  &[data-wide="18"] { --wide: 18; } &[data-wide="20"] { --wide: 20; } &[data-wide="23"] { --wide: 23; }
+  &[data-wide="26"] { --wide: 26; } &[data-wide="30"] { --wide: 30; } &[data-wide="35"] { --wide: 35; }
+  &[data-wide="40"] { --wide: 40; } &[data-wide="46"] { --wide: 46; } &[data-wide="53"] { --wide: 53; }
+  &[data-wide="61"] { --wide: 61; } &[data-wide="70"] { --wide: 70; } &[data-wide="80"] { --wide: 80; }
+  &[data-wide="92"] { --wide: 92; } &[data-wide="106"] { --wide: 106; } &[data-wide="122"] { --wide: 122; }
+  &[data-wide="140"] { --wide: 140; } &[data-wide="160"] { --wide: 160; }
+}
+[data-slot="seating-room"] {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--seat) * 0.5);
+  padding-block-end: calc(var(--seat) * 0.5);
+  border: 1px solid var(--wall);
+  border-radius: 0.1875rem;
+}
+/* The stage, and a way out on each side of it. */
+[data-slot="seating-across"] { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.4375rem; min-height: 1.75rem; }
+[data-slot="seating-stage"] {
+  align-self: start;
+  min-width: calc(var(--seat) * 3.4);
+  box-sizing: border-box;
+  padding: 0.5rem 0.875rem 0.75rem;
+  border: 1px solid var(--wall);
+  border-block-start: 0;
+  border-radius: 0 0 50% 50% / 0 0 0.75rem 0.75rem;
+  background-color: color-mix(in oklab, var(--foreground) 6%, var(--card));
+  text-align: center;
+}
+[data-slot="seating-area-name"] { text-align: center; font-size: var(--fs-body); font-weight: 600; }
+/* A table, so that the aisles run straight; each block stands by its aisle. */
+[data-slot="seating-area"] {
+  margin-inline: auto;
+  border-spacing: 0;
+  padding-inline: calc(var(--seat) * 0.5);
+  & td { padding: 0; /* mzizi-spacing-exempt: a seat carries its own room */ text-align: center; white-space: nowrap; }
+  & td:not([data-slot]) { &:first-child { text-align: end; } &:last-child { text-align: start; } }
+}
+[data-slot="seating-row"] { width: calc(var(--seat) * 0.75); min-width: calc(var(--seat) * 0.75); vertical-align: middle; font-weight: 600; }
+[data-slot="seating-area"] [data-slot="seating-price"] { padding-block: 0.4375rem 0.1875rem; color: var(--muted-foreground); font-size: var(--fs-small); }
+tr:first-child > [data-slot="seating-price"][data-slot] { padding-block-start: 0; /* mzizi-spacing-exempt: the first line of the table */ }
+
+/* ── The ways in and out ──────────────────────────────────────────────────── */
+
+[data-slot="seating-wall"] { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4375rem; &:last-child { align-items: flex-end; } }
+[data-slot="seating-door"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  color: var(--status-success-text);
+  font-weight: 700;
+  white-space: nowrap;
+  &[data-side="right"] { flex-direction: row-reverse; }
+}
+[data-slot="seating-door-name"] { display: inline-flex; align-items: center; gap: 0.1875rem; /* mzizi-spacing-exempt: a word and its sign */ & svg { width: 1.0625rem; height: 1.0625rem; } }
+/* Where the wall stops, with the arrow through it. */
+[data-slot="seating-gap"] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.625rem;
+  /* Half of it is outside. */
+  [data-side="left"] > & { margin-inline-start: -0.8125rem; } /* mzizi-spacing-exempt: a drawing that stands on the wall */
+  [data-side="right"] > & { margin-inline-end: -0.8125rem; } /* mzizi-spacing-exempt: a drawing that stands on the wall */
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 0.1875rem);
+    width: 0.375rem;
+    border-block: 1px solid var(--wall);
+    background-color: var(--card);
+  }
+  & > svg { position: relative; width: 1.375rem; height: 1.375rem; }
+}
+[data-slot="seating-back"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  justify-items: center;
+  margin-block-start: -1px; /* mzizi-spacing-exempt: the door is in the line of the wall */
+  & > [data-at="left"] { grid-area: 1 / 1; }
+  & > [data-at="middle"] { grid-area: 1 / 2; }
+  & > [data-at="right"] { grid-area: 1 / 3; }
+  /* The word stands beside the door, and the door stays where it is in the wall. */
+  & > [data-slot="seating-door"] { position: relative; }
+  & [data-slot="seating-door-name"] { position: absolute; inset-inline-start: calc(100% + 0.4375rem); inset-block-start: 0.1875rem; }
+  & > [data-at="right"] > [data-slot="seating-door-name"] { inset-inline: auto calc(100% + 0.4375rem); }
+  /* Two leaves that open outwards. */
+  & [data-slot="seating-gap"] {
+    width: 2.625rem;
+    height: 1.4375rem;
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      inset: 0 50% auto 0;
+      box-sizing: border-box;
+      width: auto;
+      height: 1.3125rem;
+      border: 1px solid var(--wall);
+      border-block-start: 1px solid var(--card);
+      border-end-end-radius: 100%;
+      background-color: transparent;
+    }
+    &::after { inset: 0 0 auto 50%; border-end-end-radius: 0; border-end-start-radius: 100%; }
+    & > svg { z-index: 1; translate: 0 -0.3125rem; }
+  }
+}
+
+/* ── The whole hall at once ───────────────────────────────────────────────── */
+
+/* Every seat is drawn as small as it has to be, so a press goes closer and picks nothing. */
+[data-slot="mzizi-seating-plan"][data-all] {
+  & [data-slot="seating-hall"] { --seat: min(var(--fit), 2.625rem); min-width: 0; cursor: zoom-in; }
+  & [data-slot="seating-hall"] [data-slot="seat"] {
+    pointer-events: none;
+    & > :is(input, i) { width: 88%; height: 88%; }
+    & > span { display: none; }
+    &::after { content: none; }
+  }
+  & [data-slot="seating-row"] { font-size: 0; }
+  & [data-slot="seating-stage"] { padding-inline: 0.4375rem; /* mzizi-spacing-exempt: a label in a small picture */ }
+}
+
+/* ── What was picked ──────────────────────────────────────────────────────── */
+
+[data-slot="seating-sum"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding-block-start: 0.875rem;
+  border-block-start: 1px solid var(--border);
+  /* In a long hall, what was picked and the button that goes on stay in sight. */
+  @media (min-height: 30rem) {
+    &:has([type="submit"]:enabled) {
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 1;
+      margin-block-end: calc(var(--edge) * -1);
+      padding-block-end: var(--edge);
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+      background-color: var(--card);
+    }
+  }
+}
+[data-slot="seating-picked"] { flex: 1 1 11rem; min-width: 0; }
+[data-slot="seating-names"] { font-weight: 600; }
+[data-slot="seating-total"] { font-variant-numeric: tabular-nums; }
+[data-slot="seating-note"] { color: var(--muted-foreground); font-size: var(--fs-small); }
+:is([data-slot="seating-total"], [data-slot="seating-note"]):empty { display: none; }
+[data-slot="seating-actions"] { display: flex; flex: 0 1 auto; gap: var(--space-control-between); margin-inline-start: auto; }
+
+/* ── On its way ───────────────────────────────────────────────────────────── */
+
+[data-slot="seating-loading"] {
+  display: grid;
+  gap: 0.875rem;
+  & > [data-slot="skeleton"] { display: block; height: 14rem; border-radius: calc(var(--radius-unit) * 2); }
+  & > [data-slot="skeleton"]:last-child { width: 40%; height: 1.5rem; }
+}
