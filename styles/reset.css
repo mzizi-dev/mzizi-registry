@@ -1,0 +1,47 @@
+/* What a part that carries classes expects of the browser, for an app without Tailwind. It reaches only
+ * Mzizi's parts and what is inside them, weighs nothing, and sits in a layer, so an app's own rules win.
+ * `pnpm classes:generate` reads it. An app that has Tailwind has its preflight and never loads this. */
+:where([data-slot], [data-slot] *),
+:where([data-slot], [data-slot] *)::before,
+:where([data-slot], [data-slot] *)::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+:where([data-slot] :is(h1, h2, h3, h4, h5, h6), :is(h1, h2, h3, h4, h5, h6)[data-slot]) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+:where([data-slot] a, a[data-slot]) {
+  color: inherit;
+  text-decoration: inherit;
+}
+:where([data-slot] :is(ol, ul, menu), :is(ol, ul, menu)[data-slot]) {
+  list-style: none;
+}
+:where([data-slot] :is(button, input, select, textarea), :is(button, input, select, textarea)[data-slot]) {
+  font: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+  opacity: 1;
+}
+:where([data-slot] :is(img, svg, video, canvas), :is(img, svg, video, canvas)[data-slot]) {
+  display: block;
+  vertical-align: middle;
+}
+:where([data-slot] :is(img, video), :is(img, video)[data-slot]) {
+  max-width: 100%;
+  height: auto;
+}
+:where([data-slot] table, table[data-slot]) {
+  border-collapse: collapse;
+  border-color: inherit;
+  text-indent: 0;
+}
+:where([data-slot] [hidden]:not([hidden="until-found"]), [data-slot][hidden]:not([hidden="until-found"])) {
+  display: none !important;
+}

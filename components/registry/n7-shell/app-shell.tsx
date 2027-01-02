@@ -74,6 +74,7 @@ interface AppShellProps {
   sidebarActions?: ReactNode
   search?: ReactNode
   nav?: ReactNode
+  /** At the foot of the sidebar. In the icon rail only what carries `data-rail` stays. */
   sidebarFooter?: ReactNode
   brand?: ReactNode
   actions?: ReactNode
@@ -225,7 +226,7 @@ ${ACCENTS.map(
     --app-sidebar-w: 3.5rem;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) :is(
-      [data-slot="sidebar-foot"] [data-nav-text],
+      [data-slot="sidebar-foot"] [data-nav-text]:not(:has([data-rail])),
       [data-slot="app-sidebar"] [data-slot="section-error-boundary"],
       [data-slot="nav-group-label"],
       [data-slot="sidebar-actions"],
@@ -267,7 +268,14 @@ ${ACCENTS.map(
     padding-inline: 0.25rem;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] {
+    flex-direction: column;
     justify-content: center;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] > [data-nav-text] {
+    flex: none;
+  }
+  [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-nav-text] > :not([data-rail], :has([data-rail])) {
+    display: none !important;
   }
   [data-slot="app-shell"]:has([data-shell-collapse]:checked) [data-slot="sidebar-foot"] [data-icon="panel-left"] {
     transform: scaleX(-1);

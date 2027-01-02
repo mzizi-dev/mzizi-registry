@@ -1,0 +1,263 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/table",
+  "title": "Table",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "Rows and columns, read as a table by a screen reader. Where it is wider than its page it scrolls inside its own frame.",
+  "implementations": {
+    "astro": {
+      "registry": "table",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Table.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "table",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "caption",
+      "type": "string",
+      "required": true,
+      "description": "What the table is. It names the frame too."
+    },
+    {
+      "name": "hideCaption",
+      "type": "boolean",
+      "required": false,
+      "description": "The caption is only for a screen reader, because the page already says it."
+    },
+    {
+      "name": "columns",
+      "type": "{ label: string; align?: \"start\" | \"end\" }[]",
+      "required": false,
+      "description": "The columns. Figures stand at the end."
+    },
+    {
+      "name": "rows",
+      "type": "(string | number)[][]",
+      "required": false,
+      "description": "The rows, each with a cell for every column. The first names the row. A number is written the reader's way."
+    },
+    {
+      "name": "footer",
+      "type": "(string | number)[]",
+      "required": false,
+      "description": "The last row, which adds the others up."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "words",
+      "type": "{ empty?: string }",
+      "required": false,
+      "description": "The part's own words, for another language."
+    }
+  ],
+  "slots": [
+    {
+      "name": "default",
+      "description": "The page's own <thead>, <tbody> and <tfoot>, where the cells hold links or buttons. They are shown in place of `columns`, `rows` and `footer`."
+    }
+  ],
+  "behaviour": [
+    "A row with another number of cells than there are columns is an error, and says which row.",
+    "The frame can be reached by Tab, so that a keyboard can scroll it.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "Three columns and a total.",
+      "props": {
+        "caption": "Tickets by kind",
+        "columns": [
+          {
+            "label": "Kind"
+          },
+          {
+            "label": "Sold",
+            "align": "end"
+          },
+          {
+            "label": "Left",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          ["General", 1200, 24],
+          ["VIP", 45, 3]
+        ],
+        "footer": ["Total", 1245, 27],
+        "locale": "en-GB"
+      }
+    },
+    "empty": {
+      "description": "No rows.",
+      "props": {
+        "caption": "Orders",
+        "columns": [
+          {
+            "label": "Order"
+          },
+          {
+            "label": "Paid"
+          }
+        ]
+      }
+    },
+    "hidden-caption": {
+      "description": "The page says what it is.",
+      "props": {
+        "caption": "Orders",
+        "hideCaption": true,
+        "columns": [
+          {
+            "label": "Order"
+          }
+        ],
+        "rows": [["A1"]]
+      }
+    },
+    "folds": {
+      "description": "Four columns, which become a card for each row on a phone.",
+      "props": {
+        "caption": "Money by kind",
+        "columns": [
+          {
+            "label": "Kind"
+          },
+          {
+            "label": "Sold",
+            "align": "end"
+          },
+          {
+            "label": "Left",
+            "align": "end"
+          },
+          {
+            "label": "Money in",
+            "align": "end"
+          }
+        ],
+        "rows": [["General", 1200, 24, "$18,000"]],
+        "footer": ["Total", 1200, 24, "$18,000"],
+        "locale": "en-GB"
+      }
+    },
+    "slots": {
+      "description": "The page's own rows.",
+      "props": {
+        "caption": "People"
+      },
+      "slots": {
+        "default": "Rows"
+      }
+    },
+    "localised": {
+      "description": "In Shona.",
+      "props": {
+        "caption": "Matikiti",
+        "columns": [
+          {
+            "label": "Rudzi"
+          }
+        ],
+        "words": {
+          "empty": "Hapana"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["region", "table", "columnheader", "rowheader", "cell"],
+    "keyboard": ["Tab reaches the frame; the arrow keys scroll it."],
+    "focus": ["`--ring` focus ring on the frame."],
+    "aria": ["The frame and the table are named by the caption."],
+    "wcag": ["1.3.1", "1.4.10", "2.1.1", "2.4.7"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted-foreground",
+      "--radius-unit",
+      "--ring",
+      "--target-floor"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": [
+    "Up to three columns it is a table at every width. With more, each row becomes a card of its own where the frame is under 35rem: the row's name, then a line for each figure with its column's name. It is read aloud as the same table."
+  ],
+  "contract": "contract\n  slot is \"table-container\"\n  role is \"region\"\n  label is \"Tickets by kind\"\n  uses table\n  when default shows td \"1,200\"\n  when empty shows td \"Nothing here yet\"\n  when localised shows td \"Hapana\"\nend",
+  "checks": [
+    {
+      "say": "Each figure carries its column's name, for when the columns are folded.",
+      "state": "folds",
+      "select": "tbody td[role=\"cell\"][data-label]",
+      "count": 3
+    },
+    {
+      "say": "It is still a table when it is drawn as cards.",
+      "state": "folds",
+      "select": "table[role=\"table\"] > thead > tr > th[role=\"columnheader\"]",
+      "count": 4
+    },
+    {
+      "say": "Three columns or fewer are never folded.",
+      "state": "default",
+      "select": "[data-label]",
+      "absent": true
+    },
+    {
+      "say": "A keyboard can scroll it.",
+      "state": "*",
+      "select": "[role=\"region\"][tabindex=\"0\"]",
+      "count": 1
+    },
+    {
+      "say": "Each column has a heading.",
+      "state": "default",
+      "select": "thead th[scope=\"col\"]",
+      "count": 3
+    },
+    {
+      "say": "Each row does, and so does the total.",
+      "state": "default",
+      "select": "th[scope=\"row\"]",
+      "count": 3
+    },
+    {
+      "say": "Nothing is said across every column.",
+      "state": "empty",
+      "select": "td[colspan=\"2\"]",
+      "count": 1
+    },
+    {
+      "say": "The page's rows stand in place of these.",
+      "state": "slots",
+      "select": "thead",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/toggle",
+  "title": "Toggle",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "One thing that is on or off and looks like a button: mute, bold, save for later. It is a checkbox under its own words, so it goes with a form and needs no script.",
+  "implementations": {
+    "astro": {
+      "registry": "toggle",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/Toggle.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "toggle",
+      "identity": "contract"
+    },
+    "related": ["toggle-group", "switch", "button"]
+  },
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is on or off. It is drawn beside the icon, unless `hideLabel`."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Its name in the form."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "default": "on",
+      "description": "What is sent when it is on."
+    },
+    {
+      "name": "on",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It is on."
+    },
+    {
+      "name": "icon",
+      "type": "IconName",
+      "required": false,
+      "description": "Its picture."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "The name is for a screen reader only, such as a box at the start of a table row."
+    },
+    {
+      "name": "variant",
+      "type": "\"default\" | \"outline\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "outline"],
+      "description": "`outline` has no fill before it is pressed. Both have an edge of 3:1 or more."
+    },
+    {
+      "name": "size",
+      "type": "\"default\" | \"sm\"",
+      "required": false,
+      "default": "default",
+      "values": ["default", "sm"],
+      "description": "How tall it is drawn. What a finger can press is never under the Bundu floor."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "It cannot be pressed."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <label> round a checkbox and its face. A press anywhere on it turns it on or off.",
+    "On is a filled face with its own ink, never a tint alone: 3:1 or more from off, and from what it lies on.",
+    "An app that acts at once listens for `change`.",
+    "It carries no class of its own: `styles/pattern/mzizi-actions.css` draws both builds."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "label": "Save for later",
+        "name": "saved",
+        "icon": "bookmark"
+      }
+    },
+    "on": {
+      "props": {
+        "label": "Save for later",
+        "name": "saved",
+        "icon": "bookmark",
+        "on": true
+      }
+    },
+    "icon-only": {
+      "props": {
+        "label": "Mute",
+        "name": "muted",
+        "icon": "volume-off",
+        "hideLabel": true,
+        "variant": "outline",
+        "size": "sm"
+      }
+    },
+    "disabled": {
+      "props": {
+        "label": "Save for later",
+        "name": "saved",
+        "disabled": true
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["checkbox, named by its label"],
+    "keyboard": ["Tab reaches it.", "Space turns it on or off."],
+    "focus": ["`--ring` focus ring round the face."],
+    "aria": [
+      "The name stays the same when it is on: the state says it.",
+      "The picture is decorative."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "1.4.11", "2.1.1", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--primary",
+      "--primary-foreground",
+      "--foreground",
+      "--border-control",
+      "--ring"
+    ],
+    "brandOverlay": "On is `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is the browser's own control, and it goes with the form."
+  },
+  "responsive": ["As wide as its words."],
+  "contract": "contract\n  slot is \"toggle\"\n  when default shows span \"Save for later\"\n  uses toggle-face\nend",
+  "checks": [
+    {
+      "say": "It is a checkbox in its own label.",
+      "state": "*",
+      "select": "label[data-slot=\"toggle\"] > input[type=\"checkbox\"]",
+      "count": 1
+    },
+    {
+      "say": "Off, it is not checked.",
+      "select": "input[checked]",
+      "absent": true
+    },
+    {
+      "say": "On, it is checked and keeps its name.",
+      "state": "on",
+      "select": "input[checked]",
+      "count": 1,
+      "attr": {
+        "name": "saved",
+        "value": "on"
+      }
+    },
+    {
+      "say": "A hidden name is still there for a screen reader.",
+      "state": "icon-only",
+      "select": "[data-slot=\"toggle-label\"][data-hidden]",
+      "count": 1,
+      "text": "Mute"
+    },
+    {
+      "say": "Disabled is the browser's own.",
+      "state": "disabled",
+      "select": "input[disabled]",
+      "count": 1
+    }
+  ]
+}

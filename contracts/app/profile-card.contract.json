@@ -14,7 +14,10 @@
       "since": "1.2.0"
     },
     "tsx": null,
-    "rs": null,
+    "rs": {
+      "registry": "mzizi-profile-card",
+      "identity": "contract"
+    },
     "related": ["mzizi-profile-card", "mzizi-profile-header"]
   },
   "props": [

@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 
 const chatBubbleVariants = cva(
-  "relative max-w-[80%] rounded-[var(--radius-lg,14px)] px-4 py-2.5 text-sm",
+  "relative max-w-full rounded-[var(--radius-lg,14px)] px-3.5 py-2.5 text-body leading-relaxed",
   {
     variants: {
       variant: {
         sent: "bg-primary text-primary-foreground ml-auto rounded-br-[var(--radius-sm,7px)]",
-        received: "bg-muted text-foreground mr-auto rounded-bl-[var(--radius-sm,7px)]",
+        received: "bg-card text-foreground shadow-soft mr-auto rounded-bl-[var(--radius-sm,7px)]",
       },
     },
     defaultVariants: {
@@ -40,13 +40,13 @@ interface ChatBubbleProps
 function StatusIcon({ status }: { status: MessageStatus }) {
   switch (status) {
     case "sending":
-      return <Clock className="size-3 opacity-60" />
+      return <Clock className="size-3.5" />
     case "sent":
-      return <Check className="size-3 opacity-60" />
+      return <Check className="size-3.5" />
     case "delivered":
-      return <CheckCheck className="size-3 opacity-60" />
+      return <CheckCheck className="size-3.5" />
     case "read":
-      return <CheckCheck className="size-3 text-primary" />
+      return <CheckCheck className="size-3.5 text-primary" />
     default:
       return null
   }
@@ -83,9 +83,9 @@ function ChatBubble({
         </AvatarFallback>
       </Avatar>
 
-      <div className={cn("flex flex-col gap-2", isSent ? "items-end" : "items-start")}>
+      <div className={cn("flex min-w-0 max-w-[85%] flex-col gap-2", isSent ? "items-end" : "items-start")}>
         <div className={chatBubbleVariants({ variant })}>
-          <p className="break-words whitespace-pre-wrap">{content}</p>
+          <p className="[overflow-wrap:anywhere] whitespace-pre-wrap">{content}</p>
         </div>
         <div className={cn("flex items-center gap-2 px-1 text-xs text-muted-foreground")}>
           <span>{timestamp}</span>

@@ -46,8 +46,8 @@ One component has one name and one contract; each format is a
 sibling file `components/registry/n<N>-*/<name>.<ext>`. **Do not create, edit or move `.mz`
 files or `mz`-language directories here**: they are being built elsewhere and land as their
 own change. The ones in `n2-primitives/` landed that way (#418), and CI checks them with the `mz` pinned in
-`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source that the shadcn CLI
-installs: the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
+`scripts/mz-pin`. `registry.json` lists one file for each item, the React or TypeScript source (the Rust one
+where a part is only in Rust, as `docs-shell` is): the other formats are its siblings on disk and the contract's `implementations`. A `.rs` file with no
 `.tsx` beside it is server code (such as `n8-assurance`), has a plain `.ts` sibling (`money`, `site-icons`) or is not
 built in React yet (`docs-shell`).
 
@@ -86,7 +86,10 @@ caught up to switch it"). A new part is built once, in Rust, and every other hos
 - **In React** it is `<MziziPart name="…" props={…}>` from `mzizi-part-react.tsx`, in a server component. A component marked
   "use client" can't draw one yet, so a React build that such components use stays.
 - **The note to switch it** is the last line of the file's opening comment: `//! Mzizi next, once the language has: …`, with
-  what the language still lacks for this part (mzizi-dev/mzizi#153).
+  what the language still lacks for this part (mzizi-dev/mzizi#153). It takes the names
+  that `lib/mzizi-next.json` has, with a semicolon
+  between them, and a test reads every one. `pnpm mzizi:next` lists the parts still to
+  switch and what each waits for; when the language gains something, its release goes in that file and no note changes.
 - `pnpm core:build` builds what a server draws with and what a page loads. It fails where a family is heavier than
   `scripts/build-core.mjs` allows.
 - The Astro builds that are here already stay until the owner says which go.

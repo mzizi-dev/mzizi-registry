@@ -86,7 +86,7 @@ pub enum Node {
     /// A place for content the host has and this crate never sees: an Astro slot, a React child. It
     /// holds the place's name. [`render_to_string`] writes `<!--mzizi-slot:name-->`, which no text
     /// or attribute can forge, because both have their `<` escaped; the host puts its content there.
-    Slot(&'static str),
+    Slot(String),
 }
 
 /// Tags with no closing tag and no children, as the language's renderer writes them.
@@ -121,6 +121,21 @@ impl Node {
                 .collect(),
             children,
         }
+    }
+
+    /// An element whose attributes may be missing: one with no value is left out, and one with an
+    /// empty value is a flag (`disabled`, `data-columns`).
+    ///
+    /// # Panics
+    ///
+    /// As [`Node::element`].
+    #[must_use]
+    pub fn with(tag: &'static str, attrs: &[(&str, Option<&str>)], children: Vec<Node>) -> Self {
+        let given: Vec<(&str, &str)> = attrs
+            .iter()
+            .filter_map(|(name, value)| value.map(|value| (*name, value)))
+            .collect();
+        Self::element(tag, &given, children)
     }
 
     /// A text node.
@@ -325,6 +340,16 @@ pub(crate) fn is_plain_name(name: &str) -> bool {
         && chars.all(|c| c.is_ascii_alphanumeric() || c == '-')
 }
 
+/// Whether `name` can name a slot: ASCII letters, digits, `-` and `_`, in any order. None of them can
+/// end the comment that marks the place.
+#[must_use]
+pub fn is_slot_name(name: &str) -> bool {
+    !name.is_empty()
+        && name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+}
+
 /// Whether an element with this tag is written at all: see the module docs.
 pub(crate) fn is_written(tag: &str) -> bool {
     is_plain_name(tag)
@@ -395,7 +420,7 @@ fn write_node(out: &mut String, node: &Node, depth: usize) {
     match node {
         Node::Text(text) => out.push_str(&escape(text)),
         Node::Slot(name) => {
-            if is_plain_name(name) {
+            if is_slot_name(name) {
                 out.push_str("<!--mzizi-slot:");
                 out.push_str(name);
                 out.push_str("-->");
@@ -460,7 +485,7 @@ mod tests {
         let node = Node::element(
             "p",
             &[("title", forged)],
-            vec![Node::text(forged), Node::Slot("default")],
+            vec![Node::text(forged), Node::Slot("default".to_owned())],
         );
         assert_eq!(
             render_to_string(&[node]).matches(forged).count(),

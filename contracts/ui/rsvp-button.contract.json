@@ -1,0 +1,300 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/rsvp-button",
+  "title": "RsvpButton",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "Where a person's reply to an event stands, and the one thing they can do about it: take a place, join the waitlist, or give it up. A plain form with no script. Its rules are in the Rust core.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-rsvp-button",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/RsvpButton.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-rsvp-button",
+      "identity": "contract"
+    }
+  },
+  "props": [
+    {
+      "name": "status",
+      "type": "\"none\" | \"pending\" | \"confirmed\" | \"waitlisted\" | \"declined\"",
+      "required": false,
+      "default": "none",
+      "description": "Where the reply stands.",
+      "values": ["none", "pending", "confirmed", "waitlisted", "declined"]
+    },
+    {
+      "name": "priceMinor",
+      "type": "number",
+      "required": false,
+      "description": "What it costs, as a whole number of the currency's smallest unit (1500 is 15.00). 0 is free."
+    },
+    {
+      "name": "priceText",
+      "type": "string",
+      "required": false,
+      "description": "Words in place of an amount, such as \"from $5\"."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "The ISO 4217 code of the amount. Required where it is not free: there is no default."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "description": "Whose way of writing numbers and money, such as \"en-ZW\"."
+    },
+    {
+      "name": "remaining",
+      "type": "number",
+      "required": false,
+      "description": "How many places are left, where the app knows."
+    },
+    {
+      "name": "waitlist",
+      "type": "boolean",
+      "required": false,
+      "description": "There is a waitlist to join when no place is left."
+    },
+    {
+      "name": "sending",
+      "type": "boolean",
+      "required": false,
+      "description": "The reply was sent and the answer is not here yet."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": "Nothing can be changed."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "What went wrong, from the server."
+    },
+    {
+      "name": "event",
+      "type": "string",
+      "required": false,
+      "description": "Which event it is about. The form sends it as `event`."
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where the form goes. An address that is not a web address is left out."
+    },
+    {
+      "name": "words",
+      "type": "{ reserve?: string; buy?: string; join?: string; change?: string; cancel?: string; leave?: string; sending?: string; pending?: string; confirmed?: string; waitlisted?: string; declined?: string; left?: string; full?: string }",
+      "required": false,
+      "description": "The part's own words, for another language. {n} and {price} are filled in."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "A <form> that sends `rsvp` as `going`, `waitlist` or `cancel`, and `event` where it is given.",
+    "Every rule is in `mzizi_core::events::rsvp`, in Rust, and is tested there.",
+    "With no reply yet the button asks for a place, and says the price where there is one. Where no place is left it asks for the waitlist, or says that there is none and cannot be pressed.",
+    "Somebody with a place, a place on the waitlist or an open question is told so in words, and the button gives it up. They keep it when the other places are gone.",
+    "Somebody who said no can still come, under the same limit as anybody.",
+    "How many are left is said only to somebody who could still take one.",
+    "It carries no class of its own: `styles/pattern/` draws it, and where it is drawn in Astro or React the markup is this same Rust build's."
+  ],
+  "states": {
+    "default": {
+      "description": "A free event.",
+      "props": {
+        "event": "jazz",
+        "action": "/rsvp"
+      }
+    },
+    "priced": {
+      "description": "It costs something, and few are left.",
+      "props": {
+        "priceMinor": 1500,
+        "currency": "USD",
+        "locale": "en-ZW",
+        "remaining": 12
+      }
+    },
+    "words": {
+      "description": "A price in words.",
+      "props": {
+        "priceText": "from $5"
+      }
+    },
+    "confirmed": {
+      "description": "They have a place.",
+      "props": {
+        "status": "confirmed",
+        "remaining": 0
+      }
+    },
+    "waitlisted": {
+      "description": "They are on the waitlist.",
+      "props": {
+        "status": "waitlisted"
+      }
+    },
+    "pending": {
+      "description": "They asked, and the host has not answered.",
+      "props": {
+        "status": "pending"
+      }
+    },
+    "declined": {
+      "description": "They said no.",
+      "props": {
+        "status": "declined"
+      }
+    },
+    "full": {
+      "description": "No place is left, and there is no waitlist.",
+      "props": {
+        "remaining": 0
+      }
+    },
+    "waitlist": {
+      "description": "No place is left, and there is one.",
+      "props": {
+        "remaining": 0,
+        "waitlist": true
+      }
+    },
+    "sending": {
+      "description": "On its way.",
+      "props": {
+        "sending": true
+      }
+    },
+    "failed": {
+      "description": "The server could not do it.",
+      "props": {
+        "error": "That did not go through. Try again."
+      }
+    },
+    "localised": {
+      "description": "In Shona, with an address that runs a script.",
+      "props": {
+        "remaining": 8,
+        "action": "javascript:alert(1)",
+        "words": {
+          "reserve": "Chengetedza nzvimbo",
+          "left": "{n} dzasara"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "form",
+      "button",
+      "status (where the reply stands)",
+      "alert (what went wrong)"
+    ],
+    "keyboard": ["Tab reaches the button; Enter or Space presses it."],
+    "focus": ["`--ring` focus ring on the button."],
+    "aria": [
+      "The button is aria-busy while the reply is on its way.",
+      "Where the reply stands is words, never only a colour or an icon."
+    ],
+    "wcag": ["1.3.1", "1.4.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2", "4.1.3"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border-control",
+      "--destructive",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--lh-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--r-full",
+      "--ring",
+      "--secondary",
+      "--secondary-foreground",
+      "--size-control",
+      "--size-control-icon",
+      "--size-control-lg",
+      "--size-control-sm",
+      "--space-chip-x-dense",
+      "--space-control-between",
+      "--space-control-gap",
+      "--space-control-gap-dense",
+      "--space-control-x",
+      "--space-control-x-dense",
+      "--status-success-text"
+    ],
+    "brandOverlay": "Nothing changes by brand but `--primary` and `--ring`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it ships no script."
+  },
+  "responsive": ["The button fills the width it is given; its words wrap."],
+  "contract": "contract\n  slot is \"mzizi-rsvp-button\"\n  uses button\n  when default shows button \"Reserve my place\"\n  when priced shows button \"Get tickets, US$15.00\"\n  when confirmed shows p \"You have a place\"\n  when waitlist shows button \"Join the waitlist\"\n  when localised shows p \"8 dzasara\"\nend",
+  "checks": [
+    {
+      "say": "One button, which sends what it asks for.",
+      "state": "default",
+      "select": "form[method=\"post\"] > button[type=\"submit\"][name=\"rsvp\"][value=\"going\"]",
+      "count": 1
+    },
+    {
+      "say": "A place can be given up.",
+      "state": "confirmed",
+      "select": "button[name=\"rsvp\"][value=\"cancel\"]",
+      "count": 1
+    },
+    {
+      "say": "With no place and no waitlist, nothing can be pressed.",
+      "state": "full",
+      "select": "button[disabled]",
+      "count": 1
+    },
+    {
+      "say": "It cannot be sent twice.",
+      "state": "sending",
+      "select": "button[aria-busy=\"true\"][disabled]",
+      "count": 1
+    },
+    {
+      "say": "What went wrong is read out.",
+      "state": "failed",
+      "select": "[role=\"alert\"]",
+      "count": 1
+    },
+    {
+      "say": "An address that runs a script is not sent to.",
+      "state": "localised",
+      "select": "form[action]",
+      "absent": true
+    },
+    {
+      "say": "Somebody with a place is not told how many are left.",
+      "state": "confirmed",
+      "select": "[data-slot=\"rsvp-left\"]",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React build of the same name is not held to this contract yet. It keeps its own props, its Tailwind classes and its inline styles until after version 5 (#973)."
+  ]
+}

@@ -1,0 +1,37 @@
+---
+/**
+ * MziziEmptyState. `empty` with its two actions as props: the one thing to do about it, and another
+ * way.
+ *
+ * The markup is the Rust build's own (`mzizi-empty-state.rs`): this file only puts it in the page.
+ * It carries no class: the look is in `styles/pattern/mzizi-feedback.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** What is not here yet. */
+  title: string;
+  /** What belongs here, and how to add it. */
+  message?: string;
+  /** Its picture. */
+  icon?: IconName;
+  /** The level of the heading. */
+  level?: 2 | 3 | 4;
+  /** `plain` has no fill, for standing inside a card. */
+  look?: "card" | "plain";
+  /** `compact` is for a small place, such as a list in a card. */
+  size?: "default" | "compact";
+  /** The words on the main button. */
+  action?: string;
+  /** Where it goes. Left out, it is a button the app listens for (`data-slot="empty-action"`). */
+  actionHref?: string;
+  /** The words on the other. */
+  secondary?: string;
+  /** Where that goes. */
+  secondaryHref?: string;
+}
+const html = draw("mzizi-empty-state", Astro.props);
+---
+
+<Fragment set:html={html} />

@@ -1,0 +1,29 @@
+---
+/**
+ * AvatarStack: A few of the people in something, and how many there are in words.
+ *
+ * The markup is the Rust build's own (`mzizi-avatar-stack.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-parts.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** The people, in order. */
+  people: { name: string; src?: string }[];
+  /** How many faces are shown. */
+  max?: number;
+  /** How many people there are, where it is more than `people` holds. */
+  total?: number;
+  /** What they are doing. The number goes before it, or where {n} is. Empty, the words are said and not shown. */
+  label?: string;
+  /** How large the faces are. */
+  size?: "md" | "sm";
+  /** Whose way of writing numbers and money, such as "en-ZW". */
+  locale?: string;
+  /** The part's own words, for another language. {n} is filled in. */
+  words?: { people?: string };
+}
+const html = draw("mzizi-avatar-stack", Astro.props);
+---
+
+<Fragment set:html={html} />

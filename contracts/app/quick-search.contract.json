@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/quick-search",
   "title": "QuickSearch",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "node": 7,
   "kind": "shell",
   "summary": "The sidebar's search button with its ⌘K hint. It opens a CommandPalette through the Popover API, so it works with no script.",
@@ -17,7 +17,10 @@
       "registry": "app-quick-search",
       "identity": "contract"
     },
-    "rs": null,
+    "rs": {
+      "registry": "app-quick-search",
+      "identity": "contract"
+    },
     "related": ["mzizi-command-palette", "command"]
   },
   "props": [

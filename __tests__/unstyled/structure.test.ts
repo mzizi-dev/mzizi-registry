@@ -17,7 +17,11 @@ function walk(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
-    else if (SOURCE_EXTENSIONS.some((ext) => name.endsWith(ext)))
+    // A `-styles.css` is a stylesheet (a copy of styles/pattern/, scripts/generate-sets.mjs), not a part.
+    else if (
+      SOURCE_EXTENSIONS.some((ext) => name.endsWith(ext)) &&
+      !name.endsWith("-styles.css")
+    )
       out.push(full);
   }
   return out;

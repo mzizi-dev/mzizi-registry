@@ -1,0 +1,234 @@
+/* GENERATED from styles/pattern/mzizi-cards.css by `pnpm sets:generate`. Edit that file. */
+/* ════════════════════════════════════════════════════════════════════════════
+ * mzizi-cards.css: the Mzizi look of the cards of a list or a grid (a place, a
+ * listing, a group, a review) and of the box a post is written in.
+ *
+ * It targets the attributes that mzizi-place-card, mzizi-listing-card,
+ * mzizi-group-card, mzizi-review-card and mzizi-content-composer emit, and reads
+ * values only from tokens.css. Load it once, after mzizi-parts.css, and beside
+ * mzizi-theme.css, which draws the buttons.
+ *
+ * A card lays itself out by its own width, not by the screen's: words keep the
+ * whole width of a narrow card, and what stands at the end of a wide one goes
+ * under them.
+ *
+ * Tokens an app must define (all are in Mzizi's tokens.css; an app with its own
+ * token file adds the ones it lacks):
+ *   --card --destructive-text --elevation-soft --foreground --fs-body --fs-h3
+ *   --fs-small --mineral-gold-text --muted --muted-foreground --r-full --radius-unit
+ *   --ring --size-field --space-card --space-card-stack --space-control-between
+ *   --space-pill-gap --status-success --status-success-text --status-warning
+ * ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── The card ─────────────────────────────────────────────────────────────── */
+
+:is(
+  [data-slot="mzizi-place-card"],
+  [data-slot="mzizi-listing-card"],
+  [data-slot="mzizi-group-card"],
+  [data-slot="mzizi-review-card"],
+  [data-slot="mzizi-content-composer"]
+) {
+  container: mzizi-card / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-card);
+  border-radius: calc(var(--radius-unit) * 2);
+  background-color: var(--card);
+  box-shadow: var(--elevation-soft);
+  @media (forced-colors: active) { outline: 1px solid; outline-offset: -1px; }
+  color: var(--foreground);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  & p { margin: 0; }
+}
+:is(
+  [data-slot="place-name"],
+  [data-slot="listing-title"],
+  [data-slot="group-name"],
+  [data-slot="review-headline"]
+) { margin: 0; font-family: inherit; font-size: var(--fs-body); font-weight: 600; line-height: 1.5; }
+:is(
+  [data-slot="place-category"],
+  [data-slot="place-tier"],
+  [data-slot="place-facts"],
+  [data-slot="listing-category"],
+  [data-slot="listing-about"],
+  [data-slot="listing-facts"],
+  [data-slot="group-about"],
+  [data-slot="group-facts"],
+  [data-slot="review-date"]
+) { color: var(--muted-foreground); font-size: var(--fs-small); }
+:is(
+  [data-slot="place-facts"],
+  [data-slot="listing-facts"],
+  [data-slot="group-facts"]
+) { display: flex; flex-wrap: wrap; gap: var(--space-card-stack) 0.875rem; }
+:is([data-slot="listing-about"], [data-slot="group-about"]) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* ── Pictures ─────────────────────────────────────────────────────────────── */
+
+:is(
+  [data-slot="place-picture"],
+  [data-slot="listing-picture"],
+  [data-slot="group-picture"]
+) {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border-radius: var(--radius-unit);
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  aspect-ratio: 16 / 9;
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+[data-slot="place-mark"] {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-unit);
+  background-color: color-mix(in oklab, var(--foreground) 5%, transparent);
+  color: var(--muted-foreground);
+  & > svg { width: 1.3125rem; height: 1.3125rem; }
+}
+
+/* ── A line of a list ─────────────────────────────────────────────────────── */
+
+:is([data-slot="mzizi-place-card"], [data-slot="mzizi-listing-card"])[data-variant="row"] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 0.875rem;
+  row-gap: 0.4375rem;
+  & > :is([data-slot="place-picture"], [data-slot="place-mark"], [data-slot="listing-picture"]) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 3.5rem;
+    height: 3.5rem;
+    aspect-ratio: auto;
+  }
+  & > :is([data-slot="place-body"], [data-slot="listing-body"]) { grid-column: 2 / -1; }
+  & > :is([data-slot="place-aside"], [data-slot="listing-price"]) { grid-column: 2 / -1; }
+  & > [data-slot="card-controls"] { grid-column: 2 / -1; }
+  /* With no picture the words start at the edge. */
+  &:not(:has(> :is([data-slot="place-picture"], [data-slot="place-mark"], [data-slot="listing-picture"]))) { column-gap: 0; /* mzizi-spacing-exempt: there is no second column to stand off from */ }
+}
+:is([data-slot="place-body"], [data-slot="listing-body"]) { display: flex; flex-direction: column; gap: var(--space-card-stack); min-width: 0; }
+[data-slot="place-named"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.4375rem; }
+[data-slot="place-aside"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.875rem; font-size: var(--fs-small); font-weight: 500; }
+[data-slot="place-open"] {
+  color: var(--destructive-text);
+  &[data-open="true"] { color: var(--status-success-text); }
+}
+[data-slot="listing-price"] { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* On a small phone the picture stands beside the first two lines only, and the rest has the whole width. */
+@container mzizi-card (max-width: 17.5rem) {
+  :is([data-slot="mzizi-place-card"], [data-slot="mzizi-listing-card"])[data-variant="row"] {
+    & > :is([data-slot="place-body"], [data-slot="listing-body"]) {
+      display: contents;
+      & > :nth-child(-n + 2) { grid-column: 2 / -1; }
+      & > :nth-child(n + 3) { grid-column: 1 / -1; }
+    }
+    & > :is([data-slot="place-aside"], [data-slot="listing-price"], [data-slot="card-controls"]) { grid-column: 1 / -1; }
+  }
+  [data-slot="mzizi-content-composer"] > [data-slot="avatar"] { display: none; }
+}
+
+/* There is room at the end once the words have about 45 letters to a line. */
+@container mzizi-card (min-width: 28rem) {
+  [data-variant="row"] > :is([data-slot="place-body"], [data-slot="listing-body"]) { grid-column: 2; }
+  [data-variant="row"] > :is([data-slot="place-aside"], [data-slot="listing-price"]) {
+    grid-column: 3;
+    grid-row: 1;
+    padding-inline-start: 0.875rem;
+    text-align: end;
+  }
+  [data-variant="row"] > [data-slot="place-aside"] { flex-direction: column; align-items: flex-end; }
+}
+
+/* ── The first of a page ──────────────────────────────────────────────────── */
+
+[data-slot="mzizi-listing-card"][data-variant="hero"] {
+  gap: 0.875rem;
+  & > [data-slot="listing-picture"] { border-radius: var(--radius-unit); aspect-ratio: 21 / 9; min-height: 10.5rem; width: 100%; }
+  & [data-slot="listing-title"] { font-size: var(--fs-h3); line-height: 1.5; }
+}
+
+/* ── A group ──────────────────────────────────────────────────────────────── */
+
+[data-slot="group-activity"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  &::before { content: ""; width: 0.4375rem; height: 0.4375rem; border-radius: var(--r-full); background-color: currentColor; }
+  &[data-activity="active"]::before { background-color: var(--status-success); }
+  &[data-activity="buzzing"]::before { background-color: var(--status-warning); }
+}
+[data-slot="group-topics"] { display: flex; flex-wrap: wrap; gap: 0.4375rem; margin: 0; padding: 0; /* mzizi-spacing-exempt: the native list's reset */ list-style: none; }
+[data-slot="mzizi-group-card"] > [data-slot="card-controls"] { margin: 0; & > [data-slot="button"] { flex: 1 1 auto; } }
+
+/* ── A review ─────────────────────────────────────────────────────────────── */
+
+[data-slot="review-head"] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4375rem 0.75rem; }
+[data-slot="review-who"] { flex: 1 1 min(12.5rem, 100% - 3.5rem); min-width: 0; }
+[data-slot="review-named"] { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-card-stack) 0.4375rem; }
+[data-slot="review-name"] { font-weight: 600; }
+[data-slot="review-date"] { display: block; }
+[data-slot="review-stars"] { display: inline-flex; gap: var(--space-pill-gap); }
+[data-slot="review-star"] {
+  display: inline-flex;
+  color: var(--muted-foreground);
+  & > svg { width: 1.0625rem; height: 1.0625rem; }
+  &[data-on="true"] { color: var(--mineral-gold-text); & > svg { fill: currentColor; } }
+}
+/* The reviewer's own lines are kept. */
+[data-slot="review-text"] { white-space: pre-line; }
+
+/* ── The box a post is written in ─────────────────────────────────────────── */
+
+[data-slot="mzizi-content-composer"] {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.75rem;
+  &:has([data-slot="composer-text"]:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+  &[data-size="sm"] { padding: 0.875rem; }
+}
+[data-slot="composer-write"] { display: flex; flex: 1; flex-direction: column; gap: 0.5625rem; min-width: 0; }
+[data-slot="composer-text"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--size-field);
+  margin: 0;
+  padding-block: 0.4375rem;
+  padding-inline: 0; /* mzizi-spacing-exempt: the frame round it is the field's edge, and carries the inset */
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  field-sizing: content;
+  &::placeholder { color: var(--muted-foreground); opacity: 1; }
+  /* The frame shows the focus. */
+  &:focus-visible { outline: none; }
+}
+[data-slot="composer-row"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-control-between);
+}
+[data-slot="composer-tools"] { display: flex; flex: 1; flex-wrap: wrap; gap: var(--space-control-between); }

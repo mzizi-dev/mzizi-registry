@@ -13,6 +13,7 @@
 //! - `shell`: the N7 app shell (feature `shell`).
 //! - `client`: a page that answers to its events, in the browser (feature `client`).
 //! - `contract`: holds any renderer's HTML to a component's contract (feature `contract`).
+//! - [`styles`]: the stylesheets that draw those components, the same ones a React or Astro app gets.
 //! - [`draw`]: a part by name, with its props as JSON, for a host that is not Rust.
 //!
 //! ```
@@ -32,7 +33,7 @@
 //!
 //! | Feature | What it adds | Default |
 //! | --- | --- | --- |
-//! | `ui` | `components::device_code`, which brings the `qrcode` encoder | yes |
+//! | `ui` | the primitives under their older name, `mzizi_roots::ui` | yes |
 //! | `brand` | the N3 brand components | yes |
 //! | `shell` | the N7 app shell, which brings `regex` | yes |
 //! | `tailwind` | the components' own Tailwind classes | yes |
@@ -53,7 +54,10 @@ pub mod components;
 pub mod contract;
 pub mod draw;
 pub mod event;
+pub mod kit;
 pub mod node;
+mod parts;
+pub mod styles;
 
 #[cfg(feature = "brand")]
 pub mod brand;

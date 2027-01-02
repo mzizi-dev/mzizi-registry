@@ -109,7 +109,7 @@ export function TabsList({
       data-slot="tabs-list"
       onKeyDown={onKeyDown}
       className={cn(
-        "inline-flex items-center gap-2 rounded-full bg-muted p-1",
+        "inline-flex items-center gap-2 rounded-full bg-muted p-1 dark:bg-input",
         astroClass,
         className,
       )}
@@ -152,7 +152,7 @@ export function TabsTrigger({
       className={cn(
         "inline-flex h-control-lg pointer-coarse:h-touch-min items-center justify-center rounded-full px-4 text-body-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50",
         selected
-          ? "bg-background text-foreground shadow-sm"
+          ? "bg-card text-foreground shadow-sm dark:bg-secondary"
           : "text-muted-foreground hover:text-foreground",
         astroClass,
         className,

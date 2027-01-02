@@ -1,0 +1,35 @@
+---
+/**
+ * Toggle. One thing that is on or off and looks like a button: mute, bold, save for later. It is a
+ * checkbox under its own words, so it goes with a form and needs no script.
+ *
+ * The markup is the Rust build's own (`toggle.rs`): this file only puts it in the page. It carries
+ * no class: the look is in `styles/pattern/mzizi-actions.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+import type { IconName } from "./site-icons";
+
+interface Props {
+  /** What is on or off. It is drawn beside the icon, unless `hideLabel`. */
+  label: string;
+  /** Its name in the form. */
+  name: string;
+  /** What is sent when it is on. */
+  value?: string;
+  /** It is on. */
+  on?: boolean;
+  /** Its picture. */
+  icon?: IconName;
+  /** The name is for a screen reader only, such as a box at the start of a table row. */
+  hideLabel?: boolean;
+  /** `outline` has no fill before it is pressed. Both have an edge of 3:1 or more. */
+  variant?: "default" | "outline";
+  /** How tall it is drawn. What a finger can press is never under the Bundu floor. */
+  size?: "default" | "sm";
+  /** It cannot be pressed. */
+  disabled?: boolean;
+}
+const html = draw("toggle", Astro.props);
+---
+
+<Fragment set:html={html} />

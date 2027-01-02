@@ -1,0 +1,139 @@
+{
+  "$comment": "Questions and answers for the rules under the links that change one thing in an address. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "a page is added to an address with no query",
+      "input": {
+        "props": { "address": "/people", "changes": { "page": "2" } }
+      },
+      "output": { "view": { "address": "/people?page=2" } }
+    },
+    {
+      "say": "the rest of the query is kept",
+      "input": {
+        "props": {
+          "address": "/people?q=a&sort=name",
+          "changes": { "page": "3" }
+        }
+      },
+      "output": { "view": { "address": "/people?q=a&sort=name&page=3" } }
+    },
+    {
+      "say": "one that is there keeps its place",
+      "input": {
+        "props": { "address": "/people?page=2&q=a", "changes": { "page": "3" } }
+      },
+      "output": { "view": { "address": "/people?page=3&q=a" } }
+    },
+    {
+      "say": "with no value it is taken out",
+      "input": {
+        "props": { "address": "/people?q=a&page=2", "changes": { "page": "" } }
+      },
+      "output": { "view": { "address": "/people?q=a" } }
+    },
+    {
+      "say": "the last one out leaves no question mark",
+      "input": {
+        "props": { "address": "/people?page=2", "changes": { "page": "" } }
+      },
+      "output": { "view": { "address": "/people" } }
+    },
+    {
+      "say": "two of a name become one",
+      "input": {
+        "props": {
+          "address": "/people?type=a&q=x&type=b",
+          "changes": { "type": "c" }
+        }
+      },
+      "output": { "view": { "address": "/people?type=c&q=x" } }
+    },
+    {
+      "say": "words with spaces and signs are written as a form writes them",
+      "input": {
+        "props": {
+          "address": "/search",
+          "changes": { "q": "chili & lime, 50% off" }
+        }
+      },
+      "output": {
+        "view": { "address": "/search?q=chili+%26+lime%2C+50%25+off" }
+      }
+    },
+    {
+      "say": "words in any script",
+      "input": {
+        "props": {
+          "address": "/search?q=old",
+          "changes": { "q": "Mûsîka ya Nyanga é 😀" }
+        }
+      },
+      "output": {
+        "view": {
+          "address": "/search?q=M%C3%BBs%C3%AEka+ya+Nyanga+%C3%A9+%F0%9F%98%80"
+        }
+      }
+    },
+    {
+      "say": "what is there already is read and written the same way",
+      "input": {
+        "props": {
+          "address": "/search?q=caf%C3%A9%20noir+1",
+          "changes": { "page": "2" }
+        }
+      },
+      "output": { "view": { "address": "/search?q=caf%C3%A9+noir+1&page=2" } }
+    },
+    {
+      "say": "a percent sign that means nothing stays one",
+      "input": {
+        "props": { "address": "/search?q=50%", "changes": { "page": "2" } }
+      },
+      "output": { "view": { "address": "/search?q=50%25&page=2" } }
+    },
+    {
+      "say": "a name with no value is kept",
+      "input": {
+        "props": { "address": "/people?draft", "changes": { "page": "2" } }
+      },
+      "output": { "view": { "address": "/people?draft=&page=2" } }
+    },
+    {
+      "say": "a place on the old page is left off",
+      "input": {
+        "props": { "address": "/people?q=a#row-9", "changes": { "page": "2" } }
+      },
+      "output": { "view": { "address": "/people?q=a&page=2" } }
+    },
+    {
+      "say": "a whole address keeps its host",
+      "input": {
+        "props": {
+          "address": "https://events.mukoko.com/find?city=Mutare",
+          "changes": { "page": "2" }
+        }
+      },
+      "output": {
+        "view": {
+          "address": "https://events.mukoko.com/find?city=Mutare&page=2"
+        }
+      }
+    },
+    {
+      "say": "two changes at once",
+      "input": {
+        "props": {
+          "address": "/people?q=a&page=9",
+          "changes": { "q": "b", "page": "" }
+        }
+      },
+      "output": { "view": { "address": "/people?q=b" } }
+    },
+    {
+      "say": "nothing to change",
+      "input": { "props": { "address": "/people?q=a", "changes": {} } },
+      "output": { "view": { "address": "/people?q=a" } }
+    }
+  ]
+}

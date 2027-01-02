@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { useMziziHarness } from "@/lib/harness"
+import { EmptyState } from "@/components/ui/app-empty-state"
 
 /* ═══════════════════════════════════════════════════════════════
    NYUCHI ACTION SHEET — Universal Brand Component (Pre-Wired)
@@ -36,6 +37,9 @@ interface MziziActionSheetProps {
   title?: string
   /** Action items */
   actions: ActionItem[]
+  /** What it says where there is nothing to do. */
+  emptyTitle?: string
+  emptyMessage?: string
   className?: string
 }
 
@@ -44,6 +48,8 @@ export function MziziActionSheet({
   onClose,
   title,
   actions,
+  emptyTitle = "Nothing to do here",
+  emptyMessage,
   className,
 }: MziziActionSheetProps) {
   const { motion } = useMziziHarness("action-sheet")
@@ -90,6 +96,9 @@ export function MziziActionSheet({
         )}
 
         <div className="px-2 pb-2">
+          {actions.length === 0 && (
+            <EmptyState look="plain" title={emptyTitle} message={emptyMessage} />
+          )}
           {actions.map((action) => (
             <button
               key={action.id}

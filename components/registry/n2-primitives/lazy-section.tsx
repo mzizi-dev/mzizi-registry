@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { SectionErrorBoundary } from "@/components/ui/section-error-boundary"
+
 /* ═══════════════════════════════════════════════════════════════
    LAZY SECTION — Layer 2 Primitive (Upgraded)
    
@@ -59,11 +61,17 @@ function getLoadMargin(): string {
 }
 
 interface LazySectionProps {
-  children: React.ReactNode
+  /** What is in it. Not needed where `state` says that it isn't here. */
+  children?: React.ReactNode
   fallback?: React.ReactNode
   rootMargin?: string
+  /** What the section is called, in the page and where it couldn't be drawn: "<label> couldn't load". */
   label?: string
   loading?: boolean
+  /** Draws the failed or the not found version: the request for what is in it went wrong. */
+  state?: "failed" | "missing"
+  /** Asks for it again. Without it the failed version has no button. */
+  onRetry?: () => void
   className?: string
 }
 
@@ -83,6 +91,8 @@ export function LazySection({
   rootMargin,
   label = "section",
   loading = false,
+  state,
+  onRetry,
   className,
 }: LazySectionProps) {
   const loadMargin = rootMargin ?? getLoadMargin()
@@ -149,7 +159,15 @@ export function LazySection({
   return (
     <div ref={sentinelRef} data-slot="lazy-section" data-lazy-section={label} className={className}>
       {visible ? (
-        <div className={animate ? "animate-fade-in-up" : undefined}>{children}</div>
+        <div className={animate ? "animate-fade-in-up" : undefined}>
+          <SectionErrorBoundary
+            section={label === "section" ? "This section" : label}
+            state={state}
+            onRetry={onRetry}
+          >
+            {children}
+          </SectionErrorBoundary>
+        </div>
       ) : (
         fallback
       )}

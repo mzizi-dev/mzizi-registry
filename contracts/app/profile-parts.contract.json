@@ -1,0 +1,611 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "app/profile-parts",
+  "title": "ProfileParts",
+  "version": "1.0.0",
+  "node": 3,
+  "kind": "pattern",
+  "summary": "What goes inside the tabs of the profile and settings pages: the theme, devices, organizations, interests, activities, an address, the list of apps, and the screen after a first sign-in.",
+  "implementations": {
+    "astro": {
+      "registry": "mzizi-profile-parts",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/ProfileParts.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "mzizi-profile-parts",
+      "identity": "contract"
+    },
+    "related": [
+      "mzizi-profile-card",
+      "mzizi-profile-tabs",
+      "mzizi-profile-words",
+      "mzizi-settings-group"
+    ]
+  },
+  "props": [
+    {
+      "name": "part",
+      "type": "\"theme\" | \"devices\" | \"organizations\" | \"interests\" | \"activities\" | \"address\" | \"apps\" | \"welcome\"",
+      "required": true,
+      "description": "Which part. Each takes only its own props.",
+      "values": [
+        "theme",
+        "devices",
+        "organizations",
+        "interests",
+        "activities",
+        "address",
+        "apps",
+        "welcome"
+      ]
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": false,
+      "description": "Where its form goes. Without it nothing in the part can be changed."
+    },
+    {
+      "name": "said",
+      "type": "{ kind: \"saved\" | \"failed\"; text: string }",
+      "required": false,
+      "description": "What came of the last change, once the server drew the page again."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "description": "What it shows is not here yet."
+    },
+    {
+      "name": "failed",
+      "type": "boolean",
+      "required": false,
+      "description": "What it shows could not be read."
+    },
+    {
+      "name": "retryHref",
+      "type": "string",
+      "required": false,
+      "description": "Where \"Try again\" goes: this page's own address."
+    },
+    {
+      "name": "devices",
+      "type": "{ id: string; name: string; detail?: string; current?: boolean; icon?: string }[]",
+      "required": false,
+      "description": "devices: the ones that are signed in."
+    },
+    {
+      "name": "organizations",
+      "type": "{ name: string; role: string; allows?: string; logo?: string; href?: string }[]",
+      "required": false,
+      "description": "organizations: the ones the person is in."
+    },
+    {
+      "name": "list",
+      "type": "{ id: string; label: string; activities?: { id: string; label: string }[] }[]",
+      "required": false,
+      "description": "interests and activities: every interest."
+    },
+    {
+      "name": "interests",
+      "type": "string[]",
+      "required": false,
+      "description": "activities: the ids of the interests chosen."
+    },
+    {
+      "name": "chosen",
+      "type": "string[]",
+      "required": false,
+      "description": "interests and activities: the ids of the ones chosen."
+    },
+    {
+      "name": "signIn",
+      "type": "{ href: string; text?: string }",
+      "required": false,
+      "description": "interests and activities: nobody is signed in. Says how to keep the choices."
+    },
+    {
+      "name": "addHref",
+      "type": "string",
+      "required": false,
+      "description": "activities: where another interest is added."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "address: \"Home address\" or \"Work address\"."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "theme and address: what it is now."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "address: who can see it."
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "apps: the id of the app this is."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "welcome: filled in when it is known."
+    },
+    {
+      "name": "photo",
+      "type": "string",
+      "required": false,
+      "description": "welcome: filled in when it is known."
+    },
+    {
+      "name": "asksPhoto",
+      "type": "boolean",
+      "required": false,
+      "description": "welcome: ask for a picture."
+    },
+    {
+      "name": "words",
+      "type": "Partial<ProfileWords>",
+      "required": false,
+      "description": "The words in the reader's language. One that is left out stays in English."
+    },
+    {
+      "name": "apps",
+      "type": "{ id: string; name: string; href: string; icon: string; tone?: string }[]",
+      "required": false,
+      "description": "The apps to list. The ones of the shared list, unless they are given."
+    },
+    {
+      "name": "memberOf",
+      "type": "string[]",
+      "required": false,
+      "description": "The ids of the invited apps this person belongs to."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "What the ids start with, one of its own on the page. Default `profile-part`."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "What a person can change is a form, so it works with no script. A device's \"Sign out\" sends its id as `device`, a chip sends its own as `add` or `remove`, and an address is sent as `address`, or taken off with `remove`.",
+    "A part whose things could not be read says so, and never \"none\".",
+    "Activities are offered under the interests chosen. One still chosen under an interest that no longer is stands last, so that it can be taken off. The rule is `mzizi_core::account::person::activities`.",
+    "The device in the person's hand has no \"Sign out\" here, and the app a person is in is no link.",
+    "The words are `mzizi-profile-words`.",
+    "It carries no class: `styles/pattern/mzizi-profile.css` draws it, and `mzizi-theme.css` the buttons."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "part": "devices",
+        "devices": [
+          {
+            "id": "a",
+            "name": "Pixel 8",
+            "detail": "Harare, today",
+            "current": true
+          },
+          {
+            "id": "b",
+            "name": "Studio laptop",
+            "detail": "Mutare, Dec 28",
+            "icon": "laptop"
+          }
+        ],
+        "action": "/me/devices"
+      }
+    },
+    "devices-none": {
+      "props": {
+        "part": "devices",
+        "devices": []
+      }
+    },
+    "devices-loading": {
+      "props": {
+        "part": "devices",
+        "loading": true
+      }
+    },
+    "devices-failed": {
+      "props": {
+        "part": "devices",
+        "failed": true,
+        "retryHref": "/me/devices"
+      }
+    },
+    "devices-said": {
+      "description": "A change did not work.",
+      "props": {
+        "part": "devices",
+        "devices": [
+          {
+            "id": "a",
+            "name": "Pixel 8",
+            "detail": "Harare, today",
+            "current": true
+          },
+          {
+            "id": "b",
+            "name": "Studio laptop",
+            "detail": "Mutare, Dec 28",
+            "icon": "laptop"
+          }
+        ],
+        "action": "/me/devices",
+        "said": {
+          "kind": "failed",
+          "text": "Studio laptop was not signed out. Try again."
+        }
+      }
+    },
+    "theme": {
+      "props": {
+        "part": "theme",
+        "value": "dark",
+        "action": "/me/theme"
+      }
+    },
+    "organizations": {
+      "props": {
+        "part": "organizations",
+        "organizations": [
+          {
+            "name": "Mutare Growers",
+            "role": "Editor",
+            "allows": "You can change its pages",
+            "href": "/orgs/growers"
+          },
+          {
+            "name": "Reps Theatre",
+            "role": "Member"
+          }
+        ]
+      }
+    },
+    "interests": {
+      "props": {
+        "part": "interests",
+        "list": [
+          {
+            "id": "music",
+            "label": "Music"
+          },
+          {
+            "id": "farm",
+            "label": "Farming"
+          }
+        ],
+        "chosen": ["music"],
+        "action": "/me/interests",
+        "signIn": {
+          "href": "/sign-in"
+        }
+      }
+    },
+    "activities": {
+      "props": {
+        "part": "activities",
+        "list": [
+          {
+            "id": "music",
+            "label": "Music",
+            "activities": [
+              {
+                "id": "jazz",
+                "label": "Jazz"
+              },
+              {
+                "id": "mbira",
+                "label": "Mbira"
+              }
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farming",
+            "activities": [
+              {
+                "id": "maize",
+                "label": "Maize"
+              }
+            ]
+          },
+          {
+            "id": "chess",
+            "label": "Chess",
+            "activities": []
+          }
+        ],
+        "interests": ["music"],
+        "chosen": ["jazz", "maize"],
+        "action": "/me/activities",
+        "addHref": "/me/interests"
+      }
+    },
+    "activities-first": {
+      "description": "No interest is chosen yet.",
+      "props": {
+        "part": "activities",
+        "list": [
+          {
+            "id": "music",
+            "label": "Music",
+            "activities": [
+              {
+                "id": "jazz",
+                "label": "Jazz"
+              },
+              {
+                "id": "mbira",
+                "label": "Mbira"
+              }
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farming",
+            "activities": [
+              {
+                "id": "maize",
+                "label": "Maize"
+              }
+            ]
+          },
+          {
+            "id": "chess",
+            "label": "Chess",
+            "activities": []
+          }
+        ],
+        "interests": [],
+        "chosen": []
+      }
+    },
+    "address": {
+      "props": {
+        "part": "address",
+        "label": "Home address",
+        "value": "12 Samora Machel Ave",
+        "description": "Only you can see this.",
+        "action": "/me/address"
+      }
+    },
+    "address-failed": {
+      "props": {
+        "part": "address",
+        "label": "Home address",
+        "failed": true
+      }
+    },
+    "apps": {
+      "props": {
+        "part": "apps",
+        "current": "news"
+      }
+    },
+    "welcome": {
+      "props": {
+        "part": "welcome",
+        "name": "Tendai Moyo",
+        "asksPhoto": true,
+        "action": "/welcome"
+      }
+    },
+    "localised": {
+      "props": {
+        "part": "devices",
+        "devices": [
+          {
+            "id": "a",
+            "name": "Pixel 8",
+            "detail": "Harare, today",
+            "current": true
+          },
+          {
+            "id": "b",
+            "name": "Studio laptop",
+            "detail": "Mutare, Dec 28",
+            "icon": "laptop"
+          }
+        ],
+        "action": "/me/devices",
+        "words": {
+          "signOut": "Buda"
+        }
+      }
+    }
+  },
+  "accessibility": {
+    "roles": [
+      "list",
+      "radiogroup",
+      "group",
+      "status (loading, and what came of a change)",
+      "alert (it could not be read)"
+    ],
+    "keyboard": [
+      "Tab reaches each control in order.",
+      "The arrow keys move between the themes.",
+      "Enter in a field sends the form."
+    ],
+    "focus": ["`--ring` focus ring on each control."],
+    "aria": [
+      "A button that signs out a device is named with it: \"Sign out Studio laptop\".",
+      "aria-pressed on every chip, and a tick in it.",
+      "aria-current=\"true\" on the app a person is in, which also says so in words.",
+      "What an address is for is the field's description."
+    ],
+    "wcag": [
+      "1.3.1",
+      "1.3.5",
+      "1.4.1",
+      "1.4.10",
+      "2.1.1",
+      "2.4.7",
+      "2.5.8",
+      "3.3.1",
+      "3.3.2",
+      "4.1.2",
+      "4.1.3"
+    ]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--background",
+      "--border",
+      "--border-control",
+      "--card",
+      "--destructive-text",
+      "--foreground",
+      "--fs-body",
+      "--fs-small",
+      "--muted",
+      "--muted-foreground",
+      "--primary",
+      "--radius-unit",
+      "--ring",
+      "--space-control-gap"
+    ],
+    "brandOverlay": "The chip that is chosen and the initials take the product's `--primary`.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: each change is a form that the server answers."
+  },
+  "responsive": ["One thing to a row at every width; chips wrap."],
+  "contract": "contract\n  slot is \"mzizi-profile-parts\"\n  uses device-list\n  uses button\n  when default shows button \"Sign out\"\n  when theme shows label \"Device\"\n  when organizations shows a \"Mutare Growers\"\n  when welcome shows h1 \"Welcome\"\n  when address shows label \"Home address\"\n  when localised shows button \"Buda\"\nend",
+  "checks": [
+    {
+      "say": "Only the other devices can be signed out.",
+      "select": "button[name=\"device\"]",
+      "count": 1,
+      "attr": {
+        "value": "b",
+        "aria-label": "Sign out Studio laptop"
+      }
+    },
+    {
+      "say": "None is said in words.",
+      "state": "devices-none",
+      "select": "[data-slot=\"profile-empty\"]",
+      "count": 1,
+      "text": "No other devices are signed in."
+    },
+    {
+      "say": "Loading is said.",
+      "state": "devices-loading",
+      "select": "[role=\"status\"][data-slot=\"profile-loading\"]",
+      "count": 1
+    },
+    {
+      "say": "A failure is an alert with a way to try again.",
+      "state": "devices-failed",
+      "select": "[role=\"alert\"] a[href=\"/me/devices\"]",
+      "count": 1
+    },
+    {
+      "say": "A failure never says that there are none.",
+      "state": "devices-failed",
+      "select": "[data-slot=\"profile-empty\"]",
+      "absent": true
+    },
+    {
+      "say": "What came of a change is a status.",
+      "state": "devices-said",
+      "select": "[role=\"status\"][data-state=\"failed\"]",
+      "count": 1,
+      "text": "Studio laptop was not signed out. Try again."
+    },
+    {
+      "say": "The theme is a set of radio buttons.",
+      "state": "theme",
+      "select": "[role=\"radiogroup\"][aria-label=\"Theme\"] input[type=\"radio\"][checked][value=\"dark\"]",
+      "count": 1
+    },
+    {
+      "say": "An organization with no address is no link.",
+      "state": "organizations",
+      "select": "a[data-slot=\"profile-row\"]",
+      "count": 1
+    },
+    {
+      "say": "A chip that is on sends its own removal.",
+      "state": "interests",
+      "select": "button[aria-pressed=\"true\"][name=\"remove\"][value=\"music\"]",
+      "count": 1
+    },
+    {
+      "say": "Someone who is signed out is told how to keep them.",
+      "state": "interests",
+      "select": "[data-slot=\"profile-sign-in\"] a[href=\"/sign-in\"]",
+      "count": 1
+    },
+    {
+      "say": "An activity of an interest that was dropped can be taken off.",
+      "state": "activities",
+      "select": "button[name=\"remove\"][value=\"maize\"]",
+      "count": 1
+    },
+    {
+      "say": "With no interest, it says what to do first.",
+      "state": "activities-first",
+      "select": "p[data-slot=\"profile-hint\"]",
+      "count": 1,
+      "text": "Choose an interest first. Its activities show here."
+    },
+    {
+      "say": "An address can be filled in by the browser.",
+      "state": "address",
+      "select": "input[autocomplete=\"street-address\"][aria-describedby=\"profile-part-hint\"]",
+      "count": 1
+    },
+    {
+      "say": "The field's label is inside the sentence.",
+      "state": "address-failed",
+      "select": "[role=\"alert\"] > p",
+      "count": 1,
+      "text": "Your home address did not load."
+    },
+    {
+      "say": "The app a person is in is marked, and is no link.",
+      "state": "apps",
+      "select": "span[aria-current=\"true\"]",
+      "count": 1
+    },
+    {
+      "say": "The name must be given.",
+      "state": "welcome",
+      "select": "input[name=\"name\"][required][value=\"Tendai Moyo\"]",
+      "count": 1
+    },
+    {
+      "say": "A picture can be sent.",
+      "state": "welcome",
+      "select": "form[enctype=\"multipart/form-data\"] input[type=\"file\"][accept=\"image/*\"]",
+      "count": 1
+    }
+  ],
+  "gaps": [
+    "There is one build, in Rust, for now, and it moves to the Mzizi language once that can build it. The React build of the same name keeps its own markup.",
+    "\"Use my location\" on an address needs a script, so only the React build has it."
+  ]
+}

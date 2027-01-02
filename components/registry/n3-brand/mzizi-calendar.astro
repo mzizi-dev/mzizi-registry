@@ -1,0 +1,57 @@
+---
+/**
+ * MziziCalendar. A month with what is on each day. A press on a day shows that day.
+ *
+ * The markup is the Rust build's own (`mzizi-calendar.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What the calendar is of. */
+  title?: string;
+  /** The day shown. */
+  chosen?: string;
+  /** Today where the person is: "2027-01-31". The calendar has no clock. */
+  today?: string;
+  /** The month shown: "2027-01". The chosen day's, or today's, unless it is given. */
+  month?: string;
+  /** The first day that can be chosen. */
+  first?: string;
+  /** The last day that can be chosen. */
+  last?: string;
+  /** Days that cannot be chosen. */
+  closed?: string[];
+  /** The day a week starts on. Sunday is 0. */
+  weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** What is on which day. */
+  marks?: { date: string; count?: number }[];
+  /** The page that shows a day. This one, unless it is given. */
+  action?: string;
+  /** What else is in the address and stays there. */
+  keep?: Record<string, string>;
+  /** What is on each day is not here yet. The days are, and can be pressed. */
+  loading?: boolean;
+  /** What could not be fetched, in words. The days are still there. */
+  error?: string;
+  /** Where to try again, with `error`. */
+  retryHref?: string;
+  /** The words on it. */
+  retryLabel?: string;
+  /**
+   * The names of the months and days and what is said of a day, for another language.
+   * `calendarWords(locale)` makes them on a server.
+   */
+  words?: { months?: string[]; weekdays?: string[]; weekdaysShort?: string[]; title?: string; day?: string; today?: string; mark?: string; marks?: string };
+  /** The names of the buttons that turn the month, for another language. */
+  labels?: { previous?: string; next?: string };
+  /** The id the parts' are built from. */
+  id?: string;
+}
+const slots = Astro.slots.has("default")
+  ? { default: await Astro.slots.render("default") }
+  : undefined;
+const html = draw("mzizi-calendar", Astro.props, slots);
+---
+
+<Fragment set:html={html} />

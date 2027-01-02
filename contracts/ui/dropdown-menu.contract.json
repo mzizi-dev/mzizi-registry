@@ -1,0 +1,299 @@
+{
+  "$schema": "../schema/component-contract.schema.json",
+  "name": "ui/dropdown-menu",
+  "title": "DropdownMenu",
+  "version": "1.0.0",
+  "node": 2,
+  "kind": "primitive",
+  "summary": "A button that opens a short list of things to do, in groups where it helps: under the button on a wide screen, at the bottom of a phone. It needs no script.",
+  "implementations": {
+    "astro": {
+      "registry": "dropdown-menu",
+      "package": "@bundu/ui",
+      "export": "@bundu/ui/DropdownMenu.astro",
+      "since": "5.0.0"
+    },
+    "tsx": null,
+    "rs": {
+      "registry": "dropdown-menu",
+      "identity": "contract"
+    },
+    "related": ["dropdown-menu"]
+  },
+  "props": [
+    {
+      "name": "id",
+      "type": "string",
+      "required": true,
+      "description": "Unique on the page, with no space. Make it from a record's own id, never its title."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the list, and the button too where that shows no words."
+    },
+    {
+      "name": "trigger",
+      "type": "string",
+      "required": false,
+      "description": "What the button says. Without it, a round button with an icon."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "required": false,
+      "description": "An icon for the button. Three dots where there are no words."
+    },
+    {
+      "name": "groups",
+      "type": "{ label?: string; items: Item[] }[]",
+      "required": true,
+      "description": "The items, in groups. Item is `{ label: string; href?: string; action?: string; form?: string; note?: string; icon?: string; shortcut?: string; checked?: boolean; disabled?: boolean; destructive?: boolean }`."
+    },
+    {
+      "name": "empty",
+      "type": "string",
+      "required": false,
+      "default": "Nothing to do here",
+      "description": "What the list says when there is nothing in it."
+    }
+  ],
+  "slots": [],
+  "behaviour": [
+    "Each item is a link, a button the app listens for (`data-action`), or a button that sends a form, so a server can answer it with no script.",
+    "Choosing one closes the list and gives the focus back.",
+    "An address that would run a script is never drawn as a link: the item is a button that can't be pressed.",
+    "Escape or a press outside closes it.",
+    "It carries no class: `styles/pattern/mzizi-overlays.css` draws it, and `mzizi-theme.css` draws its button."
+  ],
+  "states": {
+    "default": {
+      "props": {
+        "id": "row-42",
+        "label": "Options for Jacaranda Festival",
+        "groups": [
+          {
+            "items": [
+              {
+                "label": "Edit",
+                "action": "edit",
+                "icon": "edit",
+                "shortcut": "Ctrl E"
+              },
+              {
+                "label": "Open the page",
+                "href": "/events/42"
+              },
+              {
+                "label": "Delete",
+                "form": "delete-42",
+                "destructive": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "groups": {
+      "description": "Two groups, one with a name and a choice that is on, under a button with words.",
+      "props": {
+        "id": "view",
+        "label": "View",
+        "trigger": "View",
+        "groups": [
+          {
+            "label": "Show",
+            "items": [
+              {
+                "label": "Past events",
+                "action": "past",
+                "checked": true
+              },
+              {
+                "label": "Drafts",
+                "action": "drafts",
+                "checked": false
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "label": "Export",
+                "action": "export",
+                "note": "Add an event first",
+                "disabled": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unsafe": {
+      "description": "An address that would run a script.",
+      "props": {
+        "id": "bad",
+        "label": "Options",
+        "groups": [
+          {
+            "items": [
+              {
+                "label": "Site",
+                "href": "javascript:alert(1)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "empty": {
+      "description": "Nothing to do.",
+      "props": {
+        "id": "none",
+        "label": "Options",
+        "groups": [
+          {
+            "label": "Show",
+            "items": []
+          }
+        ],
+        "empty": "Hapana zvekuita"
+      }
+    }
+  },
+  "accessibility": {
+    "roles": ["group"],
+    "keyboard": [
+      "Enter or Space opens it, and chooses the item in focus.",
+      "Tab moves through the items.",
+      "Escape closes it."
+    ],
+    "focus": ["The `--ring` outline on the button and on each item."],
+    "aria": [
+      "The list is a named group of real links and buttons, not role=\"menu\": that role promises arrow keys, which need a script.",
+      "The round button has an aria-label.",
+      "A choice has aria-pressed; a link that is on has aria-current."
+    ],
+    "wcag": ["1.4.1", "2.1.1", "2.4.7", "2.5.8", "4.1.2"]
+  },
+  "density": [],
+  "theming": {
+    "tokens": [
+      "--border",
+      "--destructive-text",
+      "--elevation-lg",
+      "--elevation-soft",
+      "--muted-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--r-base",
+      "--r-dialog",
+      "--r-md",
+      "--ring",
+      "--scrim"
+    ],
+    "brandOverlay": "Nothing: a menu is neutral in every brand.",
+    "statusColours": []
+  },
+  "noJs": {
+    "script": "none",
+    "without": "Everything: it is a popover of links and buttons."
+  },
+  "responsive": [
+    "Under 48rem it is at the bottom of the screen, with a dimmed page behind it.",
+    "From 48rem it is under its button, and turns to the side with room.",
+    "Items are 45px tall on touch and 36px with a mouse."
+  ],
+  "contract": "contract\n  slot is \"dropdown-menu\"\n  uses dropdown-menu-content\n  uses dropdown-menu-item\n  when default shows button \"Edit\"\n  when default shows a \"Open the page\"\n  when groups shows span \"Show\"\n  when groups shows button \"View\"\n  when empty shows p \"Hapana zvekuita\"\nend",
+  "checks": [
+    {
+      "say": "The button opens the list.",
+      "select": "button[popovertarget=\"row-42\"][data-size=\"icon\"]",
+      "attr": {
+        "aria-label": "Options for Jacaranda Festival",
+        "type": "button"
+      }
+    },
+    {
+      "say": "The list is a named popover.",
+      "select": "[id=\"row-42\"][popover=\"auto\"][role=\"group\"]",
+      "attr": {
+        "aria-label": "Options for Jacaranda Festival"
+      }
+    },
+    {
+      "say": "A button says what it does, and closes the list.",
+      "select": "button[data-action=\"edit\"]",
+      "attr": {
+        "popovertarget": "row-42",
+        "popovertargetaction": "hide"
+      }
+    },
+    {
+      "say": "A form can be sent with no script.",
+      "select": "button[type=\"submit\"][form=\"delete-42\"]",
+      "attr": {
+        "data-variant": "destructive"
+      }
+    },
+    {
+      "say": "A choice says whether it is on.",
+      "state": "groups",
+      "select": "button[data-action=\"past\"]",
+      "attr": {
+        "aria-pressed": "true"
+      }
+    },
+    {
+      "say": "And when it is off.",
+      "state": "groups",
+      "select": "button[data-action=\"drafts\"]",
+      "attr": {
+        "aria-pressed": "false"
+      }
+    },
+    {
+      "say": "A group is named by its label.",
+      "state": "groups",
+      "select": "[role=\"group\"][aria-labelledby=\"view-group-1\"] > [id=\"view-group-1\"]",
+      "count": 1
+    },
+    {
+      "say": "What can't be done now says why.",
+      "state": "groups",
+      "select": "button[disabled] [data-slot=\"dropdown-menu-note\"]",
+      "count": 1,
+      "text": "Add an event first"
+    },
+    {
+      "say": "No link that runs a script.",
+      "state": "unsafe",
+      "select": "a",
+      "absent": true
+    },
+    {
+      "say": "It can't be pressed.",
+      "state": "unsafe",
+      "select": "[popover] button[disabled]",
+      "count": 1
+    },
+    {
+      "say": "An empty group is not drawn.",
+      "state": "empty",
+      "select": "[data-slot=\"dropdown-menu-group\"]",
+      "absent": true
+    },
+    {
+      "say": "No script.",
+      "state": "*",
+      "select": "script",
+      "absent": true
+    }
+  ],
+  "gaps": [
+    "The React item of the same name is built on Radix and keeps its own parts and props, so it is listed under `related` and not as a build of this contract.",
+    "A menu inside a menu is not drawn: put those items in a group of their own, or on a page.",
+    "Arrow keys do not move between items; Tab does."
+  ]
+}

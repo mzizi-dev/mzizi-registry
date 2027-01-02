@@ -2,7 +2,7 @@
   "$schema": "../schema/component-contract.schema.json",
   "name": "app/pagination",
   "title": "Pagination",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "node": 2,
   "kind": "pattern",
   "summary": "\"Showing 26–50 of 112\" with previous, next and page links. Links, not buttons: every page is a URL. The links are hidden when everything fits on one page.",
@@ -13,8 +13,14 @@
       "export": "@bundu/ui/app/Pagination.astro",
       "since": "0.3.0"
     },
-    "tsx": { "registry": "app-pagination", "identity": "contract" },
-    "rs": null,
+    "tsx": {
+      "registry": "app-pagination",
+      "identity": "contract"
+    },
+    "rs": {
+      "registry": "app-pagination",
+      "identity": "contract"
+    },
     "related": ["pagination"]
   },
   "props": [
@@ -66,7 +72,9 @@
   "behaviour": [
     "The summary is a polite live region.",
     "Pages shown: the first, the last and the current ±1, with an ellipsis for gaps.",
-    "Previous and Next are links with rel=prev/next, or aria-disabled text at an end."
+    "Previous and Next are links with rel=prev/next, or aria-disabled text at an end.",
+    "The line, the links and the gap carry slots of their own (`pagination-summary`, `pagination-nav`, `pagination-link`, `pagination-gap`), so a page with no Tailwind is drawn by `styles/pattern/mzizi-navigation.css`.",
+    "The Rust build takes how many a page holds in place of `pageCount`, `from` and `to`, and works those out (`mzizi_core::navigation::pagination`). Its words can be given in another language."
   ],
   "states": {
     "default": {
@@ -92,6 +100,32 @@
         "from": 1,
         "to": 3,
         "noun": "people"
+      }
+    },
+    "empty": {
+      "description": "Nothing was found.",
+      "props": {
+        "url": {
+          "$url": "https://x.test/people?q=zz"
+        },
+        "page": 1,
+        "pageCount": 1,
+        "total": 0,
+        "from": 0,
+        "to": 0,
+        "noun": "people"
+      }
+    },
+    "last": {
+      "props": {
+        "url": {
+          "$url": "https://x.test/people"
+        },
+        "page": 9,
+        "pageCount": 9,
+        "total": 220,
+        "from": 201,
+        "to": 220
       }
     }
   },
@@ -167,6 +201,26 @@
       "state": "single",
       "select": "nav",
       "absent": true
+    },
+    {
+      "say": "Nothing found is said in words.",
+      "state": "empty",
+      "select": "[data-slot=\"pagination-summary\"]",
+      "count": 1,
+      "text": "No people"
+    },
+    {
+      "say": "At the end there is no next page.",
+      "state": "last",
+      "select": "span[aria-disabled=\"true\"]",
+      "count": 1,
+      "text": "Next"
+    },
+    {
+      "say": "A gap stands for the pages between.",
+      "state": "last",
+      "select": "[data-slot=\"pagination-gap\"]",
+      "count": 1
     }
   ]
 }

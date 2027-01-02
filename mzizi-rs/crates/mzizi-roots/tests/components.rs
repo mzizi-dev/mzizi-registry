@@ -10,8 +10,8 @@ use std::fs;
 use std::path::PathBuf;
 
 use mzizi_roots::components::{
-    alert, badge, card, chart, markdown_renderer, progress, safe_area_frame,
-    section_error_boundary, separator, site_icon, site_icons,
+    alert, app_money, badge, card, chart, markdown_renderer, money, section_error_boundary,
+    separator, site_icon, site_icons,
 };
 use mzizi_roots::node::Node;
 use serde_json::{Value, json};
@@ -19,12 +19,14 @@ use serde_json::{Value, json};
 #[path = "common/docs_shell.rs"]
 mod docs_shell_fixtures;
 
+#[path = "common/asked.rs"]
+mod asked;
 #[path = "common/events.rs"]
 mod events;
-#[path = "common/map.rs"]
-mod map;
-#[path = "common/payment.rs"]
-mod payment;
+#[path = "common/families.rs"]
+mod families;
+#[path = "common/family.rs"]
+mod family;
 
 /// The probe every escaping case writes: the five escaped characters, then non-ASCII text.
 const PROBE: &str = "a&b<c>d\"e'f ünï";
@@ -290,153 +292,24 @@ fn chart_cases() -> Vec<Case> {
     ]
 }
 
+/// What no state of the contract has.
 fn markdown_cases() -> Vec<Case> {
-    use markdown_renderer::{MarkdownLinks, MarkdownSource, RenderProps};
-    let md = |content: &str| RenderProps {
-        content: content.to_owned(),
-        ..RenderProps::default()
+    let md = |content: &str, class: &str| {
+        markdown_renderer::render(&markdown_renderer::RenderProps {
+            content: content.to_owned(),
+            class: class.to_owned(),
+            ..markdown_renderer::RenderProps::default()
+        })
     };
-    let sample = "# Field notes\n\nThe **mzizi** registry keeps *one* contract.\nA second line, kept as a break.\n\n- water bottle\n  - nested item\n- extra time\n\n3. third\n4. fourth\n\n> A quote with `code`\n\nRead [the docs](https://mzizi.dev/docs) or [write](mailto:hello@example.org).\n\n```ts\nconst ok = 1 < 2\n```\n\n---\n\n| Name | Value |\n| :--- | ---: |\n| a | **b** |";
+    let name = "markdown-renderer";
     vec![
         case(
-            "markdown-renderer",
-            "default",
-            markdown_renderer::render(&md(sample)),
-        ),
-        case(
-            "markdown-renderer",
-            "empty",
-            markdown_renderer::render(&md("")),
-        ),
-        case(
-            "markdown-renderer",
-            "xss",
-            markdown_renderer::render(&md(
-                "<img src=x onerror=alert(1)>\n\n[js](javascript:alert(1)) [ok](https://example.org/a)\n\n<script>alert(6)</script>",
-            )),
-        ),
-        case(
-            "markdown-renderer",
-            "https",
-            markdown_renderer::render(&RenderProps {
-                links: MarkdownLinks::Https,
-                ..md("[a](https://example.org) [c](/relative)")
-            }),
-        ),
-        case(
-            "markdown-renderer",
-            "base",
-            markdown_renderer::render(&RenderProps {
-                heading_base: 3,
-                ..md("# Section\n\n###### Deep")
-            }),
-        ),
-        case(
-            "markdown-renderer",
-            "rich",
-            markdown_renderer::render(&RenderProps {
-                from: MarkdownSource::Html,
-                ..md(
-                    "<p># Plan <strong>now</strong></p><ol start=\"4\"><li>refill</li></ol><script>alert(1)</script>",
-                )
-            }),
-        ),
-        case(
-            "markdown-renderer",
-            "titles",
-            markdown_renderer::render(&md("[look-alike](https://\u{430}pple.com/login)")),
-        ),
-        case(
-            "markdown-renderer",
+            name,
             "table-alignment",
-            markdown_renderer::render(&md("| a | b | c |\n| :-- | :-: | --: |\n| 1 | 2 | 3 |")),
+            md("| a | b | c |\n| :-- | :-: | --: |\n| 1 | 2 | 3 |", ""),
         ),
-        case(
-            "markdown-renderer",
-            "ordered-start",
-            markdown_renderer::render(&md("3. third\n4. fourth")),
-        ),
-        case(
-            "markdown-renderer",
-            "escaped-text",
-            markdown_renderer::render(&md(PROBE)),
-        ),
-        case(
-            "markdown-renderer",
-            "escaped-class",
-            markdown_renderer::render(&RenderProps {
-                class: PROBE.to_owned(),
-                ..md("x")
-            }),
-        ),
-    ]
-}
-
-fn progress_cases() -> Vec<Case> {
-    let p = |value, max, class: &str| progress::RenderProps {
-        value,
-        max,
-        class: class.to_owned(),
-    };
-    vec![
-        case("progress", "empty", progress::render(&p(None, 100, ""))),
-        case(
-            "progress",
-            "loading",
-            progress::render(&p(Some(40), 100, "")),
-        ),
-        case(
-            "progress",
-            "complete",
-            progress::render(&p(Some(100), 100, "")),
-        ),
-        case(
-            "progress",
-            "custom-max",
-            progress::render(&p(Some(3), 4, "")),
-        ),
-        case(
-            "progress",
-            "half-of-fifty",
-            progress::render(&p(Some(25), 50, "")),
-        ),
-        case(
-            "progress",
-            "escaped-class",
-            progress::render(&p(Some(40), 100, PROBE)),
-        ),
-    ]
-}
-
-fn safe_area_cases() -> Vec<Case> {
-    let s = |width, height, safe, box_px, class: &str| safe_area_frame::RenderProps {
-        width,
-        height,
-        safe,
-        box_px,
-        class: class.to_owned(),
-    };
-    vec![
-        case(
-            "safe-area-frame",
-            "default",
-            safe_area_frame::render(&s(1080, 1920, [250, 0, 340, 0], 56, "")),
-        ),
-        case(
-            "safe-area-frame",
-            "rail",
-            safe_area_frame::render(&s(1080, 1920, [0, 160, 0, 0], 80, "")),
-        ),
-        case(
-            "safe-area-frame",
-            "plain",
-            safe_area_frame::render(&s(1920, 1080, [0, 0, 0, 0], 56, "opacity-80")),
-        ),
-        case(
-            "safe-area-frame",
-            "escaped-class",
-            safe_area_frame::render(&s(1080, 1920, [0, 0, 0, 0], 56, PROBE)),
-        ),
+        case(name, "ordered-start", md("3. third\n4. fourth", "")),
+        case(name, "escaped-class", md("x", PROBE)),
     ]
 }
 
@@ -620,130 +493,100 @@ fn docs_shell_cases() -> Vec<Case> {
     ]
 }
 
-/// Every state the contracts of the payment parts declare, and one more with the probe in every text.
-/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
-fn payment_cases() -> Vec<Case> {
-    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
-    let line = json!({ "label": PROBE, "detail": PROBE, "amountMinor": 1 });
-    let mut out = Vec::new();
-    for registry in payment::RENDERED {
-        let file = match *registry {
-            "app-money" => "app/money".to_owned(),
-            name => format!("ui/{name}"),
-        };
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../contracts")
-            .join(format!("{file}.contract.json"));
-        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
-        let mut states = contract["states"].as_object().unwrap().clone();
-        let props = match *registry {
-            "app-money" => Value::Null, // it shows no text of the caller's
-            "order-summary" => json!({
-                "title": PROBE, "lines": [line], "totalMinor": 1, "totalLabel": PROBE,
-                "currency": "USD", "locale": PROBE, "id": PROBE,
-            }),
-            "payment-method-picker" => json!({
-                "legend": PROBE, "name": PROBE, "selected": PROBE, "error": PROBE, "id": PROBE,
-                "methods": [{ "id": PROBE, "label": PROBE, "note": PROBE, "needsPhone": true }],
-                "phone": {
-                    "name": PROBE, "label": PROBE, "hint": PROBE, "value": PROBE, "error": PROBE,
+/// Every state the contract of an amount declares. It shows no text of the caller's.
+fn money_cases() -> Vec<Case> {
+    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../contracts/app/money.contract.json");
+    let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    let states = contract["states"].as_object().unwrap();
+    states
+        .iter()
+        .map(|(state, body)| {
+            let p = &body["props"];
+            let currency = money::Currency::parse(p["currency"].as_str().unwrap()).unwrap();
+            let html = app_money::render(&app_money::RenderProps {
+                money: money::Money::new(p["amountMinor"].as_i64().unwrap(), currency),
+                locale: p["locale"].as_str().unwrap().to_owned(),
+                display: match p["display"].as_str() {
+                    Some("code") => money::CurrencyDisplay::Code,
+                    _ => money::CurrencyDisplay::Symbol,
                 },
-            }),
-            "payment-status" => json!({
-                "state": PROBE, "title": PROBE, "message": PROBE, "id": PROBE,
-            }),
-            _ => json!({
-                "title": PROBE, "reference": PROBE, "referenceLabel": PROBE, "date": PROBE,
-                "dateText": PROBE, "dateLabel": PROBE, "linesTitle": PROBE, "lines": [line],
-                "details": [{ "label": PROBE, "value": PROBE }], "totalMinor": 1,
-                "totalLabel": PROBE, "currency": "USD", "locale": "en", "id": PROBE,
-            }),
-        };
-        if !props.is_null() {
-            states.insert("escaped-text".to_owned(), json!({ "props": props }));
-        }
-        for (state, body) in &states {
-            out.push(case(
-                registry,
-                leak(state),
-                payment::render(registry, body).unwrap(),
-            ));
-        }
-    }
-    out
+                class: p["class"].as_str().unwrap_or_default().to_owned(),
+            });
+            case("app-money", Box::leak(state.clone().into_boxed_str()), html)
+        })
+        .collect()
 }
 
-/// Every state the contracts of the map parts declare, and one more with the probe in every text.
-/// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
-fn map_cases() -> Vec<Case> {
-    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
-    let mut out = Vec::new();
-    for registry in map::RENDERED {
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../contracts/ui")
-            .join(format!(
-                "{}.contract.json",
-                registry.trim_start_matches("mzizi-")
-            ));
-        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
-        let mut states = contract["states"].as_object().unwrap().clone();
-        let props = match *registry {
-            "map-zoom" => json!({
-                "label": PROBE, "inLabel": PROBE, "outLabel": PROBE, "class": PROBE,
-            }),
-            "mzizi-timeline-scrubber" => json!({
-                "steps": [{ "label": PROBE, "valueText": PROBE, "tick": PROBE }],
-                "zoneLabel": PROBE, "name": PROBE,
-                "labels": {
-                    "group": PROBE, "slider": PROBE, "play": PROBE, "pause": PROBE,
-                    "earlier": PROBE, "later": PROBE, "playing": PROBE, "paused": PROBE,
-                },
-            }),
-            _ => json!({
-                "title": PROBE, "unit": PROBE, "layersLabel": PROBE, "name": PROBE,
-                "toggleLabel": PROBE, "id": PROBE, "layer": PROBE,
-                "layers": [{ "id": PROBE, "label": PROBE }],
-                "legend": { "stops": [{ "color": PROBE }], "ticks": [PROBE], "text": PROBE },
-            }),
-        };
-        states.insert("escaped-text".to_owned(), json!({ "props": props }));
-        for (state, body) in &states {
-            out.push(case(
-                registry,
-                leak(state),
-                map::render(registry, body).unwrap(),
-            ));
+/// The same props with the probe in every text. What picks a value, a picture or a day stays.
+fn probed_by_name(name: &str, value: &Value) -> Value {
+    const KEPT: &[&str] = &[
+        "activity", "align", "currency", "ecc", "from", "icon", "kind", "layout", "links",
+        "locale", "privacy", "size", "status", "trend", "variant",
+    ];
+    match value {
+        Value::String(text)
+            if KEPT.contains(&name) || (text.starts_with("202") && name != "datetime") =>
+        {
+            value.clone()
         }
+        Value::String(_) => PROBE.into(),
+        Value::Array(list) => list.iter().map(|v| probed_by_name(name, v)).collect(),
+        Value::Object(pairs) => pairs
+            .iter()
+            .map(|(k, v)| (k.clone(), probed_by_name(k, v)))
+            .collect::<serde_json::Map<_, _>>()
+            .into(),
+        _ => value.clone(),
     }
-    out
 }
 
-/// Every state the contracts of the event parts declare, and one more with the probe in every text.
+/// Every state the contracts of these parts declare, and one more with the probe in every text.
 /// `__tests__/astro/payment-parity.test.ts` holds the Astro build to the same goldens.
 fn event_cases() -> Vec<Case> {
     let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
     let mut out = Vec::new();
-    for registry in events::RENDERED {
+    for (registry, contract) in events::CONTRACTS {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../contracts/ui")
-            .join(format!(
-                "{}.contract.json",
-                registry.trim_start_matches("mzizi-")
-            ));
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
         let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
         let mut states = contract["states"].as_object().unwrap().clone();
-        let props = json!({
-            "tiers": [
-                { "id": PROBE, "name": PROBE, "priceText": PROBE, "note": PROBE },
-                { "id": "2", "name": PROBE, "priceMinor": 0, "soldOut": true },
-            ],
-            "title": PROBE, "helper": PROBE, "error": PROBE, "id": PROBE, "action": PROBE,
-            "words": { "free": PROBE, "soldOut": PROBE, "send": PROBE },
-            "labels": {
-                "tickets": PROBE, "quantity": PROBE, "fewer": PROBE, "more": PROBE, "total": PROBE,
-            },
-        });
-        states.insert("escaped-text".to_owned(), json!({ "props": props }));
+        // The default state, with the texts that only another state has.
+        let mut escaped = probed_by_name("", &states["default"]["props"]);
+        for state in states.values() {
+            for (name, value) in state["props"].as_object().into_iter().flatten() {
+                if (value.is_string() || value.is_object()) && escaped[name].is_null() {
+                    escaped[name] = probed_by_name(name, value);
+                }
+            }
+        }
+        if *registry == "mzizi-registration-card" {
+            escaped = json!({
+                "tiers": [
+                    { "id": PROBE, "name": PROBE, "priceText": PROBE, "note": PROBE },
+                    { "id": "2", "name": PROBE, "priceMinor": 0, "soldOut": true },
+                ],
+                "title": PROBE, "helper": PROBE, "error": PROBE, "id": PROBE, "action": PROBE,
+                "words": { "free": PROBE, "soldOut": PROBE, "send": PROBE },
+                "labels": {
+                    "tickets": PROBE, "quantity": PROBE, "fewer": PROBE, "more": PROBE,
+                    "total": PROBE,
+                },
+            });
+        }
+        let props = contract["props"].as_array().unwrap();
+        if props.iter().any(|p| p["name"] == "class") {
+            escaped["class"] = PROBE.into();
+        }
+        // Another state's choice that would leave the texts out: what is over, and HTML with tags in it.
+        let choice = match *registry {
+            "device-code" => "status",
+            "markdown-renderer" => "from",
+            _ => "",
+        };
+        escaped.as_object_mut().unwrap().remove(choice);
+        states.insert("escaped-text".to_owned(), json!({ "props": escaped }));
         for (state, body) in &states {
             out.push(case(
                 registry,
@@ -755,6 +598,228 @@ fn event_cases() -> Vec<Case> {
     out
 }
 
+/// Every state the contracts of the Actions, Forms and Feedback parts declare, and one more for each
+/// with the probe in every text.
+fn form_cases() -> Vec<Case> {
+    /// The probe in place of every text, except where a word picks a look or is a date.
+    fn probe(name: &str, value: &Value) -> Value {
+        match value {
+            Value::String(_)
+                if !matches!(
+                    name,
+                    "type"
+                        | "size"
+                        | "variant"
+                        | "orientation"
+                        | "look"
+                        | "state"
+                        | "severity"
+                        | "kind"
+                        | "theme"
+                        | "icon"
+                        | "today"
+                        | "month"
+                        | "chosen"
+                        | "first"
+                        | "last"
+                        | "closed"
+                        | "date"
+                ) =>
+            {
+                json!(PROBE)
+            }
+            Value::Array(all) => all.iter().map(|v| probe(name, v)).collect(),
+            Value::Object(all) => {
+                let all = all.iter().map(|(k, v)| (k.clone(), probe(k, v)));
+                Value::Object(all.collect())
+            }
+            _ => value.clone(),
+        }
+    }
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, file) in families::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{file}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        // Every prop that any state gives, at once.
+        let mut every = serde_json::Map::new();
+        for body in states.values() {
+            for (k, v) in body["props"].as_object().into_iter().flatten() {
+                every.entry(k.clone()).or_insert_with(|| v.clone());
+            }
+        }
+        for flag in ["state", "loading", "decorative"] {
+            every.remove(flag);
+        }
+        states.insert(
+            "escaped-text".to_owned(),
+            json!({ "props": probe("", &Value::Object(every)) }),
+        );
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                families::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// What a contract's props name and do not write as text: a choice, an icon, a day, and the
+/// markup of a slot.
+const NAMES: &[&str] = &[
+    "accent",
+    "assurance",
+    "checkedAt",
+    "code",
+    "detailIcon",
+    "drawer",
+    "icon",
+    "layout",
+    "locale",
+    "panel",
+    "part",
+    "rarity",
+    "sidebarWidth",
+    "size",
+    "state",
+    "status",
+    "tier",
+    "tone",
+    "type",
+    "variant",
+    "view",
+];
+
+/// The same, in the contracts of what stands over a page, on it, and in Discover.
+const CLOSED: &[&str] = &[
+    "side",
+    "align",
+    "icon",
+    "variant",
+    "size",
+    "layout",
+    "tone",
+    "space",
+    "level",
+    "as",
+    "mediaPosition",
+    "orientation",
+    "service",
+    "mineral",
+];
+
+/// The same props with the probe in every text, except what `names` names.
+fn probed(value: &Value, names: &[&str]) -> Value {
+    match value {
+        Value::String(_) => json!(PROBE),
+        Value::Array(items) => items.iter().map(|item| probed(item, names)).collect(),
+        Value::Object(fields) => fields
+            .iter()
+            .map(|(name, value)| {
+                let kept = names.contains(&name.as_str()) && value.is_string();
+                let value = if kept {
+                    value.clone()
+                } else {
+                    probed(value, names)
+                };
+                (name.clone(), value)
+            })
+            .collect(),
+        other => other.clone(),
+    }
+}
+
+/// Every state the contracts of the navigation and the account parts declare, and the first of them
+/// again with the probe in every text. `__tests__/astro/payment-parity.test.ts` holds the Astro
+/// builds to the same goldens.
+fn family_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let mut out = Vec::new();
+    for (registry, contract) in family::RENDERED {
+        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../contracts")
+            .join(format!("{contract}.contract.json"));
+        let contract: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let mut props = probed(&states["default"]["props"], NAMES);
+        // Where the first state says nothing of its own.
+        let words: &[&str] = match *registry {
+            "app-pagination" => &["noun"],
+            "app-switcher" => &["label", "hereLabel"],
+            "mzizi-connection-notice" => &["message", "onlineMessage", "closeLabel"],
+            "mzizi-error-page" => &["title", "message", "homeLabel"],
+            "mzizi-verified-badge" => &["label", "ariaLabel"],
+            _ => &[],
+        };
+        for name in words {
+            props[name] = json!(PROBE);
+        }
+        let probe = json!({ "props": props });
+        states.insert("escaped-text".to_owned(), probe);
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                family::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// Every state the contracts of these parts declare, and one more with the probe in every text. A part
+/// with no text of its own has no such state.
+fn asked_cases() -> Vec<Case> {
+    let leak = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
+    let contracts: Vec<Value> = ["app", "discover", "site", "ui"]
+        .iter()
+        .flat_map(|family| {
+            let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../../contracts");
+            fs::read_dir(dir.join(family)).unwrap()
+        })
+        .map(|f| serde_json::from_str(&fs::read_to_string(f.unwrap().path()).unwrap()).unwrap())
+        .collect();
+    let mut out = Vec::new();
+    for registry in asked::RENDERED {
+        let contract = contracts
+            .iter()
+            .find(|c| c["implementations"]["rs"]["registry"] == *registry)
+            .unwrap_or_else(|| panic!("no contract has the Rust build {registry}"));
+        let mut states = contract["states"].as_object().unwrap().clone();
+        let default = states["default"].clone();
+        let probe = probed(&default["props"], CLOSED);
+        if probe.to_string().contains("ünï") {
+            states.insert(
+                "escaped-text".to_owned(),
+                json!({ "props": probe, "slots": default["slots"] }),
+            );
+        }
+        for (state, body) in &states {
+            out.push(case(
+                registry,
+                leak(state),
+                asked::render(registry, body).unwrap(),
+            ));
+        }
+    }
+    out
+}
+
+/// A row of categories with no category is no landmark.
+#[test]
+fn a_row_of_no_chips_renders_nothing() {
+    let body = json!({ "props": { "label": "Categories", "items": [] } });
+    assert_eq!(
+        asked::render("discover-category-chips", &body).as_deref(),
+        Some("")
+    );
+}
+
 fn all_cases() -> Vec<Case> {
     let mut all = alert_cases();
     all.extend(docs_shell_cases());
@@ -762,11 +827,11 @@ fn all_cases() -> Vec<Case> {
     all.extend(card_cases());
     all.extend(chart_cases());
     all.extend(markdown_cases());
-    all.extend(map_cases());
-    all.extend(payment_cases());
+    all.extend(money_cases());
     all.extend(event_cases());
-    all.extend(progress_cases());
-    all.extend(safe_area_cases());
+    all.extend(form_cases());
+    all.extend(asked_cases());
+    all.extend(family_cases());
     all.extend(section_error_cases());
     all.extend(separator_cases());
     all.extend(site_icon_cases());
@@ -778,33 +843,6 @@ fn golden_path(c: &Case) -> PathBuf {
         .join("tests/goldens")
         .join(c.component)
         .join(format!("{}.html", c.state))
-}
-
-/// The fill's `translateX` for one reading: the indicator is shifted left by the part of the track
-/// it does not fill.
-fn progress_offset(value: Option<u8>, max: u8) -> String {
-    let html = progress::render(&progress::RenderProps {
-        value,
-        max,
-        class: String::new(),
-    });
-    let start = html
-        .find("transform: translateX(-")
-        .expect("an indicator transform");
-    html[start..].split('%').next().unwrap().to_owned()
-}
-
-#[test]
-fn progress_fill_is_value_over_max_not_value_over_100() {
-    assert_eq!(progress_offset(Some(25), 50), "transform: translateX(-50");
-    assert_eq!(progress_offset(Some(3), 4), "transform: translateX(-25");
-    assert_eq!(progress_offset(Some(40), 100), "transform: translateX(-60");
-    assert_eq!(progress_offset(Some(100), 100), "transform: translateX(-0");
-    // Past the max is complete, not a negative fill.
-    assert_eq!(progress_offset(Some(60), 50), "transform: translateX(-0");
-    // No reading is an empty bar, and a zero max has nothing to fill, so any reading is complete.
-    assert_eq!(progress_offset(None, 50), "transform: translateX(-100");
-    assert_eq!(progress_offset(Some(0), 0), "transform: translateX(-0");
 }
 
 #[test]

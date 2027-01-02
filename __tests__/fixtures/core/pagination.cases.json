@@ -1,0 +1,293 @@
+{
+  "$comment": "Questions and answers for the rules under page numbers. Every host is held to them. Write a question by hand and its answer with UPDATE_CASES=1 cargo test -p mzizi-core --test cases.",
+  "cases": [
+    {
+      "say": "everything on one page needs no numbers",
+      "input": { "props": { "page": 1, "total": 20, "size": 20 } },
+      "output": {
+        "view": {
+          "page": 1,
+          "pages": 1,
+          "from": 1,
+          "to": 20,
+          "steps": [],
+          "previous": null,
+          "next": null,
+          "summary": "Showing 1–20 of 20 results"
+        },
+        "state": { "page": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a few pages are all shown",
+      "input": {
+        "props": { "page": 2, "total": 60, "size": 20, "noun": "events" }
+      },
+      "output": {
+        "view": {
+          "page": 2,
+          "pages": 3,
+          "from": 21,
+          "to": 40,
+          "steps": [1, 2, 3],
+          "previous": 1,
+          "next": 3,
+          "summary": "Showing 21–40 of 60 events"
+        },
+        "state": { "page": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the middle of many has a gap on each side",
+      "input": { "props": { "page": 6, "total": 240, "size": 20 } },
+      "output": {
+        "view": {
+          "page": 6,
+          "pages": 12,
+          "from": 101,
+          "to": 120,
+          "steps": [1, null, 5, 6, 7, null, 12],
+          "previous": 5,
+          "next": 7,
+          "summary": "Showing 101–120 of 240 results"
+        },
+        "state": { "page": 6 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "near the start there is one gap",
+      "input": { "props": { "page": 2, "total": 240, "size": 20 } },
+      "output": {
+        "view": {
+          "page": 2,
+          "pages": 12,
+          "from": 21,
+          "to": 40,
+          "steps": [1, 2, 3, null, 12],
+          "previous": 1,
+          "next": 3,
+          "summary": "Showing 21–40 of 240 results"
+        },
+        "state": { "page": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the last page holds what is left",
+      "input": { "props": { "page": 5, "total": 112, "size": 25 } },
+      "output": {
+        "view": {
+          "page": 5,
+          "pages": 5,
+          "from": 101,
+          "to": 112,
+          "steps": [1, null, 4, 5],
+          "previous": 4,
+          "next": null,
+          "summary": "Showing 101–112 of 112 results"
+        },
+        "state": { "page": 5 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "a page past the end is the last",
+      "input": { "props": { "page": 99, "total": 112, "size": 25 } },
+      "output": {
+        "view": {
+          "page": 5,
+          "pages": 5,
+          "from": 101,
+          "to": 112,
+          "steps": [1, null, 4, 5],
+          "previous": 4,
+          "next": null,
+          "summary": "Showing 101–112 of 112 results"
+        },
+        "state": { "page": 5 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "nothing found is still a page",
+      "input": {
+        "props": { "page": 1, "total": 0, "size": 20, "noun": "events" }
+      },
+      "output": {
+        "view": {
+          "page": 1,
+          "pages": 1,
+          "from": 0,
+          "to": 0,
+          "steps": [],
+          "previous": null,
+          "next": null,
+          "summary": "No events"
+        },
+        "state": { "page": 1 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the next page",
+      "input": {
+        "props": { "page": 1, "total": 60, "size": 20 },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "page": 2,
+          "pages": 3,
+          "from": 21,
+          "to": 40,
+          "steps": [1, 2, 3],
+          "previous": 1,
+          "next": 3,
+          "summary": "Showing 21–40 of 60 results"
+        },
+        "state": { "page": 2 },
+        "event": "changed",
+        "say": "Showing 21–40 of 60 results"
+      }
+    },
+    {
+      "say": "from where the person is",
+      "input": {
+        "props": { "page": 1, "total": 60, "size": 20 },
+        "state": { "page": 2 },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "page": 3,
+          "pages": 3,
+          "from": 41,
+          "to": 60,
+          "steps": [1, 2, 3],
+          "previous": 2,
+          "next": null,
+          "summary": "Showing 41–60 of 60 results"
+        },
+        "state": { "page": 3 },
+        "event": "changed",
+        "say": "Showing 41–60 of 60 results"
+      }
+    },
+    {
+      "say": "there is none after the last",
+      "input": {
+        "props": { "page": 1, "total": 60, "size": 20 },
+        "state": { "page": 3 },
+        "action": { "do": "next" }
+      },
+      "output": {
+        "view": {
+          "page": 3,
+          "pages": 3,
+          "from": 41,
+          "to": 60,
+          "steps": [1, 2, 3],
+          "previous": 2,
+          "next": null,
+          "summary": "Showing 41–60 of 60 results"
+        },
+        "state": { "page": 3 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "the one before",
+      "input": {
+        "props": { "page": 3, "total": 60, "size": 20 },
+        "action": { "do": "previous" }
+      },
+      "output": {
+        "view": {
+          "page": 2,
+          "pages": 3,
+          "from": 21,
+          "to": 40,
+          "steps": [1, 2, 3],
+          "previous": 1,
+          "next": 3,
+          "summary": "Showing 21–40 of 60 results"
+        },
+        "state": { "page": 2 },
+        "event": "changed",
+        "say": "Showing 21–40 of 60 results"
+      }
+    },
+    {
+      "say": "straight to one",
+      "input": {
+        "props": { "page": 1, "total": 240, "size": 20 },
+        "action": { "do": "go", "value": 9 }
+      },
+      "output": {
+        "view": {
+          "page": 9,
+          "pages": 12,
+          "from": 161,
+          "to": 180,
+          "steps": [1, null, 8, 9, 10, null, 12],
+          "previous": 8,
+          "next": 10,
+          "summary": "Showing 161–180 of 240 results"
+        },
+        "state": { "page": 9 },
+        "event": "changed",
+        "say": "Showing 161–180 of 240 results"
+      }
+    },
+    {
+      "say": "in another language",
+      "input": {
+        "props": {
+          "page": 2,
+          "total": 60,
+          "size": 20,
+          "noun": "zviitiko",
+          "words": { "showing": "{from} kusvika {to}, {noun} {total}" }
+        }
+      },
+      "output": {
+        "view": {
+          "page": 2,
+          "pages": 3,
+          "from": 21,
+          "to": 40,
+          "steps": [1, 2, 3],
+          "previous": 1,
+          "next": 3,
+          "summary": "21 kusvika 40, zviitiko 60"
+        },
+        "state": { "page": 2 },
+        "event": null,
+        "say": null
+      }
+    },
+    {
+      "say": "how many there are is needed",
+      "input": { "props": { "page": 1, "size": 20 } },
+      "output": {
+        "error": "total is missing. Pass how many there are of everything."
+      }
+    },
+    {
+      "say": "and how many a page holds",
+      "input": { "props": { "total": 3, "size": 0 } },
+      "output": { "error": "size is missing. Pass how many a page holds." }
+    }
+  ]
+}

@@ -12,7 +12,7 @@
 //!
 //! Unstyled: `styles/pattern/mzizi-events.css` draws it.
 //!
-//! Mzizi next, once the language has: option types; calls from Rust.
+//! Mzizi next, once the language has: option types; calls from Rust; json.
 
 use mzizi_core::Error;
 use mzizi_core::events::registration::{self, Props, State, TierView, View};

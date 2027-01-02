@@ -1,0 +1,22 @@
+---
+/**
+ * QrCode: A text as a QR code, drawn in one path where the page is made. What it holds goes to
+ * no service.
+ *
+ * The markup is the Rust build's own (`qr-code.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-parts.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What it holds. */
+  value: string;
+  /** What a screen reader calls it. Say what it is for, not what is in it. */
+  label: string;
+  /** How much of it can be dirty or torn and still be read: 7%, 15%, 25% or 30%. 15% unless it is given. */
+  ecc?: "L" | "M" | "Q" | "H";
+}
+const html = draw("qr-code", Astro.props);
+---
+
+<Fragment set:html={html} />

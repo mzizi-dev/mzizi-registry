@@ -1,0 +1,41 @@
+---
+/**
+ * Checkbox. A box to tick, with its words beside it. It is the browser's own checkbox, drawn in
+ * Mzizi's look.
+ *
+ * The markup is the Rust build's own (`checkbox.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-forms.css`, which an app loads once.
+ */
+import { draw } from "./mzizi-part";
+
+interface Props {
+  /** What ticking it says. */
+  label: string;
+  /** Its name in the form. */
+  name: string;
+  /** What is sent when it is ticked. */
+  value?: string;
+  /** It is ticked. */
+  checked?: boolean;
+  /**
+   * Some of what it stands for is ticked, in words: "Some guests". It is drawn with a dash and said
+   * after its name; the first press ticks it.
+   */
+  mixed?: string;
+  /** The name is for a screen reader only, such as a box at the start of a table row. */
+  hideLabel?: boolean;
+  /** A line under it that says what it is for, or how to answer. */
+  hint?: string;
+  /** What is wrong with the answer, in words. */
+  error?: string;
+  /** The form is not sent until it is ticked. */
+  required?: boolean;
+  /** It cannot be changed. */
+  disabled?: boolean;
+  /** The id the parts' are built from. The name, unless it is given. */
+  id?: string;
+}
+const html = draw("checkbox", Astro.props);
+---
+
+<Fragment set:html={html} />

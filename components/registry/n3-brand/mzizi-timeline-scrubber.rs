@@ -9,8 +9,13 @@
 //! It tells the app what was asked with the events `timeline-change` and `timeline-play`.
 //!
 //! Unstyled: `styles/pattern/mzizi-map.css` draws it, as it draws the Astro build.
+//!
+//! Mzizi next, once the language has: option types; calls from Rust.
+
+use mzizi_core::Error;
 
 use super::site_icon;
+use crate::draw::Given;
 use crate::node::{Node, render_to_string};
 
 /// One place on the slider.
@@ -77,6 +82,46 @@ pub struct RenderProps {
     pub labels: TimelineLabels,
     /// The slider's name in a form.
     pub name: Option<String>,
+}
+
+/// The props, as a host that is not Rust gives them.
+///
+/// # Errors
+///
+/// A step has no words.
+pub fn read(given: Given<'_>) -> Result<RenderProps, Error> {
+    let steps = given.props.get("steps").list().iter();
+    let steps = steps.map(|s| {
+        let s = given.reading(s);
+        Ok(TimelineStep {
+            label: s.need("label")?,
+            value_text: s.need("valueText")?,
+            tick: s.some("tick"),
+            current: s.flag("current"),
+        })
+    });
+    let words = given.reading(given.props.get("labels"));
+    let own = TimelineLabels::default();
+    // The nearest step there is: a clock can be a little before the first, or between two.
+    let value = given.props.get("value").decimal();
+    let value = value.map_or(0, |n| n.round(0).units.max(0));
+    Ok(RenderProps {
+        steps: steps.collect::<Result<_, Error>>()?,
+        value: usize::try_from(value).unwrap_or(usize::MAX),
+        playing: given.flag("playing"),
+        zone_label: given.some("zoneLabel"),
+        labels: TimelineLabels {
+            group: words.or("group", &own.group),
+            slider: words.or("slider", &own.slider),
+            play: words.or("play", &own.play),
+            pause: words.or("pause", &own.pause),
+            earlier: words.or("earlier", &own.earlier),
+            later: words.or("later", &own.later),
+            playing: words.or("playing", &own.playing),
+            paused: words.or("paused", &own.paused),
+        },
+        name: given.some("name"),
+    })
 }
 
 fn icon(name: &str) -> Node {

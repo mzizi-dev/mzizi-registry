@@ -1,43 +1,21 @@
 ---
 /**
- * StatusBadge — a pill-shaped lifecycle label, pure Astro: stable, beta, alpha
- * or deprecated, each status tinted with one of the Seven Minerals at 10%
- * behind the mineral itself. One contract for every build:
- * `contracts/ui/status-badge.contract.json` (status-badge.tsx, .rs and .mz).
+ * StatusBadge: where a piece of work stands: stable, beta, alpha or deprecated. The
+ * default slot holds other words for it.
+ *
+ * The markup is the Rust build's own (`status-badge.rs`): this file only puts it in the page. It
+ * carries no class: the look is in `styles/pattern/mzizi-parts.css`, which an app loads once.
  */
-import { badgeClasses } from "./ui-variants";
-
-type StatusBadgeStatus = "stable" | "beta" | "alpha" | "deprecated";
+import { draw } from "./mzizi-part";
 
 interface Props {
-  status?: StatusBadgeStatus;
+  status?: "stable" | "beta" | "alpha" | "deprecated";
   class?: string;
 }
-const { status = "stable", class: extra = "" } = Astro.props;
-
-const STATUS_CLASSES: Record<StatusBadgeStatus, string> = {
-  stable: "bg-status-stable-container text-status-stable-on-container",
-  beta: "bg-status-beta-container text-status-beta-on-container",
-  alpha: "bg-status-alpha-container text-status-alpha-on-container",
-  deprecated: "bg-status-deprecated-container text-status-deprecated-on-container line-through",
-};
-const classes = badgeClasses(
-  "outline",
-  [
-    "rounded-full border-transparent font-mono text-sm tracking-wide uppercase",
-    STATUS_CLASSES[status],
-    extra,
-  ]
-    .filter(Boolean)
-    .join(" "),
-);
-const labelled = Astro.slots.has("default");
+const slots: Record<string, string> = {};
+if (Astro.slots.has("default"))
+  slots.default = await Astro.slots.render("default");
+const html = draw("status-badge", Astro.props, slots);
 ---
 
-<span
-  data-slot="status-badge"
-  data-portal="https://mzizi.dev/components/status-badge"
-  data-variant="outline"
-  data-status={status}
-  class={classes}
->{labelled ? <slot /> : status}</span>
+<Fragment set:html={html} />
