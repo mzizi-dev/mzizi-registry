@@ -252,7 +252,10 @@ function fit(row: HTMLElement, again = false): void {
     const { missed } = place(row, chosen);
     if (missed < best.missed) best = { room, missed };
   }
-  if (best.room) row.style.setProperty("--tab-room", `${best.room}px`);
+  // Beside a very long name no other can be partly in view, so the row wraps and shows them all.
+  if (best.missed > 0) row.dataset.row = "wrap";
+  if (best.room && best.missed === 0)
+    row.style.setProperty("--tab-room", `${best.room}px`);
   else row.style.removeProperty("--tab-room");
   bring(row, chosen);
 }

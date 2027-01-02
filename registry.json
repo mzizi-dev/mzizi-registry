@@ -12692,7 +12692,7 @@
       "categories": ["shell"],
       "dependencies": ["next"],
       "description": "A product's main menu on a phone: up to five items and an optional centre button for the one thing people create. Floating by default: up to five items that share a 68px pill equally, each a button holding its icon and its name, the current one filling its share, with an optional round button to the pill's right (aside), 18px in from the sides and 16px off the bottom, on a solid strip in the page's own colour. Docked draws a full-width bar on the bottom edge. BOTTOM_NAV_CLEARANCE keeps a page's last row clear of it. With inFlow it stands below the page in place of over it, as a chat needs.",
-      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall, Larger text keeps the current item's name and shows the others as icons, An item set apart shows its icon only and keeps its name for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-bottom-nav",
+      "docs": "Use it for: Main menu of an app on a phone, Up to five top-level pages, A centre button for the one thing people create, The page's own controls in the bar (middle), such as a place switcher.\nVariants: floating, docked.\nIncludes: Labels can be hidden (showLabels) and stay the accessible names, A middle slot for the page's own controls, hideFrom sets the width where a sidebar takes over, BOTTOM_NAV_CLEARANCE keeps the last row clear, Clears the home indicator (safe area), A build with no class for Astro and Rust (mzizi-roots), drawn by styles/pattern/mzizi-shell.css, for AppShell, The app's own link component (linkAs), such as Next.js's Link.\nAccessibility: aria-current=\"page\" on the current item, A named nav landmark, Focus-visible ring, Items at least 49px tall, Larger text keeps the current item's name and shows the others as icons, An item set apart shows its icon only and keeps its name for screen readers.\nInstall: npx @nyuchi/mzizi-cli add mzizi-bottom-nav",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-bottom-nav.tsx",
@@ -12716,7 +12716,7 @@
           "hideFrom sets the width where a sidebar takes over",
           "BOTTOM_NAV_CLEARANCE keeps the last row clear",
           "Clears the home indicator (safe area)",
-          "An Astro build with no class, drawn by styles/pattern/mzizi-shell.css, for AppShell",
+          "A build with no class for Astro and Rust (mzizi-roots), drawn by styles/pattern/mzizi-shell.css, for AppShell",
           "The app's own link component (linkAs), such as Next.js's Link"
         ],
         "hasDemo": true,
@@ -14804,7 +14804,7 @@
       "categories": ["shell"],
       "dependencies": [],
       "description": "The foot of every Mukoko app: the row of apps to switch between, the app's own links, the shared Ecosystem links, languages, credits and the company line.",
-      "docs": "Use it for: The same footer in Mukoko Weather, Events and Kweli, Moving from one Mukoko app to another, The company line and licence credits.\nVariants: default.\nIncludes: A row of the Mukoko apps, with the one a person is in marked, The app's own columns, then the Ecosystem column every app shares, Slots for the languages, the theme button, a notice and the credits an app owes, Every text is a prop, English when left out, Server-rendered: no hook and no script, data-slot + data-portal DOM attributes, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page.\nAccessibility: 45px rows on touch, 31px under a mouse, Each group is a nav named by its heading, A link to another site says that it opens in a new tab, Keyboard help on wide screens, Focus-visible ring on interactive elements.\nInstall: npx @nyuchi/mzizi-cli add mzizi-footer",
+      "docs": "Use it for: The same footer in Mukoko Weather, Events and Kweli, Moving from one Mukoko app to another, The company line and licence credits.\nVariants: default.\nIncludes: A row of the Mukoko apps, with the one a person is in marked, The app's own columns, then the Ecosystem column every app shares, Slots for the languages, the theme button, a notice and the credits an app owes, Every text is a prop, English when left out, Server-rendered: no hook and no script, data-slot + data-portal DOM attributes, BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page, In Astro and Rust (mzizi-roots) it has a build with no class, drawn by styles/pattern/mzizi-navigation.css.\nAccessibility: 45px rows on touch, 31px under a mouse, Each group is a nav named by its heading, A link to another site says that it opens in a new tab, Keyboard help on wide screens, Focus-visible ring on interactive elements.\nInstall: npx @nyuchi/mzizi-cli add mzizi-footer",
       "files": [
         {
           "path": "components/registry/n7-shell/mzizi-footer.tsx",
@@ -14828,7 +14828,8 @@
           "Every text is a prop, English when left out",
           "Server-rendered: no hook and no script",
           "data-slot + data-portal DOM attributes",
-          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page"
+          "BUNDU_APPS and bunduAppsFor(): the one list of Bundu apps, also for the switcher, the side menu and the profile page",
+          "In Astro and Rust (mzizi-roots) it has a build with no class, drawn by styles/pattern/mzizi-navigation.css"
         ],
         "hasDemo": true,
         "owner": "nyuchi",
@@ -16396,7 +16397,7 @@
       "author": "Mzizi, operated by Nyuchi Africa (Pvt) Ltd — https://mzizi.dev",
       "categories": ["styling-libs", "tokens"],
       "dependencies": [],
-      "description": "The Mzizi look of the parts that lead from one place to another: the app switcher, the links between pages of a list, tabs, and the search view.",
+      "description": "The Mzizi look of the parts that lead from one place to another: the app switcher, the foot of an app, the links between pages of a list, tabs, and the search view.",
       "files": [
         {
           "path": "components/registry/n1-tokens/mzizi-navigation-styles.css",

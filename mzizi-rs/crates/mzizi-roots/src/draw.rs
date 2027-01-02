@@ -16,14 +16,14 @@ use mzizi_core::price::{self, Price};
 use crate::components::{
     account_panel, action_sheet, alert_banner, app_brand_mark, app_data_table, app_detail_panel,
     app_form_field, app_form_layout, app_notice, app_page_header, app_quick_search, app_shell,
-    app_switcher, avatar, avatar_stack, badge, badge_display, bar_chart, button, calendar, card,
-    card_deck, checkbox, connection_notice, content_composer, cover_wash_header, create_listing,
-    device_code, dialog, discover_card, discover_category_chip, discover_category_chips,
-    discover_detail_actions, discover_detail_hero, discover_hero, discover_meta_list,
-    discover_result_grid, discover_search, discover_section, drawer, dropdown_menu, empty,
-    empty_state, error_page, filter_bar, group_card, header, input, label, lazy_section,
-    leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer, meta_tile,
-    mzizi_calendar, notification_item, order_summary, pagination, payment_method_picker,
+    app_switcher, avatar, avatar_stack, badge, badge_display, bar_chart, bottom_nav, button,
+    calendar, card, card_deck, checkbox, connection_notice, content_composer, cover_wash_header,
+    create_listing, device_code, dialog, discover_card, discover_category_chip,
+    discover_category_chips, discover_detail_actions, discover_detail_hero, discover_hero,
+    discover_meta_list, discover_result_grid, discover_search, discover_section, drawer,
+    dropdown_menu, empty, empty_state, error_page, filter_bar, footer, group_card, header, input,
+    label, lazy_section, leaderboard_row, listing_card, map_sheet, map_zoom, markdown_renderer,
+    meta_tile, mzizi_calendar, notification_item, order_summary, pagination, payment_method_picker,
     payment_receipt, payment_status, place_card, popover, profile_card, profile_page_layout,
     profile_parts, profile_tabs, programme_item, progress, qr_code, radio_group, rating,
     registration_card, review_card, rsvp_button, safe_area_frame, search_view, select, separator,
@@ -456,6 +456,9 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-badge-display", |g| {
         Ok(badge_display::node(&badge_display::read(g)?))
     }),
+    ("mzizi-bottom-nav", |g| {
+        Ok(bottom_nav::menu(&bottom_nav::read(g)?))
+    }),
     ("mzizi-calendar", |g| {
         Ok(mzizi_calendar::node(&mzizi_calendar::read(g)?))
     }),
@@ -477,6 +480,7 @@ pub const PARTS: &[(&str, Part)] = &[
     ("mzizi-error-page", |g| {
         Ok(error_page::node(&error_page::read(g)?))
     }),
+    ("mzizi-footer", |g| Ok(footer::foot(&footer::read(g)?))),
     ("mzizi-group-card", |g| {
         Ok(group_card::node(&group_card::read(g)?))
     }),

@@ -322,10 +322,12 @@ describe.each([
   ],
   [
     "mzizi-navigation.css",
-    "n7-shell/app-switcher.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
+    "n7-shell/app-switcher.rs n7-shell/mzizi-footer.rs n2-primitives/app-pagination.rs n2-primitives/tabs.rs n3-brand/mzizi-search-view.rs",
     [
       "app-switcher-button",
       "app-switcher-app",
+      "foot-app",
+      "foot-home",
       "pagination-link",
       "search-view-field",
       "search-view-item",

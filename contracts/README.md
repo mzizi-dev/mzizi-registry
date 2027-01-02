@@ -53,7 +53,7 @@ Every format that exists is tested against the contract, here:
 | ---------------------------- | -------------------- | ---- | ------- | --------------------------- | ------------------------------------ | -------------------------------------- |
 | `app/app-shell`              | AppShell             | N7   | 1.6.0   | `app-shell`                 | `app-shell` (contract)               | `app-shell` (contract)                 |
 | `app/header`                 | Header               | N7   | 1.2.0   | `mzizi-header`              | —                                    | `mzizi-header` (contract)              |
-| `app/bottom-nav`             | BottomNav            | N7   | 1.3.0   | `mzizi-bottom-nav`          | —                                    | —                                      |
+| `app/bottom-nav`             | BottomNav            | N7   | 1.4.0   | `mzizi-bottom-nav`          | —                                    | `mzizi-bottom-nav` (contract)          |
 | `app/update-prompt`          | UpdatePrompt         | N7   | 1.2.0   | `mzizi-update-prompt`       | `mzizi-update-prompt` (slot)         | `mzizi-update-prompt` (contract)       |
 | `app/side-nav`               | SideNav              | N7   | 1.2.1   | `app-side-nav`              | `app-side-nav` (contract)            | `app-side-nav` (contract)              |
 | `app/workspace-switcher`     | WorkspaceSwitcher    | N7   | 1.0.0   | `app-workspace-switcher`    | `app-workspace-switcher` (contract)  | —                                      |
@@ -116,6 +116,7 @@ Every format that exists is tested against the contract, here:
 | `app/profile-parts`          | ProfileParts         | N3   | 1.0.0   | `mzizi-profile-parts`       | —                                    | `mzizi-profile-parts` (contract)       |
 | `app/badge-display`          | BadgeDisplay         | N3   | 1.0.0   | `mzizi-badge-display`       | —                                    | `mzizi-badge-display` (contract)       |
 | `app/app-switcher`           | AppSwitcher          | N7   | 1.0.0   | `app-switcher`              | —                                    | `app-switcher` (contract)              |
+| `app/footer`                 | MziziFooter          | N7   | 1.0.0   | `mzizi-footer`              | —                                    | `mzizi-footer` (contract)              |
 
 ### The Discover Standard (`discover/`)
 
